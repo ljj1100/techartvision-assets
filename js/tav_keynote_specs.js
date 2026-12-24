@@ -12,7 +12,8 @@
     'AAA-Pipeline': 'AAA 공정', 'Tool-Automation': '툴·자동화', 'TA-Operations': 'TA팀·협업',
     'TA-to-AD': 'TA→AD 시선', 'Game-Salary': '연봉 일기', 'Troubleshooting': '트러블슈팅',
     'Synology-NAS': '홈서버·AI', 'Family-Album': '가족 앨범', 'NAS-Network': '나스·네트워크',
-    'Gemini-Ultra': '제미나이 일기', 'AI-Analyst': '쉬운 AI 소식', 'AI-Workflow': 'AI 작업실'
+    'Gemini-Ultra': '제미나이 일기', 'AI-Analyst': '쉬운 AI 소식', 'AI-Workflow': 'AI 작업실',
+    'AI-Manga-Book': '만화 AI 교과서'
   };
   function tagKo(c) { return TAG_KO[c] || c; }
 
@@ -586,6 +587,7 @@
       if (hasCat(post, 'Family-Album')) return '앨범 Day ' + mNum[1];
       if (hasCat(post, 'Gemini-Ultra')) return '제미나이 #' + mNum[1];
       if (hasCat(post, 'AI-Analyst')) return 'AI 브리핑 #' + mNum[1];
+      if (hasCat(post, 'AI-Manga-Book')) return '만화 교과서 #' + mNum[1];
     }
     return title.slice(0, 11) + (title.length > 11 ? '…' : '');
   }
@@ -598,6 +600,7 @@
     if (hasCat(post, 'AI-Analyst')) return '1차 공식 출처 교차 검증 브리핑';
     if (hasCat(post, 'Game-Salary')) return '공시·고용24·판례 기반 보상 분석';
     if (hasCat(post, 'Family-Album')) return '시놀로지 가족 웹 앨범 제작기';
+    if (hasCat(post, 'AI-Manga-Book')) return '4컷 만화로 배우는 AI 핵심 원리';
     if (post && post.pillar === 'graphics') return '원리와 비유로 이해하는 게임 그래픽';
     return '현업 TA 파이프라인 · 자동화 노트';
   }
