@@ -727,7 +727,7 @@
     return chosen.map(function (item) {
       return {
         post: item.post,
-        bridgeTag: (TRACK_LABELS[curTrack] || '현재 글') + ' → ' + (item.post.trackLabel || '이웃 주제'),
+        bridgeTag: '다른 주제 · ' + (item.post.trackLabel || '이웃 노트'),
         reason: describeVectorResonance(curVec, item.post.vectors || {}, item.post)
       };
     });
