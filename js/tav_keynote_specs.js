@@ -572,7 +572,8 @@
   }
 
   function deriveFallbackMetric(post) {
-    var title = String((post && post.title) || '');
+    var rawTitle = String((post && post.title) || '');
+    var title = rawTitle.replace(/^\[([^\]]+)\]\s*/, '').replace(/^\[+/, '').trim() || rawTitle.replace(/^\[+|\]+$/g, '').trim();
     var tag = String((post && post.seriesTag) || '');
     var mNum = tag.match(/Day\s*(\d+)/i) || tag.match(/#\s*(\d+)/);
     var lead = title.split(/[,:·?!]/)[0].trim();
