@@ -33,7 +33,7 @@
   var FAME_LABELS = { h: '숨은 보석', r: '입소문 수작', m: '대중 유명작' };
   var ERA_LABELS = { f: '요즘 신작(2023+)', d: '동시대(2015~22)', c: '고전·스테디(~2014)' };
 
-  var MEDIA_PLATFORM_CHIPS = [
+  var COMIC_PLATFORM_CHIPS = [
     '네이버웹툰',
     '네이버 시리즈',
     '카카오웹툰',
@@ -41,7 +41,10 @@
     '리디',
     '레진코믹스',
     '소년점프+ · MangaPlus',
-    '단행본 · 전자책',
+    '단행본 · 전자책'
+  ];
+
+  var MOVIE_PLATFORM_CHIPS = [
     '넷플릭스',
     '티빙',
     '웨이브',
@@ -49,6 +52,8 @@
     '쿠팡플레이',
     '디즈니+'
   ];
+
+  var MEDIA_PLATFORM_CHIPS = COMIC_PLATFORM_CHIPS.concat(MOVIE_PLATFORM_CHIPS);
 
   var MOOD_PRESETS = [
     { key: 'balanced', label: '전체 균형', vec: null, desc: '특정 분위기 편향 없이 숨은 수작을 고르게 탐색' },
@@ -303,17 +308,31 @@
     };
   }
 
+  function matchesMediaFilter(w, mediaFilter) {
+    if (!mediaFilter || mediaFilter === 'all') return true;
+    if (mediaFilter === 'cw') return w.type === 'm' || w.type === 'w';
+    return w.type === mediaFilter;
+  }
+
   function filterCandidatePool(items, opts) {
-    var mediaFilter = opts.mediaFilter || 'all'; // 'all' | 'm' | 'w' | 'f'
+    var mediaFilter = opts.mediaFilter || 'all'; // 'all' | 'cw' | 'm' | 'w' | 'f'
     var excludeClassic = !!opts.excludeClassic;
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var w = items[i];
-      if (mediaFilter !== 'all' && w.type !== mediaFilter) continue;
+      if (!matchesMediaFilter(w, mediaFilter)) continue;
       if (excludeClassic && w.era === 'c') continue;
       out.push(w);
     }
-    return out.length >= 6 ? out : items;
+    if (out.length >= 6) return out;
+    if (excludeClassic) {
+      var relaxed = [];
+      for (var j = 0; j < items.length; j++) {
+        if (matchesMediaFilter(items[j], mediaFilter)) relaxed.push(items[j]);
+      }
+      if (relaxed.length) return relaxed;
+    }
+    return items;
   }
 
   /* Pick '오늘의 세 가지 시선' across 만화책 · 웹툰 · 영화 (or distinct genres when single medium selected) */
@@ -329,7 +348,7 @@
     var mediaFilter = opts.mediaFilter || 'all';
 
     function bucketOf(w) {
-      return mediaFilter === 'all' ? w.type : (w.genres[0] || w.era);
+      return (mediaFilter === 'all' || mediaFilter === 'cw') ? (w.type + ':' + (w.genres[0] || w.era)) : (w.genres[0] || w.era);
     }
 
     function pickSlot(subPool, role, relaxBucket) {
@@ -456,7 +475,7 @@
     var items = catalogState.items;
     for (var i = 0; i < items.length; i++) {
       var w = items[i];
-      if (mediaFilter && mediaFilter !== 'all' && w.type !== mediaFilter) continue;
+      if (!matchesMediaFilter(w, mediaFilter)) continue;
       var tl = w.title.toLowerCase();
       if (tl === q) exact.push(w);
       else if (tl.indexOf(q) === 0) prefix.push(w);
@@ -572,8 +591,12 @@
 
   global.TAV_MEDIA_CATALOG = {
     esc: esc,
+    COMIC_PLATFORM_CHIPS: COMIC_PLATFORM_CHIPS,
+    MOVIE_PLATFORM_CHIPS: MOVIE_PLATFORM_CHIPS,
     MEDIA_PLATFORM_CHIPS: MEDIA_PLATFORM_CHIPS,
     MOOD_PRESETS: MOOD_PRESETS,
+    getKstDateCode: getKstDateCode,
+    hashUnit: hashUnit,
     state: catalogState,
     initCatalog: initCatalog,
     loadAllShards: loadAllShards,
