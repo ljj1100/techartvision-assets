@@ -60,7 +60,7 @@
   function injectStyles() {
     if (document.getElementById('tavComicBookStyles')) return;
     var css = [
-      '.cbk-shell{--cbk-accent:#B62A20;margin:22px 0 28px;padding:20px 22px 22px;border-radius:24px;background:var(--bento,#161618);border:1px solid var(--line-2,rgba(255,255,255,.16));box-shadow:0 22px 48px -26px rgba(0,0,0,.82);color:var(--ink,#F5F5F7);font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);min-width:0;overflow:hidden}',
+      '.cbk-shell{--cbk-accent:#B62A20;width:100%;max-width:100%;box-sizing:border-box;margin:14px 0 24px;padding:20px 22px 22px;border-radius:24px;background:var(--bento,#161618);border:1px solid var(--line-2,rgba(255,255,255,.16));box-shadow:0 22px 48px -26px rgba(0,0,0,.82);color:var(--ink,#F5F5F7);font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);min-width:0;overflow:hidden}',
       'html[data-tone="paper"] .cbk-shell{background:#FFFFFF;border-color:rgba(29,29,31,.14);box-shadow:0 18px 42px -24px rgba(29,29,31,.16);color:#1D1D1F}',
       '.cbk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}',
       '.cbk-vol-meta{display:flex;flex-direction:column;gap:4px;min-width:0}',
@@ -78,7 +78,7 @@
       '.cbk-ic{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}',
 
       /* 7-Volume Separated Bookshelf Strip */
-      '.cbk-shelf{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:10px;scrollbar-width:thin}',
+      '.cbk-shelf{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;margin-bottom:10px;scrollbar-width:thin}',
       '.cbk-spine-chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--surf,#1E1E22);color:var(--ink-2,#D2D2D7);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}',
       'html[data-tone="paper"] .cbk-spine-chip{background:#F6F3EC;color:#3A3A3D;border-color:rgba(29,29,31,.12)}',
       '.cbk-spine-chip:hover{transform:translateY(-2px);border-color:var(--chip-c,#B62A20)}',
@@ -88,11 +88,11 @@
       '.cbk-spine-cnt{font-family:var(--font-mono,monospace);font-size:10.5px;opacity:.74}',
 
       /* Desk Stage & Open Physical Book */
-      '.cbk-desk{position:relative;padding:18px 16px 20px;border-radius:20px;background:radial-gradient(circle at 50% 35%,rgba(236,226,204,.10),rgba(8,8,10,.45)),#111114;border:1px solid rgba(255,255,255,.08);perspective:2400px;user-select:none}',
+      '.cbk-desk{position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:18px 16px 20px;border-radius:20px;background:radial-gradient(circle at 50% 35%,rgba(236,226,204,.10),rgba(8,8,10,.45)),#111114;border:1px solid rgba(255,255,255,.08);perspective:2400px;user-select:none}',
       'html[data-tone="paper"] .cbk-desk{background:radial-gradient(circle at 50% 30%,#FAF6EC,#E4DDD0);border-color:rgba(29,29,31,.12)}',
-      '.cbk-book-wrap{position:relative;max-width:940px;margin:0 auto;perspective:2600px;transition:transform .38s cubic-bezier(.22,.8,.24,1),opacity .28s}',
+      '.cbk-book-wrap{position:relative;width:100%;max-width:940px;box-sizing:border-box;margin:0 auto;perspective:2600px;transition:transform .38s cubic-bezier(.22,.8,.24,1),opacity .28s}',
       '.cbk-book-wrap.is-swapping{transform:scale(.965) translateY(6px);opacity:.45}',
-      '.cbk-book-wrap.is-single{max-width:560px}',
+      '.cbk-book-wrap.is-single{width:100%;max-width:min(100%,520px)}',
 
       '.cbk-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#F4EDE0;border-radius:8px;box-shadow:0 26px 50px -18px rgba(0,0,0,.72),0 2px 0 #D8CEBC,0 5px 0 #C4B9A5,6px 0 0 #DDD4C3,-6px 0 0 #DDD4C3;transform-style:preserve-3d;perspective:2600px}',
       '.cbk-book-wrap.is-single .cbk-spread{grid-template-columns:1fr;box-shadow:0 24px 46px -18px rgba(0,0,0,.68),5px 0 0 #DDD4C3,9px 2px 0 #C8BDA8}',
@@ -155,7 +155,7 @@
       '.cbk-pg-pill{font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surf,#1E1E22);border:1px solid var(--line,rgba(255,255,255,.12))}',
       'html[data-tone="paper"] .cbk-pg-pill{background:#F3EFE6;border-color:rgba(29,29,31,.12)}',
       '.cbk-post-link{font-size:12px;font-weight:700;color:var(--brass-txt,#D8B07A);text-decoration:underline;text-underline-offset:3px}',
-      '.cbk-pages-strip{display:flex;gap:5px;overflow-x:auto;padding-top:10px;scrollbar-width:thin}',
+      '.cbk-pages-strip{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;scrollbar-width:thin}',
       '.cbk-pchip{flex:none;padding:4px 9px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11px;font-weight:700;cursor:pointer}',
       '.cbk-pchip:hover{color:var(--ink,#F5F5F7);border-color:var(--cbk-accent)}',
       '.cbk-pchip.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
@@ -174,7 +174,8 @@
       '.cbk-cov-ttl{font-family:var(--font-display,sans-serif);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink,#F5F5F7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       'html[data-tone="paper"] .cbk-cov-ttl{color:#1D1D1F}',
       '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
-      '@media (max-width:820px){.cbk-shell{padding:15px 14px 16px;border-radius:18px}.cbk-desk{padding:12px 10px 14px}.cbk-showcase{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 148px;scroll-snap-align:start}}'
+      '@media (max-width:820px){.cbk-shell{margin:8px 0 18px;padding:14px 13px 16px;border-radius:18px}.cbk-desk{padding:10px 8px 12px;border-radius:16px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 148px;scroll-snap-align:start}}',
+      '@media (max-width:560px){.cbk-top{gap:10px;margin-bottom:10px}.cbk-vol-title{font-size:17.5px}.cbk-vol-sub{font-size:12px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-bar{flex-direction:column;align-items:stretch;gap:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:38px;justify-content:center;font-size:12.5px}}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'tavComicBookStyles';
@@ -227,10 +228,11 @@
     if (!vols.length) return;
 
     var curVol = vols.find(function (v) { return v.id === initOpts.volId; }) || vols[0];
-    var isMobileViewport = function () { return (global.innerWidth || 1024) < 820; };
+    var isMobileViewport = function () { return (global.innerWidth || document.documentElement.clientWidth || 1024) < 820; };
     var state = {
       vol: curVol,
       mode: isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread'),
+      manualMode: false,
       // pageCursor: 0 = Cover, 1..pageCount = actual page number
       cursor: typeof initOpts.startPage === 'number' ? initOpts.startPage : 1,
       soundOn: false,
@@ -505,6 +507,7 @@
           state.showShelf = !state.showShelf;
           render();
         } else if (act === 'toggle-mode') {
+          state.manualMode = true;
           state.mode = state.mode === 'spread' ? 'single' : 'spread';
           state.cursor = normalizeCursor(state.cursor);
           render();
@@ -568,11 +571,23 @@
 
     function selectVolume(volId, startPage) {
       var found = vols.find(function (v) { return v.id === volId; });
-      if (!found) return;
-      state.vol = found;
-      state.cursor = typeof startPage === 'number' ? normalizeCursor(startPage) : 0;
+      if (found) state.vol = found;
+      if (!state.manualMode) state.mode = isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread');
+      if (typeof startPage === 'number') state.cursor = normalizeCursor(startPage);
+      else if (found) state.cursor = 0;
+      else state.cursor = normalizeCursor(state.cursor);
       render();
     }
+
+    global.addEventListener('resize', function () {
+      if (state.manualMode || state.animating) return;
+      var targetMode = isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread');
+      if (targetMode !== state.mode) {
+        state.mode = targetMode;
+        state.cursor = normalizeCursor(state.cursor);
+        render();
+      }
+    });
 
     render();
     return { shell: shell, turnNext: turnNext, turnPrev: turnPrev, selectVolume: selectVolume };
