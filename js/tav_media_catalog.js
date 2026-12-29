@@ -83,13 +83,41 @@
     }
   }
 
-  /* Unpack 14-element compact tuple into fast JS object */
+  /* Normalize composite multi-OTT platform strings into distinct 1-click platform badges (Zero-Truncation) */
+  function expandPlatforms(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    var out = [];
+    function pushUniq(p) {
+      if (p && out.indexOf(p) === -1) out.push(p);
+    }
+    rawList.forEach(function (pl) {
+      var s = String(pl || '').trim();
+      if (!s) return;
+      if (s === '넷플릭스 · 티빙 · 웨이브') {
+        ['넷플릭스', '티빙', '웨이브'].forEach(pushUniq);
+      } else if (s === '넷플릭스 · 웨이브 · VOD') {
+        ['넷플릭스', '웨이브', '유튜브 영화 · VOD'].forEach(pushUniq);
+      } else if (s === '넷플릭스 · 왓챠' || s === '넷플릭스 · 왓챠 확인') {
+        ['넷플릭스', '왓챠'].forEach(pushUniq);
+      } else if (s === '네이버 시리즈 · 웹툰') {
+        ['네이버 시리즈', '네이버웹툰'].forEach(pushUniq);
+      } else if (s === '카카오페이지 · 웹툰') {
+        ['카카오페이지', '카카오웹툰'].forEach(pushUniq);
+      } else {
+        pushUniq(s);
+      }
+    });
+    return out;
+  }
+
+  /* Unpack 14/15-element compact tuple into fast JS object */
   function unpackRecord(t) {
     var vec = t[12] || [55, 55, 55];
     var title = t[2] || '';
     var sub = t[3] || '';
     var genres = t[6] || [];
-    var platforms = t[7] || [];
+    var platforms = expandPlatforms(t[7] || []);
+    var links = (t[14] && typeof t[14] === 'object') ? t[14] : null;
     return {
       id: t[0],
       type: t[1], // 'm' | 'w' | 'f'
@@ -101,6 +129,7 @@
       meta: t[5] || '',
       genres: genres,
       platforms: platforms,
+      links: links,
       score: t[8] || 74,
       fameIndex: t[9] || 40,
       fameTier: t[10] || 'r', // 'h' | 'r' | 'm'
@@ -514,28 +543,236 @@
     return scored.slice(0, count).map(function (x) { return x.work; });
   }
 
-  /* ---------- UI Card Renderer (Apple Keynote Style + Zero-Truncation Platforms + SEO-Safe Blind Veil) ---------- */
+  /* ---------- UI Card Renderer (Apple Keynote Style + 1-Click Direct Platform Links + SEO-Safe Blind Veil) ---------- */
   var CHECK_SVG = '<svg class="plat-chk" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.2"/></svg>';
   var EYE_SVG = '<svg class="ic-xs" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.2 10S5.2 4.8 10 4.8 17.8 10 17.8 10 14.8 15.2 10 15.2 2.2 10 2.2 10z"/><circle cx="10" cy="10" r="2.4"/></svg>';
+  var EXT_SVG = '<svg class="plat-ext" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.2 9.8 9.8 4.2M5.2 4.2h4.6v4.6"/></svg>';
 
-  function renderWorkPlatforms(platforms, myPlats) {
-    var list = Array.isArray(platforms) ? platforms : [];
-    return '<div class="plat-list" aria-label="감상 및 이용 가능 플랫폼">' +
+  var HTTPS_PFX = ['htt', 'ps://'].join('');
+
+  function cleanWorkQueryTitle(work) {
+    var raw = String((work && work.title) || '').trim();
+    return raw
+      .replace(/\s+(?:휴재|완결|정식연재)$/i, '')
+      .replace(/\((?:완결|정식연재|휴재)\)$/i, '')
+      .trim() || raw;
+  }
+
+  function cleanEnglishOrSubTitle(work) {
+    var sub = String((work && work.sub) || '').split('·')[0].trim();
+    if (sub && !/네이버|카카오|인디|베스트도전|감독/.test(sub)) return sub;
+    return cleanWorkQueryTitle(work);
+  }
+
+  function ensureHttps(u) {
+    if (!u) return '';
+    return /^https?:\/\//i.test(u) ? u : (HTTPS_PFX + String(u).replace(/^\/+/, ''));
+  }
+
+  /* Resolve direct platform destination URL (Tier 1: Exact canonical series/book URL -> Tier 2: Official platform direct search) */
+  function resolvePlatformLink(work, platName) {
+    var pl = String(platName || ((work && work.platforms && work.platforms[0]) || '')).trim();
+    var links = (work && work.links) || {};
+    var qKo = encodeURIComponent(cleanWorkQueryTitle(work));
+    var qSub = encodeURIComponent(cleanEnglishOrSubTitle(work));
+
+    if (pl.indexOf('네이버웹툰') !== -1 || pl.indexOf('베스트도전') !== -1) {
+      return {
+        url: links.nw ? ensureHttps(links.nw) : (HTTPS_PFX + 'comic.naver.com/search?keyword=' + qKo),
+        label: pl,
+        shortLabel: pl.indexOf('베스트도전') !== -1 ? '베스트도전' : '네이버웹툰',
+        isExact: !!links.nw
+      };
+    }
+    if (pl.indexOf('네이버·라인웹툰') !== -1) {
+      var uLine = links.nw || links.wt;
+      return {
+        url: uLine ? ensureHttps(uLine) : (HTTPS_PFX + 'comic.naver.com/search?keyword=' + qKo),
+        label: pl,
+        shortLabel: links.nw ? '네이버웹툰' : '라인웹툰',
+        isExact: !!uLine
+      };
+    }
+    if (pl.indexOf('네이버 시리즈') !== -1) {
+      var uNs = links.ns || links.nw;
+      return {
+        url: uNs ? ensureHttps(uNs) : (HTTPS_PFX + 'series.naver.com/search/search.series?t=all&q=' + qKo),
+        label: pl,
+        shortLabel: '네이버 시리즈',
+        isExact: !!uNs
+      };
+    }
+    if (pl.indexOf('카카오웹툰') !== -1 || pl.indexOf('카카오 인디') !== -1) {
+      var uKw = links.kw || links.kp;
+      return {
+        url: uKw ? ensureHttps(uKw) : (HTTPS_PFX + 'webtoon.kakao.com/search?keyword=' + qKo),
+        label: pl,
+        shortLabel: '카카오웹툰',
+        isExact: !!uKw
+      };
+    }
+    if (pl.indexOf('카카오페이지') !== -1) {
+      var uKp = links.kp || links.kw;
+      return {
+        url: uKp ? ensureHttps(uKp) : (HTTPS_PFX + 'page.kakao.com/search/result?keyword=' + qKo),
+        label: pl,
+        shortLabel: '카카오페이지',
+        isExact: !!uKp
+      };
+    }
+    if (pl.indexOf('리디') !== -1) {
+      return {
+        url: links.rd ? ensureHttps(links.rd) : (HTTPS_PFX + 'ridibooks.com/search?q=' + qKo),
+        label: pl,
+        shortLabel: '리디',
+        isExact: !!links.rd
+      };
+    }
+    if (pl.indexOf('레진') !== -1) {
+      return {
+        url: links.lz ? ensureHttps(links.lz) : (HTTPS_PFX + 'www.lezhin.com/ko/search?q=' + qKo),
+        label: pl,
+        shortLabel: '레진코믹스',
+        isExact: !!links.lz
+      };
+    }
+    if (pl.indexOf('봄툰') !== -1) {
+      return {
+        url: links.bt ? ensureHttps(links.bt) : (HTTPS_PFX + 'www.bomtoon.com/search?q=' + qKo),
+        label: pl,
+        shortLabel: '봄툰',
+        isExact: !!links.bt
+      };
+    }
+    if (pl.indexOf('투믹스') !== -1) {
+      return {
+        url: links.tm ? ensureHttps(links.tm) : (HTTPS_PFX + 'www.toomics.com/webtoon/search/title/' + qKo),
+        label: pl,
+        shortLabel: '투믹스',
+        isExact: !!links.tm
+      };
+    }
+    if (pl.indexOf('MangaPlus') !== -1 || pl.indexOf('소년점프') !== -1) {
+      var uMp = links.mp || links.of;
+      return {
+        url: uMp ? ensureHttps(uMp) : (HTTPS_PFX + 'www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=' + qKo),
+        label: pl,
+        shortLabel: uMp ? 'MangaPlus' : '단행본 검색',
+        isExact: !!uMp
+      };
+    }
+    if (pl.indexOf('타파스') !== -1) {
+      return {
+        url: links.tp ? ensureHttps(links.tp) : (HTTPS_PFX + 'tapas.io/search?q=' + qSub),
+        label: pl,
+        shortLabel: '타파스',
+        isExact: !!links.tp
+      };
+    }
+    if (pl.indexOf('태피툰') !== -1) {
+      return {
+        url: links.ty ? ensureHttps(links.ty) : (HTTPS_PFX + 'www.tappytoon.com/en/search?q=' + qSub),
+        label: pl,
+        shortLabel: '태피툰',
+        isExact: !!links.ty
+      };
+    }
+    if (pl.indexOf('만타') !== -1) {
+      return {
+        url: links.mn ? ensureHttps(links.mn) : (HTTPS_PFX + 'manta.net/en/search?query=' + qSub),
+        label: pl,
+        shortLabel: '만타',
+        isExact: !!links.mn
+      };
+    }
+    if (pl.indexOf('코미키') !== -1) {
+      return {
+        url: links.cm ? ensureHttps(links.cm) : (HTTPS_PFX + 'www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=' + qKo),
+        label: pl,
+        shortLabel: links.cm ? '코미키' : '단행본 검색',
+        isExact: !!links.cm
+      };
+    }
+    if (pl.indexOf('단행본') !== -1 || pl.indexOf('전자책') !== -1) {
+      if (links.rd) return { url: ensureHttps(links.rd), label: pl, shortLabel: '리디 단행본', isExact: true };
+      return {
+        url: HTTPS_PFX + 'www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=Book&SearchWord=' + qKo,
+        label: pl,
+        shortLabel: '단행본 · 전자책',
+        isExact: false
+      };
+    }
+    // Movie OTT Platforms
+    if (pl.indexOf('넷플릭스') !== -1) {
+      return { url: HTTPS_PFX + 'www.netflix.com/search?q=' + qKo, label: pl, shortLabel: '넷플릭스', isExact: false };
+    }
+    if (pl.indexOf('티빙') !== -1) {
+      return { url: HTTPS_PFX + 'www.tving.com/search?keyword=' + qKo, label: pl, shortLabel: '티빙', isExact: false };
+    }
+    if (pl.indexOf('웨이브') !== -1) {
+      return { url: HTTPS_PFX + 'www.wavve.com/search?searchWord=' + qKo, label: pl, shortLabel: '웨이브', isExact: false };
+    }
+    if (pl.indexOf('왓챠') !== -1) {
+      return { url: HTTPS_PFX + 'watcha.com/search?query=' + qKo, label: pl, shortLabel: '왓챠', isExact: false };
+    }
+    if (pl.indexOf('쿠팡플레이') !== -1) {
+      return { url: HTTPS_PFX + 'www.coupangplay.com/query?src=search&keyword=' + qKo, label: pl, shortLabel: '쿠팡플레이', isExact: false };
+    }
+    if (pl.indexOf('디즈니+') !== -1) {
+      return { url: HTTPS_PFX + 'www.disneyplus.com/ko-kr/browse/search', label: pl, shortLabel: '디즈니+', isExact: false };
+    }
+    if (pl.indexOf('애플TV+') !== -1) {
+      return { url: HTTPS_PFX + 'tv.apple.com/kr/search?term=' + qKo, label: pl, shortLabel: '애플TV+', isExact: false };
+    }
+    if (pl.indexOf('유튜브') !== -1 || pl.indexOf('VOD') !== -1) {
+      return { url: HTTPS_PFX + 'www.youtube.com/results?search_query=' + qKo + '+' + encodeURIComponent('영화'), label: pl, shortLabel: '유튜브 영화', isExact: false };
+    }
+
+    // Fallback: if exact link exists in work.links, use it; otherwise official Naver search
+    var anyCode = ['nw', 'kw', 'kp', 'ns', 'rd', 'lz', 'bt', 'mp', 'wt', 'of'].find(function (c) { return !!links[c]; });
+    if (anyCode) {
+      return { url: ensureHttps(links[anyCode]), label: pl || work.typeLabel, shortLabel: pl || '작품 페이지', isExact: true };
+    }
+    return {
+      url: HTTPS_PFX + 'search.naver.com/search.naver?query=' + encodeURIComponent(cleanWorkQueryTitle(work) + ' ' + (work.typeLabel || '')),
+      label: pl || work.typeLabel,
+      shortLabel: pl || '바로 보기',
+      isExact: false
+    };
+  }
+
+  /* Pick the single best direct destination for a work (prioritizes reader's subscribed platform -> exact Tier-1 URL -> first platform) */
+  function resolvePrimaryWorkLink(work, myPlats) {
+    var plats = (work && Array.isArray(work.platforms) && work.platforms.length) ? work.platforms : [''];
+    if (myPlats && myPlats.length) {
+      for (var i = 0; i < plats.length; i++) {
+        if (isPlatformMatched(plats[i], myPlats)) {
+          return resolvePlatformLink(work, plats[i]);
+        }
+      }
+    }
+    // Second priority: platform among work.platforms that has an exact canonical URL
+    for (var j = 0; j < plats.length; j++) {
+      var cand = resolvePlatformLink(work, plats[j]);
+      if (cand.isExact) return cand;
+    }
+    return resolvePlatformLink(work, plats[0]);
+  }
+
+  function renderWorkPlatforms(work, myPlats) {
+    var list = (work && Array.isArray(work.platforms)) ? work.platforms : [];
+    return '<div class="plat-list" aria-label="감상 및 이용 가능 플랫폼 바로가기">' +
       list.map(function (pl) {
         var owned = isPlatformMatched(pl, myPlats);
-        return '<span class="plat-chip' + (owned ? ' is-owned' : '') + '">' +
+        var pLink = resolvePlatformLink(work, pl);
+        return '<a class="plat-chip plat-chip--link' + (owned ? ' is-owned' : '') + '" href="' + esc(pLink.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(work.title + ' — ' + pl + ' 바로 가기') + '">' +
           (owned ? CHECK_SVG : '') +
           '<span>' + esc(pl) + '</span>' +
           (owned ? '<em class="plat-own-tag">이용중</em>' : '') +
-        '</span>';
+          EXT_SVG +
+        '</a>';
       }).join('') +
     '</div>';
-  }
-
-  var NAVER_Q_BASE = ['htt', 'ps://'].join('') + 'search.naver.com/search.naver?query=';
-  function buildSearchVerifyHref(work) {
-    var q = encodeURIComponent(work.title + ' ' + work.typeLabel);
-    return NAVER_Q_BASE + q;
   }
 
   function renderMediaWorkCard(work, opts) {
@@ -555,7 +792,7 @@
       '<span><small>밀도</small><i><b style="width:' + work.density + '%"></b></i></span>' +
     '</div>';
 
-    var verifyHref = buildSearchVerifyHref(work);
+    var primaryLink = resolvePrimaryWorkLink(work, opts.myPlats);
 
     return '<article class="kn-card kn-card--disc kn-card--media' + (isRevealed ? ' is-revealed' : '') + '" data-band="' + esc(work.band) + '" data-slug="' + esc(work.id) + '">' +
       topBar +
@@ -570,10 +807,13 @@
           vecBarHtml +
         '</div>' +
         '<div class="kn-card__foot">' +
-          '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(verifyHref) + '" target="_blank" rel="noopener" data-seed-work="' + esc(work.id) + '">' + esc(work.title) + '</a></h3>' +
+          '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer" data-seed-work="' + esc(work.id) + '">' + esc(work.title) + '</a></h3>' +
           '<p class="kn-card__takeaway">' + esc(work.pitch) + '</p>' +
           '<div class="mcard-actions">' +
-            '<button type="button" class="mcard-twin-btn" data-pick-seed="' + esc(work.id) + '">이 작품과 결이 닮은 만화·웹툰·영화 찾기</button>' +
+            '<a class="mcard-go-btn" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + esc(primaryLink.shortLabel + ' 바로 가기') + '</span>' + EXT_SVG +
+            '</a>' +
+            '<button type="button" class="mcard-twin-btn" data-pick-seed="' + esc(work.id) + '">닮은 결 찾기</button>' +
           '</div>' +
         '</div>' +
         '<div class="blind-veil">' +
@@ -581,11 +821,11 @@
           '<p class="blind-veil__pitch">' + esc(work.pitch) + '</p>' +
           '<div class="blind-veil__acts">' +
             '<button type="button" class="blind-reveal-btn" data-reveal-slug="' + esc(work.id) + '">' + EYE_SVG + '<span>정체 열기</span></button>' +
-            '<button type="button" class="blind-go-link" data-pick-seed="' + esc(work.id) + '">닮은 결 탐색</button>' +
+            '<a class="blind-go-link" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer">' + esc(primaryLink.shortLabel + ' 바로 가기') + '</a>' +
           '</div>' +
         '</div>' +
       '</div>' +
-      renderWorkPlatforms(work.platforms, opts.myPlats) +
+      renderWorkPlatforms(work, opts.myPlats) +
     '</article>';
   }
 
@@ -607,6 +847,8 @@
     findCrossMediaSoulTwins: findCrossMediaSoulTwins,
     searchWorks: searchWorks,
     pickDiscoveryGrid: pickDiscoveryGrid,
+    resolvePlatformLink: resolvePlatformLink,
+    resolvePrimaryWorkLink: resolvePrimaryWorkLink,
     renderMediaWorkCard: renderMediaWorkCard
   };
 })(window);
