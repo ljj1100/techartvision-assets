@@ -759,62 +759,59 @@
     return resolvePlatformLink(work, plats[0]);
   }
 
-  function renderWorkPlatforms(work, myPlats) {
+  function renderSecondaryPlatforms(work, myPlats, primaryLabel) {
     var list = (work && Array.isArray(work.platforms)) ? work.platforms : [];
-    return '<div class="plat-list" aria-label="감상 및 이용 가능 플랫폼 바로가기">' +
-      list.map(function (pl) {
-        var owned = isPlatformMatched(pl, myPlats);
-        var pLink = resolvePlatformLink(work, pl);
-        return '<a class="plat-chip plat-chip--link' + (owned ? ' is-owned' : '') + '" href="' + esc(pLink.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(work.title + ' — ' + pl + ' 바로 가기') + '">' +
-          (owned ? CHECK_SVG : '') +
-          '<span>' + esc(pl) + '</span>' +
-          (owned ? '<em class="plat-own-tag">이용중</em>' : '') +
-          EXT_SVG +
-        '</a>';
-      }).join('') +
-    '</div>';
+    var rest = list.filter(function (pl) { return pl !== primaryLabel; });
+    if (!rest.length) return '';
+    return rest.map(function (pl) {
+      var owned = isPlatformMatched(pl, myPlats);
+      var pLink = resolvePlatformLink(work, pl);
+      return '<a class="plat-chip plat-chip--link' + (owned ? ' is-owned' : '') + '" href="' + esc(pLink.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(work.title + ' — ' + pl + ' 바로 가기') + '">' +
+        (owned ? CHECK_SVG : '') +
+        '<span>' + esc(pl) + '</span>' +
+        EXT_SVG +
+      '</a>';
+    }).join('');
+  }
+
+  function formatCleanMediaSub(work) {
+    var genres = (work.genres || []).join(' · ') || '드라마';
+    // For Korean webtoons, skip ugly auto-Romanized Korean strings (e.g. 'Seoul Jagae Daegieom...')
+    if (work.type === 'f' && work.sub && work.sub.indexOf('감독') !== -1) {
+      var dirMatch = work.sub.match(/([^·]+감독)/);
+      if (dirMatch) return genres + ' · ' + dirMatch[1].trim();
+    }
+    return genres;
   }
 
   function renderMediaWorkCard(work, opts) {
     opts = opts || {};
     var isRevealed = !!(opts.revealedSet && opts.revealedSet.has(work.id));
-    var genresTxt = (work.genres || []).join(' · ') || '드라마';
-    var topBar = opts.roleLabel
-      ? '<div class="disc-role-bar">' +
-          '<span class="disc-role-pill"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(opts.roleLabel) + '</span>' +
-          '<span class="disc-res-txt">' + esc(opts.resonance || '') + '</span>' +
-        '</div>'
-      : '';
+    var primaryLink = resolvePrimaryWorkLink(work, opts.myPlats);
+    var headLeft = opts.roleLabel
+      ? '<span class="disc-role-pill"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(opts.roleLabel + ' · ' + work.typeLabel) + '</span>'
+      : '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(work.typeLabel + ' · ' + work.fameLabel) + '</span>';
 
-    var vecBarHtml = '<div class="mvec-bars" aria-label="3축 작품 결 (호흡·온도·밀도)">' +
-      '<span><small>호흡</small><i><b style="width:' + work.pacing + '%"></b></i></span>' +
-      '<span><small>온도</small><i><b style="width:' + work.warmth + '%"></b></i></span>' +
-      '<span><small>밀도</small><i><b style="width:' + work.density + '%"></b></i></span>' +
+    var subLine = formatCleanMediaSub(work);
+    var vecInline = '<div class="mvec-inline" aria-label="3축 작품 결">' +
+      '<span>호흡 <b>' + work.pacing + '</b></span>' +
+      '<span>온도 <b>' + work.warmth + '</b></span>' +
+      '<span>밀도 <b>' + work.density + '</b></span>' +
     '</div>';
 
-    var primaryLink = resolvePrimaryWorkLink(work, opts.myPlats);
+    var secPlatsHtml = renderSecondaryPlatforms(work, opts.myPlats, primaryLink.label);
 
     return '<article class="kn-card kn-card--disc kn-card--media' + (isRevealed ? ' is-revealed' : '') + '" data-band="' + esc(work.band) + '" data-slug="' + esc(work.id) + '">' +
-      topBar +
       '<div class="kn-card__top">' +
-        '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(work.typeLabel + ' · ' + work.fameLabel) + '</span>' +
-        '<span class="kn-card__meta">' + esc(work.year + '년 · ' + (work.meta || work.eraLabel)) + '</span>' +
+        headLeft +
+        '<span class="kn-card__meta">' + esc(work.year + '년' + (work.meta ? (' · ' + work.meta) : '')) + '</span>' +
       '</div>' +
       '<div class="kn-card__maskable">' +
-        '<div class="kn-card__hero">' +
-          '<div class="kn-card__metric">' + esc(genresTxt) + '</div>' +
-          '<div class="kn-card__sub">' + esc(work.sub || (work.eraLabel + ' · ' + work.typeLabel)) + '</div>' +
-          vecBarHtml +
-        '</div>' +
-        '<div class="kn-card__foot">' +
-          '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer" data-seed-work="' + esc(work.id) + '">' + esc(work.title) + '</a></h3>' +
+        '<div class="kn-card__foot kn-card__foot--main">' +
+          '<h3 class="kn-card__title kn-card__title--work"><a class="kn-card__link" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer" data-seed-work="' + esc(work.id) + '">' + esc(work.title) + '</a></h3>' +
+          '<div class="mwork-sub">' + esc(subLine) + '</div>' +
           '<p class="kn-card__takeaway">' + esc(work.pitch) + '</p>' +
-          '<div class="mcard-actions">' +
-            '<a class="mcard-go-btn" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer">' +
-              '<span>' + esc(primaryLink.shortLabel + ' 바로 가기') + '</span>' + EXT_SVG +
-            '</a>' +
-            '<button type="button" class="mcard-twin-btn" data-pick-seed="' + esc(work.id) + '">닮은 결 찾기</button>' +
-          '</div>' +
+          vecInline +
         '</div>' +
         '<div class="blind-veil">' +
           '<div class="blind-veil__kicker">계급장 떼고 결로 고르기 · ' + esc(work.typeLabel + ' · ' + (work.meta || (work.year + '년'))) + '</div>' +
@@ -825,7 +822,15 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      renderWorkPlatforms(work, opts.myPlats) +
+      '<div class="mcard-foot">' +
+        '<div class="mcard-actions">' +
+          '<a class="mcard-go-btn" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span>' + esc(primaryLink.shortLabel + ' 바로 가기') + '</span>' + EXT_SVG +
+          '</a>' +
+          secPlatsHtml +
+        '</div>' +
+        '<button type="button" class="mcard-twin-btn" data-pick-seed="' + esc(work.id) + '" title="이 작품과 결이 닮은 다른 작품 찾기">비슷한 결</button>' +
+      '</div>' +
     '</article>';
   }
 

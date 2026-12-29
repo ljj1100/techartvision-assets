@@ -606,7 +606,29 @@
     return '<div class="kn-card__bar" aria-hidden="true"><span class="kn-bar-fill kn-bar-soft" style="width:' + Math.max(24, Math.min(92, spec.barPct || 60)) + '%"></span></div>';
   }
 
-  /* SEO-Safe Card: <article class="kn-card"> with intact <h3><a class="kn-card__link" href="...">Title</a></h3>,
+  function cleanCardTitle(rawTitle) {
+    var s = String(rawTitle || '').trim();
+    // Strip leading or trailing [시리즈 #N] bracket tag since the top badge already shows series + episode number
+    s = s.replace(/^\[\s*[^\]]+\]\s*/, '').replace(/\s*\[\s*[^\]]+(?:#\d+|Day\s*\d+)[^\]]*\]\s*$/i, '').trim();
+    return s || String(rawTitle || '').trim();
+  }
+
+  function cleanCardSummary(rawText, fallbackSub) {
+    var s = String(rawText || '').trim();
+    // Strip any leaked CSS rules or custom property declarations
+    s = s.replace(/\.[a-z0-9_-]+[\s\S]*?\{[\s\S]*?\}/gi, ' ')
+         .replace(/:root\s*\{[\s\S]*?\}/gi, ' ')
+         .replace(/--[a-z0-9_-]+\s*:[^;]+;?/gi, ' ')
+         .replace(/^\[\s*[^\]]+\]\s*/g, '')
+         .replace(/^만화로 쉽게 배우는 AI 교과서\s*\d+장(?:\(완결\))?입니다\.\s*/g, '')
+         .replace(/\s+/g, ' ')
+         .trim();
+    if (s.length < 18 && fallbackSub) s = fallbackSub;
+    if (s.length > 108) s = s.slice(0, 106).replace(/\s+\S*$/, '') + '…';
+    return s;
+  }
+
+  /* SEO-Safe Editorial Card: Clean Title-First Hierarchy (zero chopped 28px fragments, zero CSS leak),
    * full zero-truncation platform badges, and CSS-only Blind Mode veil + [정체 열기] button.
    */
   function renderDiscoveryCard(post, opts) {
@@ -614,41 +636,37 @@
     var keynoteHelper = opts.keynoteHelper;
     var spec = (keynoteHelper && keynoteHelper.getKeynoteSpec)
       ? keynoteHelper.getKeynoteSpec(post)
-      : { metric: post.title.slice(0, 11), sub: post.trackLabel || '', takeaway: post.excerpt || '', barStyle: 'band', barPct: 62, band: post.discBand || 'lab' };
-    var band = spec.band || post.discBand || 'lab';
+      : { takeaway: post.excerpt || '', band: post.discBand || 'lab' };
+    var band = (spec && spec.band) || post.discBand || 'lab';
     var mySet = opts.mySet || null;
     var isRevealed = !!(opts.revealedSet && opts.revealedSet.has(post.slug));
     var roleLabel = opts.roleLabel || '';
-    var resonance = opts.resonance || '';
     var badgeText = opts.badgeText || post.trackLabel || '';
     var numLabel = opts.numLabel || '';
     var openIdAttr = opts.useInlineReader ? (' data-open="' + esc(post.id) + '"') : '';
-    var meta = (post.readMin || 4) + '분 · ' + (post.eraLabel || (post.md || ''));
+    var dateTxt = post.md || (post.date ? post.date.slice(5).replace('-', '.') : '');
+    var meta = (post.readMin || 4) + '분 읽기' + (dateTxt ? (' · ' + dateTxt) : '');
 
-    var topHtml = roleLabel
-      ? '<div class="disc-role-bar">' +
-          '<span class="disc-role-pill" data-role="' + esc(opts.roleKey || 'hidden') + '"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(roleLabel) + '</span>' +
-          '<span class="disc-res-txt">' + esc(resonance) + '</span>' +
+    var headBadge = numLabel ? (badgeText + ' · ' + numLabel) : badgeText;
+    var cleanTitle = cleanCardTitle(post.title);
+    var summaryTxt = cleanCardSummary(post.excerpt || (spec && spec.takeaway) || '', post.trackLabel);
+
+    var topRowHtml = roleLabel
+      ? '<div class="kn-card__top">' +
+          '<span class="disc-role-pill" data-role="' + esc(opts.roleKey || 'hidden') + '"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(roleLabel + ' · ' + headBadge) + '</span>' +
+          '<span class="kn-card__meta">' + esc(meta) + '</span>' +
         '</div>'
-      : '';
+      : '<div class="kn-card__top">' +
+          '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(headBadge) + '</span>' +
+          '<span class="kn-card__meta">' + esc(meta) + '</span>' +
+        '</div>';
 
-    var headBadge = numLabel ? (numLabel + ' · ' + badgeText) : badgeText;
-
-    return '<article class="kn-card kn-card--disc' + (roleLabel ? ' is-tray-card' : '') + (isRevealed ? ' is-revealed' : '') + '" data-band="' + esc(band) + '" data-slug="' + esc(post.slug) + '">' +
-      topHtml +
-      '<div class="kn-card__top">' +
-        '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(headBadge) + '</span>' +
-        '<span class="kn-card__meta">' + esc(meta) + '</span>' +
-      '</div>' +
+    return '<article class="kn-card kn-card--disc kn-card--editorial' + (roleLabel ? ' is-tray-card' : '') + (isRevealed ? ' is-revealed' : '') + '" data-band="' + esc(band) + '" data-slug="' + esc(post.slug) + '">' +
+      topRowHtml +
       '<div class="kn-card__maskable">' +
-        '<div class="kn-card__hero">' +
-          '<div class="kn-card__metric">' + esc(spec.metric) + '</div>' +
-          '<div class="kn-card__sub">' + esc(spec.sub) + '</div>' +
-          renderSpecBar(spec) +
-        '</div>' +
-        '<div class="kn-card__foot">' +
-          '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(post.href || '#') + '"' + openIdAttr + ' data-disc-slug="' + esc(post.slug) + '">' + esc(post.title) + '</a></h3>' +
-          '<p class="kn-card__takeaway">' + esc(spec.takeaway) + '</p>' +
+        '<div class="kn-card__foot kn-card__foot--main">' +
+          '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(post.href || '#') + '" title="' + esc(post.title) + '"' + openIdAttr + ' data-disc-slug="' + esc(post.slug) + '">' + esc(cleanTitle) + '</a></h3>' +
+          '<p class="kn-card__takeaway">' + esc(summaryTxt) + '</p>' +
         '</div>' +
         '<div class="blind-veil">' +
           '<div class="blind-veil__kicker">계급장 떼고 결로 고르기 · ' + esc(post.readMin || 4) + '분 분량</div>' +
@@ -746,7 +764,7 @@
           '<span class="xo-bridge-pill"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(item.bridgeTag) + '</span>' +
           '<span class="kn-card__meta">' + esc((p.readMin || 4) + '분 · ' + (p.fameLabel || '수작')) + '</span>' +
         '</div>' +
-        '<h3 class="xo-card__title"><a class="kn-card__link" href="' + esc(p.href || '#') + '"' + openAttr + ' data-disc-slug="' + esc(p.slug) + '">' + esc(p.title) + '</a></h3>' +
+        '<h3 class="xo-card__title"><a class="kn-card__link" href="' + esc(p.href || '#') + '" title="' + esc(p.title) + '"' + openAttr + ' data-disc-slug="' + esc(p.slug) + '">' + esc(cleanCardTitle(p.title)) + '</a></h3>' +
         '<p class="xo-card__reason">' + esc(item.reason) + '</p>' +
         renderPlatformBadges(p.platforms, mySet) +
       '</article>';

@@ -160,7 +160,21 @@
       '.cbk-pchip:hover{color:var(--ink,#F5F5F7);border-color:var(--cbk-accent)}',
       '.cbk-pchip.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
       '.cbk-seo-preserve{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:0!important}',
-      '@media (max-width:820px){.cbk-shell{padding:15px 14px 16px;border-radius:18px}.cbk-desk{padding:12px 10px 14px}}'
+      /* Compact 7-Volume Book Cover Showcase for Homepage */
+      '.cbk-showcase{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;min-width:0}',
+      '.cbk-cov-card{--vc:#B62A20;display:flex;flex-direction:column;gap:9px;padding:10px;border-radius:18px;background:var(--bento,#161618);border:1px solid var(--line,rgba(255,255,255,.1));text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.22,.8,.24,1),border-color .18s,box-shadow .2s;min-width:0}',
+      'html[data-tone="paper"] .cbk-cov-card{background:#FFFFFF;border-color:rgba(29,29,31,.12)}',
+      '.cbk-cov-card:hover{transform:translateY(-4px);border-color:var(--vc);box-shadow:0 18px 34px -18px rgba(0,0,0,.72)}',
+      '.cbk-cov-thumb{position:relative;aspect-ratio:2/3;width:100%;border-radius:8px;overflow:hidden;background:#F4EDE0;box-shadow:4px 3px 0 #D8CEBC,6px 6px 14px rgba(0,0,0,.38)}',
+      '.cbk-cov-thumb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;z-index:2;background:linear-gradient(90deg,rgba(15,11,8,.34),rgba(255,255,255,.22) 55%,transparent)}',
+      '.cbk-cov-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
+      '.cbk-cov-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;font-family:var(--font-mono,monospace);font-size:10.5px}',
+      '.cbk-cov-badge{padding:1.5px 6px;border-radius:4px;background:var(--vc);color:#FFF9EE;font-weight:800}',
+      '.cbk-cov-cnt{color:var(--mute,#94959D);font-weight:600}',
+      '.cbk-cov-ttl{font-family:var(--font-display,sans-serif);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink,#F5F5F7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      'html[data-tone="paper"] .cbk-cov-ttl{color:#1D1D1F}',
+      '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
+      '@media (max-width:820px){.cbk-shell{padding:15px 14px 16px;border-radius:18px}.cbk-desk{padding:12px 10px 14px}.cbk-showcase{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 148px;scroll-snap-align:start}}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'tavComicBookStyles';
@@ -552,8 +566,43 @@
       }
     }, { passive: true });
 
+    function selectVolume(volId, startPage) {
+      var found = vols.find(function (v) { return v.id === volId; });
+      if (!found) return;
+      state.vol = found;
+      state.cursor = typeof startPage === 'number' ? normalizeCursor(startPage) : 0;
+      render();
+    }
+
     render();
-    return { shell: shell, turnNext: turnNext, turnPrev: turnPrev };
+    return { shell: shell, turnNext: turnNext, turnPrev: turnPrev, selectVolume: selectVolume };
+  }
+
+  function renderCoverShowcase(mountEl, manifest) {
+    injectStyles();
+    var vols = (manifest && manifest.volumes) || [];
+    if (!vols.length) return;
+    mountEl.innerHTML = '<div class="cbk-showcase" role="list" aria-label="주제별 독립 단행본 만화책 7권 표지 서가">' +
+      vols.map(function (v) {
+        return '<button type="button" role="listitem" class="cbk-cov-card" style="--vc:' + esc(v.accent || '#B62A20') + '" data-open-vol="' + esc(v.id) + '">' +
+          '<div class="cbk-cov-thumb"><img src="' + esc(imgUrl(v.cover)) + '" alt="' + esc(v.title + ' 표지') + '" loading="lazy"/></div>' +
+          '<div class="cbk-cov-meta"><span class="cbk-cov-badge">' + esc(v.badge) + '</span><span class="cbk-cov-cnt">' + v.pageCount + '쪽</span></div>' +
+          '<strong class="cbk-cov-ttl">' + esc(v.title) + '</strong>' +
+        '</button>';
+      }).join('') +
+    '</div>';
+    mountEl.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-open-vol]');
+      if (!card) return;
+      var vid = card.getAttribute('data-open-vol');
+      if (typeof global.__tavOpenComicVolume === 'function') {
+        global.__tavOpenComicVolume(vid);
+      } else if (global.TAV_MAIN_BOOK_READER) {
+        global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0);
+        var bs = document.getElementById('comicBookshelf');
+        if (bs) bs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   }
 
   function findMatchingVolumeAndPage(manifest, imgSrcs) {
@@ -573,11 +622,18 @@
   }
 
   function initOnPage(manifest) {
-    // 1) Dedicated Bookshelf Mount (Homepage #comicBookshelfMount or /p/webtoon.html #tavWebtoonShelf)
+    // 0) Compact 7-Volume Cover Showcase on Homepage (#comicCoverShowcase)
+    var coverMount = document.getElementById('comicCoverShowcase');
+    if (coverMount && !coverMount.dataset.cbkCoverMounted) {
+      coverMount.dataset.cbkCoverMounted = '1';
+      renderCoverShowcase(coverMount, manifest);
+    }
+
+    // 1) Dedicated Bookshelf Mount (Comics Tab #comicBookshelfMount or /p/webtoon.html #tavWebtoonShelf)
     var shelfMount = document.getElementById('comicBookshelfMount') || document.getElementById('tavWebtoonShelf');
     if (shelfMount && !shelfMount.dataset.cbkMounted) {
       shelfMount.dataset.cbkMounted = '1';
-      createReaderWidget(shelfMount, manifest, {
+      global.TAV_MAIN_BOOK_READER = createReaderWidget(shelfMount, manifest, {
         volId: 'vol1_ai_manga',
         startPage: 0,
         showShelf: true,
@@ -588,6 +644,14 @@
     // 2) Article Page In-Place Upgrade (.post-body figure.cy-comic-figure)
     var postBody = document.querySelector('.post-body') || document.querySelector('article');
     if (!postBody) return;
+    // Unwrap any legacy <details class="legacy-comic"> if present so the 3D reader is never hidden!
+    Array.prototype.slice.call(postBody.querySelectorAll('details.legacy-comic')).forEach(function (det) {
+      var figInside = det.querySelector('figure.cy-comic-figure, img');
+      if (figInside && det.parentNode) {
+        det.parentNode.insertBefore(figInside, det);
+        det.parentNode.removeChild(det);
+      }
+    });
     var figs = Array.prototype.slice.call(postBody.querySelectorAll('figure.cy-comic-figure'));
     if (!figs.length) return;
 
@@ -620,7 +684,8 @@
 
   function boot() {
     if (isCrawler()) return;
-    var hasTarget = document.getElementById('comicBookshelfMount') ||
+    var hasTarget = document.getElementById('comicCoverShowcase') ||
+      document.getElementById('comicBookshelfMount') ||
       document.getElementById('tavWebtoonShelf') ||
       document.querySelector('figure.cy-comic-figure');
     if (!hasTarget) return;
