@@ -573,9 +573,8 @@
     return list;
   }
 
-  /* ---------- UI Renderers (Zero Emoji, Inline SVG Only, SEO-Safe Blind Veil) ---------- */
+  /* ---------- UI Renderers (Zero Emoji, Inline SVG Only) ---------- */
   var CHECK_SVG = '<svg class="plat-chk" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.2"/></svg>';
-  var EYE_SVG = '<svg class="ic-xs" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.2 10S5.2 4.8 10 4.8 17.8 10 17.8 10 14.8 15.2 10 15.2 2.2 10 2.2 10z"/><circle cx="10" cy="10" r="2.4"/></svg>';
 
   function renderPlatformBadges(platforms, mySet) {
     var list = Array.isArray(platforms) ? platforms : [];
@@ -628,9 +627,7 @@
     return s;
   }
 
-  /* SEO-Safe Editorial Card: Clean Title-First Hierarchy (zero chopped 28px fragments, zero CSS leak),
-   * full zero-truncation platform badges, and CSS-only Blind Mode veil + [정체 열기] button.
-   */
+  /* SEO-Safe Editorial Card: Clean Title-First Hierarchy & full zero-truncation platform badges */
   function renderDiscoveryCard(post, opts) {
     opts = opts || {};
     var keynoteHelper = opts.keynoteHelper;
@@ -639,7 +636,6 @@
       : { takeaway: post.excerpt || '', band: post.discBand || 'lab' };
     var band = (spec && spec.band) || post.discBand || 'lab';
     var mySet = opts.mySet || null;
-    var isRevealed = !!(opts.revealedSet && opts.revealedSet.has(post.slug));
     var roleLabel = opts.roleLabel || '';
     var badgeText = opts.badgeText || post.trackLabel || '';
     var numLabel = opts.numLabel || '';
@@ -661,20 +657,12 @@
           '<span class="kn-card__meta">' + esc(meta) + '</span>' +
         '</div>';
 
-    return '<article class="kn-card kn-card--disc kn-card--editorial' + (roleLabel ? ' is-tray-card' : '') + (isRevealed ? ' is-revealed' : '') + '" data-band="' + esc(band) + '" data-slug="' + esc(post.slug) + '">' +
+    return '<article class="kn-card kn-card--disc kn-card--editorial' + (roleLabel ? ' is-tray-card' : '') + '" data-band="' + esc(band) + '" data-slug="' + esc(post.slug) + '">' +
       topRowHtml +
       '<div class="kn-card__maskable">' +
         '<div class="kn-card__foot kn-card__foot--main">' +
           '<h3 class="kn-card__title"><a class="kn-card__link" href="' + esc(post.href || '#') + '" title="' + esc(post.title) + '"' + openIdAttr + ' data-disc-slug="' + esc(post.slug) + '">' + esc(cleanTitle) + '</a></h3>' +
           '<p class="kn-card__takeaway">' + esc(summaryTxt) + '</p>' +
-        '</div>' +
-        '<div class="blind-veil">' +
-          '<div class="blind-veil__kicker">계급장 떼고 결로 고르기 · ' + esc(post.readMin || 4) + '분 분량</div>' +
-          '<p class="blind-veil__pitch">' + esc(post.blindPitch) + '</p>' +
-          '<div class="blind-veil__acts">' +
-            '<button type="button" class="blind-reveal-btn" data-reveal-slug="' + esc(post.slug) + '">' + EYE_SVG + '<span>정체 열기</span></button>' +
-            '<a class="blind-go-link" href="' + esc(post.href || '#') + '"' + openIdAttr + ' data-disc-slug="' + esc(post.slug) + '">바로 읽기</a>' +
-          '</div>' +
         '</div>' +
       '</div>' +
       renderPlatformBadges(post.platforms, mySet) +
@@ -794,8 +782,8 @@
     getAvailablePlatforms: getAvailablePlatforms,
     loadMyPlatforms: loadMyPlatforms,
     saveMyPlatforms: saveMyPlatforms,
-    loadBlindMode: function () { return loadBoolPref(STORAGE_BLIND, false); },
-    saveBlindMode: function (v) { saveBoolPref(STORAGE_BLIND, v); },
+    loadBlindMode: function () { try { localStorage.removeItem(STORAGE_BLIND); } catch (e) {} return false; },
+    saveBlindMode: function () { try { localStorage.removeItem(STORAGE_BLIND); } catch (e) {} },
     loadFreshOnly: function () { return loadBoolPref(STORAGE_FRESH_ONLY, false); },
     saveFreshOnly: function (v) { saveBoolPref(STORAGE_FRESH_ONLY, v); },
     loadCooldownMap: loadCooldownMap,
