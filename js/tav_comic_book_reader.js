@@ -670,7 +670,24 @@
     var figs = Array.prototype.slice.call(postBody.querySelectorAll('figure.cy-comic-figure'));
     if (!figs.length) return;
 
-    var srcs = figs.map(function (f) {
+    var comicImgSet = {};
+    (manifest.volumes || []).forEach(function (v) {
+      (v.pages || []).forEach(function (pg) {
+        if (pg && pg.img) comicImgSet[pg.img] = true;
+      });
+    });
+
+    var comicFigs = figs.filter(function (f) {
+      var im = f.querySelector('img');
+      var src = im ? (im.getAttribute('src') || '') : '';
+      var fn = (src.split('/').pop() || '').split('?')[0];
+      if (!fn) return false;
+      if (/_diagram\.|_real_site\.|_capture\.|_ui\./i.test(fn)) return false;
+      return !!comicImgSet[fn];
+    });
+    if (!comicFigs.length) return;
+
+    var srcs = comicFigs.map(function (f) {
       var im = f.querySelector('img');
       return im ? (im.getAttribute('src') || '') : '';
     }).filter(Boolean);
@@ -680,10 +697,10 @@
 
     var mountBox = document.createElement('div');
     mountBox.className = 'cbk-article-mount';
-    figs[0].parentNode.insertBefore(mountBox, figs[0]);
+    comicFigs[0].parentNode.insertBefore(mountBox, comicFigs[0]);
 
-    // Visually hide static comic figures while preserving 100% intact <img> DOM nodes for SEO crawlers!
-    figs.forEach(function (f) {
+    // Visually hide ONLY the actual comic-page figures (never _diagram or _real_site figures!), preserving <img> DOM nodes for SEO crawlers!
+    comicFigs.forEach(function (f) {
       f.classList.add('cbk-seo-preserve');
       f.setAttribute('aria-hidden', 'true');
     });
