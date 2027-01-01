@@ -364,6 +364,7 @@
       '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
       '@media (max-width:820px){.cbk-shell{margin:6px 0 16px;padding:12px 10px 14px;border-radius:18px}.cbk-desk{padding:8px 6px 10px;border-radius:14px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 144px;scroll-snap-align:start}}',
       '@media (max-width:720px){.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-fs-btn[data-fs-act="toggle-mode"]{display:none}}',
+      '@media (max-width:430px){.cbk-fs-snd-txt{display:none}}',
       '@media (max-width:560px){.cbk-top{gap:8px;margin-bottom:8px}.cbk-vol-title{font-size:16.5px}.cbk-vol-sub{font-size:11.8px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn{height:35px;padding:0 10px;font-size:11.8px}.cbk-bar{flex-direction:column;align-items:stretch;gap:9px;margin-top:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:40px;font-size:12.5px}.cbk-fs-stage{padding:calc(52px + env(safe-area-inset-top,0px)) 0 calc(108px + env(safe-area-inset-bottom,0px))}.cbk-fs-sidehint{display:none}.cbk-fs-btn{padding:0 9px;font-size:12px;min-height:36px}.comics-view__head{padding:11px 13px!important;border-radius:16px!important;gap:8px!important}.comics-view__head .sec-kicker{display:none!important}.comics-view__head .sec-title{font-size:17px!important}.comics-view__acts{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}.comics-view__acts .btn{min-height:38px!important;justify-content:center!important;padding:0 10px!important;font-size:12px!important}#comicsOpenFsBtn{grid-column:1/-1!important;min-height:42px!important;font-size:13px!important}}',
       /* Harmonize legacy /p/webtoon.html cards & modal with dark/paper theme tokens */
       'html:not([data-tone="paper"]) .wt-intro,html:not([data-tone="paper"]) .wt-toolbar,html:not([data-tone="paper"]) .wt-card,html:not([data-tone="paper"]) .wt-guide,html:not([data-tone="paper"]) .wt-arcade-cta,html:not([data-tone="paper"]) .wt-modal-inner{background:var(--bento,#161618)!important;border-color:var(--line-2,rgba(255,255,255,.14))!important;color:var(--ink-2,#D2D2D7)!important}',
@@ -855,7 +856,14 @@
             '<button type="button" class="cbk-fs-btn' + (state.fsDrawer === 'toc' ? ' is-on' : '') + '" data-fs-act="toggle-toc">목차</button>' +
             '<button type="button" class="cbk-fs-btn' + (state.fsZoom > 1 ? ' is-on' : '') + '" data-fs-act="toggle-zoom">' + (state.fsZoom > 1 ? '1x' : '2x') + '</button>' +
             '<button type="button" class="cbk-fs-btn" data-fs-act="toggle-mode">' + (isSingle ? '양면' : '한쪽') + '</button>' +
-            '<button type="button" class="cbk-fs-btn' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound">소리 ' + (state.soundOn ? '켬' : '끔') + '</button>' +
+            '<button type="button" class="cbk-fs-btn' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound" aria-label="책장 소리 ' + (state.soundOn ? '켬' : '끔') + '" aria-pressed="' + (state.soundOn ? 'true' : 'false') + '">' +
+              '<svg class="cbk-ic" viewBox="0 0 20 20">' +
+                (state.soundOn
+                  ? '<path d="M3 8h3l4-3v10l-4-3H3zM13.5 7.5a4 4 0 0 1 0 5M15.8 5.2a7 7 0 0 1 0 9.6"/>'
+                  : '<path d="M3 8h3l4-3v10l-4-3H3zM13 8l4 4M17 8l-4 4"/>') +
+              '</svg>' +
+              '<span class="cbk-fs-snd-txt">소리 ' + (state.soundOn ? '켬' : '끔') + '</span>' +
+            '</button>' +
           '</div>' +
         '</header>' +
         '<button type="button" class="cbk-fs-hud-pill" data-fs-act="show-hud">메뉴 보기</button>' +
@@ -1066,6 +1074,32 @@
           else turnPrev();
         }
       }, { passive: true });
+
+      // Desktop mouse drag panning when 2x zoomed in
+      var mouseDragging = false;
+      root.addEventListener('mousedown', function (e) {
+        if (state.fsZoom <= 1 || e.button !== 0 || !e.target.closest('.cbk-fs-stage') || e.target.closest('button')) return;
+        mouseDragging = true;
+        moved = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        basePanX = state.fsPanX;
+        basePanY = state.fsPanY;
+      });
+      global.addEventListener('mousemove', function (e) {
+        if (!mouseDragging) return;
+        var dx = e.clientX - dragStartX;
+        var dy = e.clientY - dragStartY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        state.fsPanX = basePanX + dx;
+        state.fsPanY = basePanY + dy;
+        applyFsZoomTransform(true);
+      });
+      global.addEventListener('mouseup', function () {
+        if (!mouseDragging) return;
+        mouseDragging = false;
+        applyFsZoomTransform(false);
+      });
     }
 
     function openFullscreen(tryNativeApi) {
@@ -1091,7 +1125,7 @@
       } catch (e) {}
     }
 
-    function closeFullscreen(fromPopstate) {
+    function closeFullscreen(fromPopstate, skipHistoryBack) {
       if (!state.fullscreen) return;
       state.fullscreen = false;
       state.fsDrawer = null;
@@ -1103,13 +1137,15 @@
       if (fsEl && fsEl.parentNode) fsEl.parentNode.removeChild(fsEl);
       fsEl = null;
       unlockBodyScroll();
-      if (!fromPopstate && fsPushedHistory) {
+      if (!fromPopstate && !skipHistoryBack && fsPushedHistory) {
         fsPushedHistory = false;
         try {
           if (global.history && global.history.state && global.history.state.cbkFs) {
             global.history.back();
           }
         } catch (e) {}
+      } else if (skipHistoryBack) {
+        fsPushedHistory = false;
       }
       render();
     }
@@ -1521,7 +1557,7 @@
           }, 55);
         } else if (dest === 'home' && document.getElementById('comicBookshelf')) {
           if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.isFullscreen()) {
-            global.TAV_MAIN_BOOK_READER.closeFullscreen(false);
+            global.TAV_MAIN_BOOK_READER.closeFullscreen(false, true);
           }
           if (/^#(comics|works)/i.test(global.location.hash || '')) {
             setTimeout(function () {
