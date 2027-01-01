@@ -364,7 +364,17 @@
       '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
       '@media (max-width:820px){.cbk-shell{margin:6px 0 16px;padding:12px 10px 14px;border-radius:18px}.cbk-desk{padding:8px 6px 10px;border-radius:14px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 144px;scroll-snap-align:start}}',
       '@media (max-width:720px){.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-fs-btn[data-fs-act="toggle-mode"]{display:none}}',
-      '@media (max-width:560px){.cbk-top{gap:8px;margin-bottom:8px}.cbk-vol-title{font-size:16.5px}.cbk-vol-sub{font-size:11.8px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn{height:35px;padding:0 10px;font-size:11.8px}.cbk-bar{flex-direction:column;align-items:stretch;gap:9px;margin-top:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:40px;font-size:12.5px}.cbk-fs-stage{padding:calc(52px + env(safe-area-inset-top,0px)) 0 calc(108px + env(safe-area-inset-bottom,0px))}.cbk-fs-sidehint{display:none}.cbk-fs-btn{padding:0 9px;font-size:12px;min-height:36px}}'
+      '@media (max-width:560px){.cbk-top{gap:8px;margin-bottom:8px}.cbk-vol-title{font-size:16.5px}.cbk-vol-sub{font-size:11.8px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn{height:35px;padding:0 10px;font-size:11.8px}.cbk-bar{flex-direction:column;align-items:stretch;gap:9px;margin-top:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:40px;font-size:12.5px}.cbk-fs-stage{padding:calc(52px + env(safe-area-inset-top,0px)) 0 calc(108px + env(safe-area-inset-bottom,0px))}.cbk-fs-sidehint{display:none}.cbk-fs-btn{padding:0 9px;font-size:12px;min-height:36px}.comics-view__head{padding:11px 13px!important;border-radius:16px!important;gap:8px!important}.comics-view__head .sec-kicker{display:none!important}.comics-view__head .sec-title{font-size:17px!important}.comics-view__acts{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}.comics-view__acts .btn{min-height:38px!important;justify-content:center!important;padding:0 10px!important;font-size:12px!important}#comicsOpenFsBtn{grid-column:1/-1!important;min-height:42px!important;font-size:13px!important}}',
+      /* Harmonize legacy /p/webtoon.html cards & modal with dark/paper theme tokens */
+      'html:not([data-tone="paper"]) .wt-intro,html:not([data-tone="paper"]) .wt-toolbar,html:not([data-tone="paper"]) .wt-card,html:not([data-tone="paper"]) .wt-guide,html:not([data-tone="paper"]) .wt-arcade-cta,html:not([data-tone="paper"]) .wt-modal-inner{background:var(--bento,#161618)!important;border-color:var(--line-2,rgba(255,255,255,.14))!important;color:var(--ink-2,#D2D2D7)!important}',
+      'html:not([data-tone="paper"]) .wt-intro strong,html:not([data-tone="paper"]) .wt-card-title,html:not([data-tone="paper"]) .wt-guide h2,html:not([data-tone="paper"]) .wt-guide-card strong,html:not([data-tone="paper"]) .wt-modal-title{color:var(--ink,#F5F5F7)!important}',
+      'html:not([data-tone="paper"]) .wt-guide-card,html:not([data-tone="paper"]) .wt-btn,html:not([data-tone="paper"]) .wt-chip,html:not([data-tone="paper"]) .wt-ep-tag,html:not([data-tone="paper"]) .wt-modal-close{background:var(--surf,#1E1E22)!important;border-color:var(--line-2,rgba(255,255,255,.15))!important;color:var(--ink-2,#D2D2D7)!important}',
+      'html:not([data-tone="paper"]) .wt-btn.is-on{background:var(--brass-soft,rgba(216,176,122,.18))!important;border-color:var(--brass,#D8B07A)!important;color:var(--brass-txt,#E6C594)!important}',
+      'html:not([data-tone="paper"]) .wt-chip.is-on{background:#B62A20!important;border-color:#B62A20!important;color:#FFF9EE!important}',
+      'html:not([data-tone="paper"]) .wt-count-badge,html:not([data-tone="paper"]) .wt-read-link{background:var(--brass-soft,rgba(216,176,122,.14))!important;border-color:rgba(216,176,122,.35)!important;color:var(--brass-txt,#E6C594)!important}',
+      'html:not([data-tone="paper"]) .wt-snippet,html:not([data-tone="paper"]) .wt-ep-date{color:var(--mute,#94959D)!important}',
+      'html:not([data-tone="paper"]) .wt-guide-card a{color:var(--brass-txt,#E6C594)!important}',
+      '.wt-fs-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--brass,#D8B07A);background:var(--brass-soft,rgba(216,176,122,.16));color:var(--brass-txt,#E6C594);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:8px}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'tavComicBookStyles';
@@ -1432,6 +1442,11 @@
       var vid = card.getAttribute('data-open-vol');
       if (typeof global.__tavOpenComicVolume === 'function') {
         global.__tavOpenComicVolume(vid);
+        if (isMobileViewport()) {
+          setTimeout(function () {
+            if (global.TAV_MAIN_BOOK_READER) global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0, true);
+          }, 50);
+        }
       } else if (global.TAV_MAIN_BOOK_READER) {
         global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0, true);
         var bs = document.getElementById('comicBookshelf');
@@ -1462,6 +1477,124 @@
     Array.prototype.slice.call(document.querySelectorAll('[data-cbk-total-pages]')).forEach(function (el) {
       el.textContent = String(tot);
     });
+    // Also keep any older static eyebrow copy ("총 159쪽") automatically in sync
+    Array.prototype.slice.call(document.querySelectorAll('#comicShowcaseSec .sec-kicker, #comicBookshelf .sec-kicker')).forEach(function (el) {
+      if (el.querySelector('[data-cbk-total-pages]')) return;
+      if (/\d+쪽/.test(el.textContent || '')) {
+        el.textContent = (el.textContent || '').replace(/\d+쪽/, tot + '쪽');
+      }
+    });
+  }
+
+  var hostShellWired = false;
+  function enhanceComicHostShell(manifest) {
+    if (hostShellWired) return;
+    hostShellWired = true;
+
+    // 1) Ensure prominent '전체화면으로 읽기' CTA exists in #comicBookshelf .comics-view__acts
+    var acts = document.querySelector('#comicBookshelf .comics-view__acts');
+    if (acts && !document.getElementById('comicsOpenFsBtn')) {
+      var fsBtn = document.createElement('button');
+      fsBtn.type = 'button';
+      fsBtn.id = 'comicsOpenFsBtn';
+      fsBtn.className = 'btn btn--brass btn--sm';
+      fsBtn.textContent = '전체화면으로 읽기';
+      fsBtn.addEventListener('click', function () {
+        if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.openFullscreen) {
+          global.TAV_MAIN_BOOK_READER.openFullscreen(true);
+        }
+      });
+      acts.insertBefore(fsBtn, acts.firstChild);
+    }
+
+    // 2) On mobile (<=820px), clicking bottom nav '만화책' or '3D 만화책 리더 펼치기' auto-opens Fullscreen,
+    //    and returning Home cleans up stale #comics / #works URL hashes.
+    document.addEventListener('click', function (e) {
+      var goEl = e.target.closest('[data-go]');
+      if (goEl) {
+        var dest = goEl.getAttribute('data-go');
+        if (dest === 'comics' && document.getElementById('comicBookshelf') && isMobileViewport()) {
+          setTimeout(function () {
+            if (global.TAV_MAIN_BOOK_READER && !global.TAV_MAIN_BOOK_READER.isFullscreen()) {
+              global.TAV_MAIN_BOOK_READER.openFullscreen(false);
+            }
+          }, 55);
+        } else if (dest === 'home' && document.getElementById('comicBookshelf')) {
+          if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.isFullscreen()) {
+            global.TAV_MAIN_BOOK_READER.closeFullscreen(false);
+          }
+          if (/^#(comics|works)/i.test(global.location.hash || '')) {
+            setTimeout(function () {
+              try { global.history.replaceState(null, '', global.location.pathname + global.location.search); } catch (err) {}
+            }, 20);
+          }
+        }
+      }
+      if (e.target.closest('#openComicReaderBtn') && isMobileViewport()) {
+        setTimeout(function () {
+          if (global.TAV_MAIN_BOOK_READER && !global.TAV_MAIN_BOOK_READER.isFullscreen()) {
+            global.TAV_MAIN_BOOK_READER.openFullscreen(false);
+          }
+        }, 55);
+      }
+    });
+
+    // 3) If landing directly on /#comics (or /#comics-volX) on mobile, open mobile fullscreen automatically
+    var hashMatch = (global.location.hash || '').match(/^#comics(?:-(vol\d_[a-z0-9_]+))?$/i);
+    if (hashMatch && document.getElementById('comicBookshelf') && isMobileViewport()) {
+      setTimeout(function () {
+        if (global.TAV_MAIN_BOOK_READER && !global.TAV_MAIN_BOOK_READER.isFullscreen()) {
+          global.TAV_MAIN_BOOK_READER.selectVolume(hashMatch[1] || null, hashMatch[1] ? 0 : undefined, true);
+        }
+      }, 90);
+    }
+
+    // 4) /p/webtoon.html upgrades: highlight '만화책' in rail nav, inject fullscreen CTA, fix #wt-modal focus warning
+    if (document.getElementById('tavWebtoonShelf')) {
+      Array.prototype.slice.call(document.querySelectorAll('#railNav .rail-btn')).forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-go') === 'comics');
+      });
+      var wtIntro = document.querySelector('.wt-intro');
+      if (wtIntro && !document.getElementById('wtOpenBookFs')) {
+        var wtFsBtn = document.createElement('button');
+        wtFsBtn.type = 'button';
+        wtFsBtn.id = 'wtOpenBookFs';
+        wtFsBtn.className = 'wt-fs-cta';
+        wtFsBtn.textContent = '단행본 전체화면 열기';
+        wtFsBtn.addEventListener('click', function () {
+          if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.openFullscreen) {
+            global.TAV_MAIN_BOOK_READER.openFullscreen(true);
+          }
+        });
+        wtIntro.appendChild(wtFsBtn);
+      }
+      var wtModal = document.getElementById('wt-modal');
+      var wtClose = document.getElementById('wt-modal-close');
+      if (wtClose && wtModal) {
+        wtClose.addEventListener('click', function () {
+          try { wtClose.blur(); } catch (err) {}
+        }, true);
+      }
+    }
+
+    // 5) Restore click-to-zoom lightbox on _diagram / _real_site images inside article pages
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbTitle = document.getElementById('lbTitle');
+    if (lb && lbImg && document.body.classList.contains('is-item')) {
+      Array.prototype.slice.call(document.querySelectorAll('.post-body figure.cy-comic-figure img')).forEach(function (im) {
+        var s = im.getAttribute('src') || '';
+        if (/_diagram\.|_real_site\.|_capture\.|_ui\./i.test(s) && !im.dataset.cbkZoomBound) {
+          im.dataset.cbkZoomBound = '1';
+          im.style.cursor = 'zoom-in';
+          im.addEventListener('click', function () {
+            lbImg.src = s;
+            if (lbTitle) lbTitle.textContent = im.getAttribute('alt') || document.title;
+            if (lb.showModal) lb.showModal();
+          });
+        }
+      });
+    }
   }
 
   function initOnPage(manifest) {
@@ -1493,6 +1626,7 @@
         global.TAV_MAIN_BOOK_READER.selectVolume(pendingVol || null, pendingVol ? 0 : undefined, pendingAutoFs);
       }
     }
+    enhanceComicHostShell(manifest);
 
     // 2) Article Page In-Place Upgrade (.post-body figure.cy-comic-figure)
     var postBody = document.querySelector('.post-body') || document.querySelector('article');
