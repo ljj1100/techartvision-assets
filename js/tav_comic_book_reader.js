@@ -1,9 +1,11 @@
-/* TAV 7-Volume Separated Printed Tankobon & 3D Page-Flip Comic Book Reader (V18)
- * - Strictly separates comics into 7 topic-specific physical comic book volumes (never mixes unrelated topics)
- * - Realistic 3D CSS double-sided paper page-turning animation (spine hinge, sweeping paper highlight, cast shadow, corner curl)
- * - Supports 2-Page Open Book Spread (Desktop) & 1-Page Large Leaf Flip (Mobile / Zoom toggle)
- * - Automatically upgrades article comic figures in-place (SEO-safe: preserves original <img> in DOM & skips search crawlers)
- * - Also mounts a 7-Volume Printed Comic Bookshelf on homepage (#comicBookshelfDeck) and /p/webtoon.html
+/* TAV 7-Volume Separated Printed Tankobon & Mobile Fullscreen Comic Book Reader (V25)
+ * - Strictly separates comics into 7 topic-specific physical comic book volumes (160+ pages)
+ * - Zero-glitch timer/animation cancellation (rapid clicks, volume swaps, and mode toggles never freeze or corrupt page state)
+ * - Full-featured Mobile Fullscreen Reader (100dvh edge-to-edge overlay, iOS/Android safe-area insets, Android Back popstate sync,
+ *   3-zone instant tap, immersive HUD auto-hide, 2x zoom & drag pan, horizontal swipe, in-fullscreen 7-volume & full-TOC drawers, range scrubber)
+ * - 2-Page spread dual-episode link support (left & right episodes both directly reachable — never hides right-page article links)
+ * - Complete (untruncated) Endpaper TOC, horizontal auto-centering for page/volume strips, keyboard Arrow/Escape support
+ * - SEO-safe article in-place upgrade (only hides comic-page figures; preserves _diagram and _real_site figures untouched)
  * - Zero Unicode emojis, zero external dependencies, $0 static CDN manifest
  */
 (function (global) {
@@ -21,6 +23,14 @@
 
   var CDN_ROOT = global.__TAV_COMIC_ASSET_BASE__ || 'https://cdn.jsdelivr.net/gh/ljj1100/techartvision-assets@main';
   var MANIFEST_URL = CDN_ROOT + '/data/comics/volumes_v1.json';
+  var SOUND_STORAGE_KEY = 'tav_cbk_sound_v1';
+
+  function loadSoundPref() {
+    try { return global.localStorage && global.localStorage.getItem(SOUND_STORAGE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function saveSoundPref(on) {
+    try { if (global.localStorage) global.localStorage.setItem(SOUND_STORAGE_KEY, on ? '1' : '0'); } catch (e) {}
+  }
 
   function imgUrl(fn) {
     if (!fn) return '';
@@ -28,7 +38,19 @@
     return CDN_ROOT + '/' + String(fn).replace(/^\//, '');
   }
 
-  /* Optional synthesized 45ms paper page-turn rustle via WebAudio (no external MP3 needed) */
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function isMobileViewport() {
+    return (global.innerWidth || document.documentElement.clientWidth || 1024) <= 820;
+  }
+
+  function isNarrowFullscreen() {
+    return (global.innerWidth || document.documentElement.clientWidth || 1024) < 768;
+  }
+
+  /* Synthesized 85ms paper page-turn rustle via WebAudio (no external MP3 needed) */
   var audioCtx = null;
   function playPaperFlipSound() {
     try {
@@ -57,9 +79,94 @@
     } catch (e) {}
   }
 
+  /* Global active fullscreen reader + keyboard handler singleton */
+  var activeFullscreenApi = null;
+  var savedScrollY = 0;
+  var fsPushedHistory = false;
+  var keyboardBound = false;
+
+  function lockBodyScroll() {
+    if (document.documentElement.classList.contains('cbk-fs-lock')) return;
+    savedScrollY = global.scrollY || global.pageYOffset || 0;
+    document.documentElement.classList.add('cbk-fs-lock');
+    document.body.classList.add('cbk-fs-lock');
+  }
+
+  function unlockBodyScroll() {
+    if (!document.documentElement.classList.contains('cbk-fs-lock')) return;
+    document.documentElement.classList.remove('cbk-fs-lock');
+    document.body.classList.remove('cbk-fs-lock');
+    try { global.scrollTo(0, savedScrollY); } catch (e) {}
+  }
+
+  function tryRequestNativeFullscreen(el) {
+    try {
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (typeof fn === 'function' && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        var res = fn.call(el);
+        if (res && typeof res.catch === 'function') res.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function tryExitNativeFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        var fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (typeof fn === 'function') {
+          var res = fn.call(document);
+          if (res && typeof res.catch === 'function') res.catch(function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function bindGlobalListenersOnce() {
+    if (keyboardBound) return;
+    keyboardBound = true;
+
+    global.addEventListener('popstate', function () {
+      if (activeFullscreenApi && fsPushedHistory) {
+        fsPushedHistory = false;
+        activeFullscreenApi.closeFullscreen(true);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) {
+        if (e.key === 'Escape' && activeFullscreenApi) {
+          e.preventDefault();
+          activeFullscreenApi.handleEscape();
+        }
+        return;
+      }
+      if (document.querySelector('dialog[open]')) return;
+
+      if (activeFullscreenApi) {
+        if (e.key === 'Escape') { e.preventDefault(); activeFullscreenApi.handleEscape(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); activeFullscreenApi.turnNext(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); activeFullscreenApi.turnPrev(); }
+        return;
+      }
+
+      // Keyboard navigation for visible bookshelf reader (non-fullscreen)
+      var mainReader = global.TAV_MAIN_BOOK_READER;
+      if (mainReader && mainReader.shell && mainReader.shell.offsetParent !== null) {
+        var sec = document.getElementById('comicBookshelf');
+        var isWebtoon = !!document.getElementById('tavWebtoonShelf');
+        if (isWebtoon || (sec && !sec.hidden)) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); mainReader.turnNext(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); mainReader.turnPrev(); }
+        }
+      }
+    });
+  }
+
   function injectStyles() {
     if (document.getElementById('tavComicBookStyles')) return;
     var css = [
+      'html.cbk-fs-lock,body.cbk-fs-lock{overflow:hidden!important;overscroll-behavior:none!important}',
       '.cbk-shell{--cbk-accent:#B62A20;width:100%;max-width:100%;box-sizing:border-box;margin:14px 0 24px;padding:20px 22px 22px;border-radius:24px;background:var(--bento,#161618);border:1px solid var(--line-2,rgba(255,255,255,.16));box-shadow:0 22px 48px -26px rgba(0,0,0,.82);color:var(--ink,#F5F5F7);font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);min-width:0;overflow:hidden}',
       'html[data-tone="paper"] .cbk-shell{background:#FFFFFF;border-color:rgba(29,29,31,.14);box-shadow:0 18px 42px -24px rgba(29,29,31,.16);color:#1D1D1F}',
       '.cbk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px}',
@@ -70,11 +177,13 @@
       '.cbk-vol-title{font-family:var(--font-display,"SUIT Variable",sans-serif);font-size:clamp(18px,1.9vw,23px);font-weight:800;letter-spacing:-.03em;margin:0!important;padding:0!important;border:0!important;color:inherit;line-height:1.28}',
       '.cbk-vol-sub{font-size:12.8px;color:var(--mute,#94959D);margin:0!important;line-height:1.45}',
       '.cbk-ctrls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}',
-      '.cbk-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,.16));background:var(--surf,#1E1E22);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:border-color .16s,background .16s,transform .14s}',
+      '.cbk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,.16));background:var(--surf,#1E1E22);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .16s,background .16s,transform .14s}',
       'html[data-tone="paper"] .cbk-btn{background:#F3EFE6;border-color:rgba(29,29,31,.15)}',
       '.cbk-btn:hover:not(:disabled){border-color:var(--cbk-accent);transform:translateY(-1px)}',
       '.cbk-btn:disabled{opacity:.38;cursor:default}',
       '.cbk-btn.is-on{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
+      '.cbk-btn--fs{border-color:rgba(216,176,122,.48);background:rgba(216,176,122,.14);color:var(--brass-txt,#E6C594)}',
+      'html[data-tone="paper"] .cbk-btn--fs{border-color:rgba(156,102,38,.42);background:rgba(156,102,38,.12);color:#7D4E16}',
       '.cbk-ic{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}',
 
       /* 7-Volume Separated Bookshelf Strip */
@@ -90,50 +199,56 @@
       /* Desk Stage & Open Physical Book */
       '.cbk-desk{position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:18px 16px 20px;border-radius:20px;background:radial-gradient(circle at 50% 35%,rgba(236,226,204,.10),rgba(8,8,10,.45)),#111114;border:1px solid rgba(255,255,255,.08);perspective:2400px;user-select:none}',
       'html[data-tone="paper"] .cbk-desk{background:radial-gradient(circle at 50% 30%,#FAF6EC,#E4DDD0);border-color:rgba(29,29,31,.12)}',
-      '.cbk-book-wrap{position:relative;width:100%;max-width:940px;box-sizing:border-box;margin:0 auto;perspective:2600px;transition:transform .38s cubic-bezier(.22,.8,.24,1),opacity .28s}',
-      '.cbk-book-wrap.is-swapping{transform:scale(.965) translateY(6px);opacity:.45}',
+      '.cbk-book-wrap{position:relative;width:100%;max-width:940px;box-sizing:border-box;margin:0 auto;perspective:2600px;transition:transform .28s cubic-bezier(.22,.8,.24,1),opacity .22s}',
+      '.cbk-book-wrap.is-swapping{transform:scale(.968) translateY(5px);opacity:.48}',
       '.cbk-book-wrap.is-single{width:100%;max-width:min(100%,520px)}',
 
       '.cbk-spread{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#F4EDE0;border-radius:8px;box-shadow:0 26px 50px -18px rgba(0,0,0,.72),0 2px 0 #D8CEBC,0 5px 0 #C4B9A5,6px 0 0 #DDD4C3,-6px 0 0 #DDD4C3;transform-style:preserve-3d;perspective:2600px}',
       '.cbk-book-wrap.is-single .cbk-spread{grid-template-columns:1fr;box-shadow:0 24px 46px -18px rgba(0,0,0,.68),5px 0 0 #DDD4C3,9px 2px 0 #C8BDA8}',
 
       '.cbk-page{position:relative;aspect-ratio:2/3;background:#F6F0E4;overflow:hidden;cursor:pointer}',
+      '.cbk-page.is-static{cursor:default}',
       '.cbk-page--left{border-radius:7px 0 0 7px}',
       '.cbk-page--right{border-radius:0 7px 7px 0}',
       '.cbk-book-wrap.is-single .cbk-page{border-radius:6px}',
-      '.cbk-page img{width:100%;height:100%;object-fit:contain;display:block;background:#F6F0E4}',
+      '.cbk-page img{width:100%;height:100%;object-fit:contain;display:block;background:#F6F0E4;pointer-events:none}',
+      '.cbk-single-fs-pill{position:absolute;right:10px;top:10px;z-index:14;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(14,14,18,.78);backdrop-filter:blur(8px);color:#FFF9EE;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.38)}',
+      '.cbk-single-fs-pill:hover{background:var(--cbk-accent);border-color:var(--cbk-accent)}',
 
       /* Center Binding Spine Crease & Cast Shadow */
       '.cbk-spine-fold{pointer-events:none;position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;z-index:12;background:linear-gradient(90deg,rgba(24,18,12,0) 0%,rgba(24,18,12,.14) 40%,rgba(15,11,8,.32) 50%,rgba(255,252,244,.22) 56%,rgba(24,18,12,.10) 68%,rgba(24,18,12,0) 100%)}',
       '.cbk-book-wrap.is-single .cbk-spine-fold{left:0;margin-left:0;width:24px;background:linear-gradient(90deg,rgba(18,14,10,.26) 0%,rgba(255,252,244,.16) 45%,rgba(18,14,10,0) 100%)}',
-      '.cbk-under-shadow{pointer-events:none;position:absolute;inset:0;z-index:9;opacity:0;transition:opacity .32s ease}',
+      '.cbk-under-shadow{pointer-events:none;position:absolute;inset:0;z-index:9;opacity:0;transition:opacity .28s ease}',
       '.cbk-under-shadow.is-fwd{opacity:1;background:linear-gradient(90deg,rgba(15,12,9,0) 46%,rgba(15,12,9,.26) 58%,rgba(15,12,9,0) 92%)}',
       '.cbk-under-shadow.is-bwd{opacity:1;background:linear-gradient(270deg,rgba(15,12,9,0) 46%,rgba(15,12,9,.26) 58%,rgba(15,12,9,0) 92%)}',
 
-      /* Interactive Corner Dog-Ear Curl Hint (compact when idle so bottom folio numbers stay 100% clear) */
+      /* Interactive Corner Dog-Ear Curl Hint */
       '.cbk-corner{pointer-events:none;position:absolute;bottom:0;width:16px;height:16px;z-index:11;transition:width .2s ease,height .2s ease,opacity .2s;opacity:.42}',
       '.cbk-corner--r{right:0;background:linear-gradient(315deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.08) 46%,rgba(255,252,244,.94) 50%,#E5DCCB 100%);border-top-left-radius:6px;box-shadow:-2px -2px 5px rgba(0,0,0,.16)}',
       '.cbk-corner--l{left:0;background:linear-gradient(45deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.08) 46%,rgba(255,252,244,.94) 50%,#E5DCCB 100%);border-top-right-radius:6px;box-shadow:2px -2px 5px rgba(0,0,0,.16)}',
-      '.cbk-page--right:hover .cbk-corner--r,.cbk-page--left:hover .cbk-corner--l{width:42px;height:42px;opacity:.96}',
+      '.cbk-page--right:not(.is-static):hover .cbk-corner--r,.cbk-page--left:not(.is-static):hover .cbk-corner--l{width:42px;height:42px;opacity:.96}',
 
-      /* Front Endpaper (Spread 0 Left Side) */
-      '.cbk-endpaper{width:100%;height:100%;padding:clamp(18px,3vw,34px);background:radial-gradient(circle at 30% 25%,#FAF4E6,#EAE0CC);color:#261F1A;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;border-right:1px solid rgba(40,30,20,.12)}',
-      '.cbk-ep-box{border:2px solid #2C231D;padding:16px 16px 18px;background:rgba(255,252,244,.66);height:100%;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}',
+      /* Front Endpaper & Backpaper */
+      '.cbk-endpaper{width:100%;height:100%;padding:clamp(16px,2.8vw,30px);background:radial-gradient(circle at 30% 25%,#FAF4E6,#EAE0CC);color:#261F1A;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;border-right:1px solid rgba(40,30,20,.12)}',
+      '.cbk-ep-box{border:2px solid #2C231D;padding:14px 14px 16px;background:rgba(255,252,244,.72);height:100%;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;min-height:0}',
       '.cbk-ep-badge{align-self:flex-start;padding:3px 9px;background:var(--cbk-accent);color:#FFF9EE;font-size:11px;font-weight:800;border-radius:3px}',
-      '.cbk-ep-title{font-family:var(--font-display,sans-serif);font-size:clamp(17px,1.8vw,22px);font-weight:800;line-height:1.3;margin:0!important;color:#1F1915}',
-      '.cbk-ep-desc{font-size:12.5px;line-height:1.55;color:#54473C;margin:0!important}',
-      '.cbk-ep-toc{margin-top:6px;display:grid;gap:5px;overflow-y:auto;max-height:56%;padding-right:4px}',
-      '.cbk-ep-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(235,225,204,.55);border:1px solid rgba(60,46,34,.14);color:#261F1A;font:inherit;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer}',
+      '.cbk-ep-title{font-family:var(--font-display,sans-serif);font-size:clamp(16px,1.7vw,21px);font-weight:800;line-height:1.28;margin:0!important;color:#1F1915}',
+      '.cbk-ep-desc{font-size:12px;line-height:1.5;color:#54473C;margin:0!important}',
+      '.cbk-ep-toc-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#6E5F50;padding-top:4px;border-top:1px dashed rgba(60,46,34,.22)}',
+      '.cbk-ep-toc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px;overflow-y:auto;padding-right:4px;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:rgba(60,46,34,.35) transparent}',
+      '.cbk-ep-row{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;background:rgba(235,225,204,.55);border:1px solid rgba(60,46,34,.15);color:#261F1A;font:inherit;font-size:11.5px;font-weight:700;text-align:left;cursor:pointer;transition:border-color .14s,background .14s}',
+      '.cbk-ep-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.cbk-ep-row span:last-child{flex:none;font-family:var(--font-mono,monospace);font-size:10.5px;opacity:.78}',
       '.cbk-ep-row:hover{border-color:var(--cbk-accent);background:#FFFDF7}',
-      '.cbk-ep-foot{margin-top:auto;font-size:11px;color:#6E5F50;border-top:1px dashed rgba(60,46,34,.25);padding-top:8px}',
+      '.cbk-ep-foot{margin-top:auto;font-size:11px;color:#6E5F50;border-top:1px dashed rgba(60,46,34,.25);padding-top:7px}',
 
       /* 3D Double-Sided Flipping Paper Sheet */
       '.cbk-flipper{pointer-events:none;position:absolute;top:0;bottom:0;width:50%;z-index:20;transform-style:preserve-3d;will-change:transform}',
       '.cbk-book-wrap.is-single .cbk-flipper{width:100%}',
-      '.cbk-flipper--fwd{left:50%;transform-origin:left center;animation:cbkFlipFwd .76s cubic-bezier(.45,.05,.22,1) forwards}',
-      '.cbk-flipper--bwd{left:0;transform-origin:right center;animation:cbkFlipBwd .76s cubic-bezier(.45,.05,.22,1) forwards}',
-      '.cbk-book-wrap.is-single .cbk-flipper--fwd{left:0;transform-origin:left center;animation:cbkSingleFwd .66s cubic-bezier(.45,.05,.22,1) forwards}',
-      '.cbk-book-wrap.is-single .cbk-flipper--bwd{left:0;transform-origin:left center;animation:cbkSingleBwd .66s cubic-bezier(.45,.05,.22,1) forwards}',
+      '.cbk-flipper--fwd{left:50%;transform-origin:left center;animation:cbkFlipFwd .62s cubic-bezier(.45,.05,.22,1) forwards}',
+      '.cbk-flipper--bwd{left:0;transform-origin:right center;animation:cbkFlipBwd .62s cubic-bezier(.45,.05,.22,1) forwards}',
+      '.cbk-book-wrap.is-single .cbk-flipper--fwd{left:0;transform-origin:left center;animation:cbkSingleFwd .52s cubic-bezier(.45,.05,.22,1) forwards}',
+      '.cbk-book-wrap.is-single .cbk-flipper--bwd{left:0;transform-origin:left center;animation:cbkSingleBwd .52s cubic-bezier(.45,.05,.22,1) forwards}',
 
       '.cbk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F6F0E4;overflow:hidden;box-shadow:-8px 14px 34px rgba(0,0,0,.42)}',
       '.cbk-face img{width:100%;height:100%;object-fit:contain;display:block}',
@@ -150,16 +265,21 @@
 
       /* Bottom Navigation Bar & Episode Jump */
       '.cbk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:14px}',
-      '.cbk-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2,#D2D2D7)}',
+      '.cbk-status{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2,#D2D2D7);min-width:0}',
       'html[data-tone="paper"] .cbk-status{color:#3A3A3D}',
-      '.cbk-pg-pill{font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surf,#1E1E22);border:1px solid var(--line,rgba(255,255,255,.12))}',
+      '.cbk-pg-pill{font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surf,#1E1E22);border:1px solid var(--line,rgba(255,255,255,.12));white-space:nowrap}',
       'html[data-tone="paper"] .cbk-pg-pill{background:#F3EFE6;border-color:rgba(29,29,31,.12)}',
-      '.cbk-post-link{font-size:12px;font-weight:700;color:var(--brass-txt,#D8B07A);text-decoration:underline;text-underline-offset:3px}',
-      '.cbk-pages-strip{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;scrollbar-width:thin}',
-      '.cbk-pchip{flex:none;padding:4px 9px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11px;font-weight:700;cursor:pointer}',
+      '.cbk-status-title{font-weight:600;min-width:0}',
+      '.cbk-post-links{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}',
+      '.cbk-post-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(216,176,122,.12);border:1px solid rgba(216,176,122,.32);font-size:11.5px;font-weight:700;color:var(--brass-txt,#E6C594);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}',
+      '.cbk-post-link:hover{background:rgba(216,176,122,.22);border-color:var(--brass,#D8B07A)}',
+      'html[data-tone="paper"] .cbk-post-link{background:rgba(156,102,38,.08);border-color:rgba(156,102,38,.3);color:#8A5618}',
+      '.cbk-pages-strip{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;padding-bottom:2px;scrollbar-width:thin}',
+      '.cbk-pchip{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
       '.cbk-pchip:hover{color:var(--ink,#F5F5F7);border-color:var(--cbk-accent)}',
       '.cbk-pchip.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
       '.cbk-seo-preserve{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:0!important}',
+
       /* Compact 7-Volume Book Cover Showcase for Homepage */
       '.cbk-showcase{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;min-width:0}',
       '.cbk-cov-card{--vc:#B62A20;display:flex;flex-direction:column;gap:9px;padding:10px;border-radius:18px;background:var(--bento,#161618);border:1px solid var(--line,rgba(255,255,255,.1));text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.22,.8,.24,1),border-color .18s,box-shadow .2s;min-width:0}',
@@ -173,9 +293,78 @@
       '.cbk-cov-cnt{color:var(--mute,#94959D);font-weight:600}',
       '.cbk-cov-ttl{font-family:var(--font-display,sans-serif);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink,#F5F5F7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       'html[data-tone="paper"] .cbk-cov-ttl{color:#1D1D1F}',
+
+      /* True Fullscreen Edge-to-Edge Comic Reader Overlay (100vw x 100dvh, Safe-Area Aware) */
+      '.cbk-fs{--cbk-accent:#B62A20;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;background:#08080A;color:#F5F5F7;display:flex;flex-direction:column;overflow:hidden;user-select:none;font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);overscroll-behavior:none}',
+      '.cbk-fs-top{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 10px calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.76) 76%,rgba(8,8,10,0) 100%);transition:transform .24s ease,opacity .22s ease}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-top{transform:translateY(-100%);opacity:0;pointer-events:none}',
+      '.cbk-fs-top-l{display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 auto}',
+      '.cbk-fs-top-r{display:flex;align-items:center;gap:6px;flex:none}',
+      '.cbk-fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(24,24,28,.86);backdrop-filter:blur(10px);color:#F5F5F7;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,opacity .15s}',
+      '.cbk-fs-btn:hover:not(:disabled){border-color:var(--cbk-accent);background:rgba(36,36,42,.95)}',
+      '.cbk-fs-btn:disabled{opacity:.35;cursor:default}',
+      '.cbk-fs-btn.is-on{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
+      '.cbk-fs-volbtn{min-width:0;max-width:100%;overflow:hidden;justify-content:flex-start}',
+      '.cbk-fs-volbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.cbk-fs-dot{width:8px;height:8px;border-radius:2px;background:var(--cbk-accent);flex:none}',
+
+      /* Center Edge-to-Edge Comic Canvas */
+      '.cbk-fs-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:calc(52px + env(safe-area-inset-top,0px)) 6px calc(104px + env(safe-area-inset-bottom,0px));box-sizing:border-box;touch-action:none;transition:padding .22s ease}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-stage{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}',
+      '.cbk-fs-viewport{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center;transition:transform .2s cubic-bezier(.22,.8,.24,1);will-change:transform}',
+      '.cbk-fs-viewport.is-dragging{transition:none}',
+      '.cbk-fs-book{position:relative;height:100%;max-width:100%;display:flex;align-items:center;justify-content:center}',
+      '.cbk-fs-book.is-single{width:100%;height:100%}',
+      '.cbk-fs-book.is-spread{aspect-ratio:4/3;max-height:100%;max-width:100%;display:grid;grid-template-columns:1fr 1fr;background:#F4EDE0;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.78)}',
+      '.cbk-fs-slot{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}',
+      '.cbk-fs-book.is-spread .cbk-fs-slot{background:#F6F0E4}',
+      '.cbk-fs-slot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:4px;box-shadow:0 16px 46px rgba(0,0,0,.68);pointer-events:none}',
+      '.cbk-fs-book.is-spread .cbk-fs-slot img{width:100%;height:100%;border-radius:0;box-shadow:none}',
+      '.cbk-fs-sidehint{position:absolute;top:50%;transform:translateY(-50%);z-index:15;width:36px;height:56px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(14,14,18,.52);backdrop-filter:blur(6px);color:#FFF9EE;display:grid;place-items:center;cursor:pointer;opacity:.76;transition:opacity .2s,background .15s}',
+      '.cbk-fs-sidehint:hover{opacity:1;background:rgba(24,24,30,.88)}',
+      '.cbk-fs-sidehint--l{left:10px}',
+      '.cbk-fs-sidehint--r{right:10px}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-sidehint{opacity:0;pointer-events:none}',
+      '.cbk-fs-hud-pill{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:28;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,14,18,.62);backdrop-filter:blur(8px);color:#FFF9EE;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .22s}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-hud-pill{opacity:.82;pointer-events:auto}',
+      '@keyframes cbkFsSlideNext{0%{opacity:.45;transform:translateX(26px)}100%{opacity:1;transform:translateX(0)}}',
+      '@keyframes cbkFsSlidePrev{0%{opacity:.45;transform:translateX(-26px)}100%{opacity:1;transform:translateX(0)}}',
+      '.cbk-fs-book.anim-next{animation:cbkFsSlideNext .24s cubic-bezier(.22,.8,.24,1)}',
+      '.cbk-fs-book.anim-prev{animation:cbkFsSlidePrev .24s cubic-bezier(.22,.8,.24,1)}',
+
+      /* Bottom Floating Bar in Fullscreen */
+      '.cbk-fs-bot{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;gap:8px;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:linear-gradient(0deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.86) 76%,rgba(8,8,10,0) 100%);transition:transform .24s ease,opacity .22s ease}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-bot{transform:translateY(100%);opacity:0;pointer-events:none}',
+      '.cbk-fs-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:rgba(245,245,247,.88)}',
+      '.cbk-fs-meta-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 160px;font-weight:700}',
+      '.cbk-fs-scrubber{display:flex;align-items:center;gap:10px}',
+      '.cbk-fs-range{flex:1 1 auto;accent-color:var(--cbk-accent);height:24px;cursor:pointer;margin:0}',
+      '.cbk-fs-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}',
+      '.cbk-fs-nav .cbk-fs-btn{width:100%;min-height:42px;font-size:13px}',
+      '.cbk-fs-pgbtn{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#FFF9EE;font-family:var(--font-mono,monospace);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}',
+
+      /* In-Fullscreen Slide-Up Drawer (7 Volumes or Full TOC) */
+      '.cbk-fs-drawer-bg{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.58);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}',
+      '.cbk-fs-drawer{width:100%;max-width:680px;max-height:74dvh;display:flex;flex-direction:column;border-radius:22px;background:#16161A;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 64px rgba(0,0,0,.82);overflow:hidden}',
+      '.cbk-fs-drawer-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}',
+      '.cbk-fs-drawer-h strong{font-size:15px;font-weight:800}',
+      '.cbk-fs-drawer-body{overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;-webkit-overflow-scrolling:touch;box-sizing:border-box}',
+      '.cbk-fs-volitem{display:flex;align-items:center;gap:12px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:9px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#F5F5F7;text-align:left;cursor:pointer;font:inherit}',
+      '.cbk-fs-volitem.is-active{border-color:var(--vc,#B62A20);background:rgba(255,255,255,.11)}',
+      '.cbk-fs-volitem img{width:40px;height:60px;object-fit:cover;border-radius:5px;flex:none;background:#F4EDE0}',
+      '.cbk-fs-volitem-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}',
+      '.cbk-fs-volitem-txt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.cbk-fs-volitem-txt span{font-size:11.5px;color:rgba(245,245,247,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.cbk-fs-tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px}',
+      '.cbk-fs-tocitem{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);color:#F5F5F7;font:inherit;font-size:12px;font-weight:700;text-align:left;cursor:pointer}',
+      '.cbk-fs-tocitem span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.cbk-fs-tocitem span:last-child{font-family:var(--font-mono,monospace);font-size:10.5px;opacity:.7;flex:none}',
+      '.cbk-fs-tocitem.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
+
       '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
-      '@media (max-width:820px){.cbk-shell{margin:8px 0 18px;padding:14px 13px 16px;border-radius:18px}.cbk-desk{padding:10px 8px 12px;border-radius:16px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 148px;scroll-snap-align:start}}',
-      '@media (max-width:560px){.cbk-top{gap:10px;margin-bottom:10px}.cbk-vol-title{font-size:17.5px}.cbk-vol-sub{font-size:12px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-bar{flex-direction:column;align-items:stretch;gap:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:38px;justify-content:center;font-size:12.5px}}'
+      '@media (max-width:820px){.cbk-shell{margin:6px 0 16px;padding:12px 10px 14px;border-radius:18px}.cbk-desk{padding:8px 6px 10px;border-radius:14px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 144px;scroll-snap-align:start}}',
+      '@media (max-width:720px){.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-fs-btn[data-fs-act="toggle-mode"]{display:none}}',
+      '@media (max-width:560px){.cbk-top{gap:8px;margin-bottom:8px}.cbk-vol-title{font-size:16.5px}.cbk-vol-sub{font-size:11.8px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn{height:35px;padding:0 10px;font-size:11.8px}.cbk-bar{flex-direction:column;align-items:stretch;gap:9px;margin-top:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:40px;font-size:12.5px}.cbk-fs-stage{padding:calc(52px + env(safe-area-inset-top,0px)) 0 calc(108px + env(safe-area-inset-bottom,0px))}.cbk-fs-sidehint{display:none}.cbk-fs-btn{padding:0 9px;font-size:12px;min-height:36px}}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'tavComicBookStyles';
@@ -183,7 +372,7 @@
     document.head.appendChild(st);
   }
 
-  function renderEndpaperHtml(vol) {
+  function getUniqueEpisodes(vol) {
     var seenKeys = {};
     var uniqueEntries = [];
     (vol.pages || []).forEach(function (pg) {
@@ -193,10 +382,15 @@
         uniqueEntries.push(pg);
       }
     });
-    var tocRows = uniqueEntries.slice(0, 14).map(function (pg) {
+    return uniqueEntries;
+  }
+
+  function renderEndpaperHtml(vol) {
+    var uniqueEntries = getUniqueEpisodes(vol);
+    var tocRows = uniqueEntries.map(function (pg) {
       return '<button type="button" class="cbk-ep-row" data-jump-page="' + pg.p + '">' +
         '<span>' + esc(pg.badge + ' · ' + pg.title) + '</span>' +
-        '<span>P.' + (pg.p < 10 ? '0' + pg.p : pg.p) + '</span>' +
+        '<span>P.' + pad2(pg.p) + '</span>' +
       '</button>';
     }).join('');
     return '<div class="cbk-endpaper">' +
@@ -204,53 +398,123 @@
         '<span class="cbk-ep-badge">' + esc(vol.badge + ' 단행본 속표지') + '</span>' +
         '<h4 class="cbk-ep-title">' + esc(vol.title) + '</h4>' +
         '<p class="cbk-ep-desc">' + esc(vol.subtitle) + '</p>' +
+        '<div class="cbk-ep-toc-head"><span>전체 목차 (' + uniqueEntries.length + '편)</span><span>클릭해 바로 이동</span></div>' +
         '<div class="cbk-ep-toc">' + tocRows + '</div>' +
-        '<div class="cbk-ep-foot">우측 표지나 모서리를 누르면 책장이 넘어갑니다 (전 ' + vol.pageCount + '쪽 독립 단행본)</div>' +
+        '<div class="cbk-ep-foot">우측 표지를 누르면 1쪽부터 펼쳐집니다 (전 ' + vol.pageCount + '쪽)</div>' +
       '</div>' +
     '</div>';
   }
 
-  function renderBlankBackpaperHtml(vol) {
+  function renderBlankBackpaperHtml(vol, nextVol) {
+    var nextBtn = nextVol
+      ? '<button type="button" class="cbk-ep-row" data-pick-vol="' + esc(nextVol.id) + '"><span>다음 권: ' + esc(nextVol.badge + ' · ' + nextVol.title) + '</span><span>' + nextVol.pageCount + '쪽</span></button>'
+      : '';
     return '<div class="cbk-endpaper">' +
       '<div class="cbk-ep-box">' +
         '<span class="cbk-ep-badge">' + esc(vol.badge + ' 완독') + '</span>' +
         '<h4 class="cbk-ep-title">' + esc(vol.title + ' — 끝') + '</h4>' +
-        '<p class="cbk-ep-desc">이 단행본(' + vol.pageCount + '쪽)의 마지막 페이지입니다. 상단 서가에서 다른 주제의 만화책을 꺼내 보실 수 있습니다.</p>' +
+        '<p class="cbk-ep-desc">이 단행본(' + vol.pageCount + '쪽)의 마지막 페이지입니다. 처음 표지로 돌아가거나 다음 주제의 단행본을 꺼내 보실 수 있습니다.</p>' +
         '<button type="button" class="cbk-ep-row" data-jump-page="0"><span>표지부터 다시 펼치기</span><span>P.00</span></button>' +
+        nextBtn +
         '<div class="cbk-ep-foot">아빠의 쉬운 게임 그래픽 &amp; 나스 일기 출판부</div>' +
       '</div>' +
     '</div>';
   }
 
+  function centerActiveChip(container, activeSelector) {
+    if (!container) return;
+    var active = container.querySelector(activeSelector);
+    if (!active) return;
+    var targetLeft = active.offsetLeft - Math.max(0, (container.clientWidth - active.offsetWidth) / 2);
+    container.scrollLeft = Math.max(0, targetLeft);
+  }
+
   function createReaderWidget(mountEl, manifest, initOpts) {
     injectStyles();
+    bindGlobalListenersOnce();
     var vols = manifest.volumes || [];
-    if (!vols.length) return;
+    if (!vols.length) return null;
 
     var curVol = vols.find(function (v) { return v.id === initOpts.volId; }) || vols[0];
-    var isMobileViewport = function () { return (global.innerWidth || document.documentElement.clientWidth || 1024) < 820; };
+    var initStart = typeof initOpts.startPage === 'number' ? initOpts.startPage : 1;
     var state = {
       vol: curVol,
       mode: isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread'),
       manualMode: false,
-      // pageCursor: 0 = Cover, 1..pageCount = actual page number
-      cursor: typeof initOpts.startPage === 'number' ? initOpts.startPage : 1,
-      soundOn: false,
+      cursor: initStart,
+      selectedPage: initStart,
+      soundOn: loadSoundPref(),
       animating: false,
-      showShelf: !!initOpts.showShelf
+      animTarget: null,
+      showShelf: !!initOpts.showShelf,
+      fullscreen: false,
+      fsHudHidden: false,
+      fsDrawer: null,
+      fsZoom: 1,
+      fsPanX: 0,
+      fsPanY: 0,
+      fsAnimDir: ''
     };
 
-    function normalizeCursor(c) {
+    var animTimer = null;
+    var swapTimer = null;
+    var fsEl = null;
+
+    function getNextVolume() {
+      var idx = vols.findIndex(function (v) { return v.id === state.vol.id; });
+      if (idx < 0 || vols.length < 2) return null;
+      return vols[(idx + 1) % vols.length];
+    }
+
+    function effectiveMode(forFullscreen) {
+      if (forFullscreen && isNarrowFullscreen()) return 'single';
+      return state.mode;
+    }
+
+    function normalizeCursor(c, modeOverride) {
       var maxP = state.vol.pageCount;
+      var m = modeOverride || state.mode;
       if (c <= 0) return 0;
-      if (c > maxP) return maxP;
-      if (state.mode === 'spread') {
-        // In 2-page spread: 0 = [Endpaper | Cover], 1 = [P.01 | P.02], 3 = [P.03 | P.04] ... (odd left index)
+      if (c > maxP) c = maxP;
+      if (m === 'spread') {
         return (c % 2 === 0) ? (c - 1) : c;
       }
       return c;
     }
     state.cursor = normalizeCursor(state.cursor);
+
+    function maxStepCursor(modeOverride) {
+      var m = modeOverride || state.mode;
+      if (m === 'spread') {
+        var total = state.vol.pageCount;
+        return (total % 2 === 0) ? (total - 1) : total;
+      }
+      return state.vol.pageCount;
+    }
+
+    function cancelAllTimers() {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+      if (swapTimer) { clearTimeout(swapTimer); swapTimer = null; }
+      state.animating = false;
+      state.animTarget = null;
+    }
+
+    function commitPendingTurn() {
+      if (animTimer) {
+        clearTimeout(animTimer);
+        animTimer = null;
+        if (state.animTarget != null) {
+          state.cursor = state.animTarget;
+          state.selectedPage = state.animTarget;
+        }
+        state.animating = false;
+        state.animTarget = null;
+      }
+      if (swapTimer) {
+        clearTimeout(swapTimer);
+        swapTimer = null;
+      }
+    }
 
     var shell = document.createElement('section');
     shell.className = 'cbk-shell';
@@ -258,12 +522,14 @@
     mountEl.appendChild(shell);
 
     function getPageObj(pNo) {
-      if (pNo <= 0) return { p: 0, img: state.vol.cover, badge: '표지', title: state.vol.title, slug: '' };
+      if (pNo <= 0) return { p: 0, img: state.vol.cover, badge: '표지', title: state.vol.title, slug: '', postUrl: '' };
       return state.vol.pages[pNo - 1] || null;
     }
 
-    function renderPageSlotHtml(pNo, side) {
-      var corner = side === 'left' ? '<span class="cbk-corner cbk-corner--l"></span>' : '<span class="cbk-corner cbk-corner--r"></span>';
+    function renderPageSlotHtml(pNo, side, allowCorner) {
+      var corner = allowCorner
+        ? (side === 'left' ? '<span class="cbk-corner cbk-corner--l"></span>' : '<span class="cbk-corner cbk-corner--r"></span>')
+        : '';
       if (pNo < 0) {
         return renderEndpaperHtml(state.vol) + corner;
       }
@@ -272,7 +538,7 @@
       }
       var pg = getPageObj(pNo);
       if (!pg) {
-        return renderBlankBackpaperHtml(state.vol) + corner;
+        return renderBlankBackpaperHtml(state.vol, getNextVolume()) + corner;
       }
       return '<img src="' + esc(imgUrl(pg.img)) + '" alt="' + esc(state.vol.title + ' ' + pg.badge + ' ' + pg.title) + '"/>' + corner;
     }
@@ -287,27 +553,55 @@
       });
     }
 
-    function maxStepCursor() {
-      if (state.mode === 'spread') {
-        var m = state.vol.pageCount;
-        return (m % 2 === 0) ? (m - 1) : m;
-      }
-      return state.vol.pageCount;
-    }
+    function buildEpisodeStatus(modeForView) {
+      var isSingle = modeForView === 'single';
+      var curPg = getPageObj(state.cursor === 0 ? 0 : state.cursor);
+      var rightPg = (!isSingle && state.cursor > 0) ? getPageObj(state.cursor + 1) : null;
 
-    function stepDelta() {
-      if (state.mode === 'spread') {
-        return state.cursor === 0 ? 1 : 2;
+      var rangeTxt = state.cursor === 0
+        ? ('표지 / 전 ' + state.vol.pageCount + '쪽')
+        : (isSingle
+            ? ('P.' + pad2(state.cursor) + ' / 전 ' + state.vol.pageCount + '쪽')
+            : ('P.' + pad2(state.cursor) + (rightPg ? '–' + pad2(rightPg.p) : '') + ' / 전 ' + state.vol.pageCount + '쪽'));
+
+      if (state.cursor === 0) {
+        return { rangeTxt: rangeTxt, titleText: state.vol.badge + ' · ' + state.vol.title, linksHtml: '' };
       }
-      return 1;
+
+      var sameEpisode = !rightPg || (curPg && rightPg && curPg.badge === rightPg.badge && curPg.postUrl === rightPg.postUrl);
+      var titleText = '';
+      var linkCandidates = [];
+      if (sameEpisode) {
+        var p = curPg || rightPg;
+        titleText = p ? (p.badge + ' · ' + p.title) : state.vol.title;
+        if (p && p.postUrl) linkCandidates.push({ label: '이 화 본문 설명으로 이동', href: p.postUrl });
+      } else {
+        // Two distinct episodes visible side by side in spread mode — show both cleanly and never hide right-page link!
+        var focusedRight = rightPg && state.selectedPage === rightPg.p;
+        titleText = focusedRight
+          ? (rightPg.badge + ' · ' + rightPg.title + (curPg ? '  |  좌: ' + curPg.badge : ''))
+          : ((curPg ? curPg.badge + ' · ' + curPg.title : '') + (rightPg ? '  |  우: ' + rightPg.badge + ' · ' + rightPg.title : ''));
+        if (curPg && curPg.postUrl) linkCandidates.push({ label: curPg.badge + ' 본문 ↗', href: curPg.postUrl });
+        if (rightPg && rightPg.postUrl) linkCandidates.push({ label: rightPg.badge + ' 본문 ↗', href: rightPg.postUrl });
+      }
+
+      var curPath = initOpts.currentSlug || '';
+      var linksHtml = linkCandidates
+        .filter(function (lk) { return lk.href && (!curPath || curPath !== lk.href); })
+        .map(function (lk) {
+          return '<a class="cbk-post-link" href="' + esc(lk.href) + '">' + esc(lk.label) + '</a>';
+        }).join('');
+
+      return { rangeTxt: rangeTxt, titleText: titleText, linksHtml: linksHtml };
     }
 
     function render() {
       var v = state.vol;
       shell.style.setProperty('--cbk-accent', v.accent || '#B62A20');
       var isSingle = state.mode === 'single';
+      var maxC = maxStepCursor();
       var canPrev = state.cursor > 0;
-      var canNext = state.cursor < maxStepCursor();
+      var canNext = state.cursor < maxC;
 
       var shelfHtml = '';
       if (state.showShelf) {
@@ -325,49 +619,51 @@
 
       var stageHtml = '';
       if (isSingle) {
-        stageHtml = '<div class="cbk-page cbk-page--right" data-turn="next" title="클릭하면 다음 책장으로 넘어갑니다">' +
-          renderPageSlotHtml(state.cursor, 'right') +
+        stageHtml = '<div class="cbk-page cbk-page--right" data-single-stage="1" title="좌측: 이전 · 가운데: 전체화면 · 우측: 다음">' +
+          renderPageSlotHtml(state.cursor, 'right', canNext) +
+          '<button type="button" class="cbk-single-fs-pill" data-act="fullscreen" aria-label="전체화면으로 보기">' +
+            '<svg class="cbk-ic" viewBox="0 0 20 20"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>' +
+            '<span>전체화면</span>' +
+          '</button>' +
         '</div>';
       } else {
         var leftNo = state.cursor === 0 ? -1 : state.cursor;
         var rightNo = state.cursor === 0 ? 0 : (state.cursor + 1);
         stageHtml =
-          '<div class="cbk-page cbk-page--left" data-turn="prev" title="왼쪽 페이지를 누르면 이전 장으로 넘깁니다">' +
-            renderPageSlotHtml(leftNo, 'left') +
+          '<div class="cbk-page cbk-page--left' + (canPrev ? '' : ' is-static') + '"' +
+            (canPrev ? ' data-turn="prev" title="왼쪽 페이지를 누르면 이전 장으로 넘깁니다"' : '') + '>' +
+            renderPageSlotHtml(leftNo, 'left', canPrev) +
           '</div>' +
-          '<div class="cbk-page cbk-page--right" data-turn="next" title="오른쪽 페이지를 누르면 다음 장으로 넘깁니다">' +
-            renderPageSlotHtml(rightNo, 'right') +
+          '<div class="cbk-page cbk-page--right' + (canNext ? '' : ' is-static') + '"' +
+            (canNext ? ' data-turn="next" title="오른쪽 페이지를 누르면 다음 장으로 넘깁니다"' : '') + '>' +
+            renderPageSlotHtml(rightNo, 'right', canNext) +
           '</div>';
       }
 
-      var curPg = getPageObj(state.cursor === 0 ? 0 : state.cursor);
-      var rightPg = (!isSingle && state.cursor > 0) ? getPageObj(state.cursor + 1) : null;
-      var rangeTxt = state.cursor === 0
-        ? ('단행본 표지 / 전 ' + v.pageCount + '쪽')
-        : (isSingle
-            ? ('P.' + (state.cursor < 10 ? '0' + state.cursor : state.cursor) + ' / 전 ' + v.pageCount + '쪽')
-            : ('P.' + (state.cursor < 10 ? '0' + state.cursor : state.cursor) + (rightPg ? '–' + (rightPg.p < 10 ? '0' + rightPg.p : rightPg.p) : '') + ' / 전 ' + v.pageCount + '쪽'));
-
-      var activePostLink = '';
-      var focusPg = curPg && curPg.p > 0 ? curPg : rightPg;
-      var postHref = (focusPg && focusPg.postUrl) ? focusPg.postUrl : '';
-      if (postHref && (!initOpts.currentSlug || initOpts.currentSlug !== postHref)) {
-        activePostLink = '<a class="cbk-post-link" href="' + esc(postHref) + '">이 화 본문 설명으로 이동</a>';
-      }
-
+      var epStatus = buildEpisodeStatus(state.mode);
       var prevBadge = '';
       var chipsHtml = '<button type="button" class="cbk-pchip' + (state.cursor === 0 ? ' is-here' : '') + '" data-jump-page="0">표지</button>' +
         v.pages.map(function (pg) {
           var here = isSingle
             ? (state.cursor === pg.p)
             : (state.cursor > 0 && (pg.p === state.cursor || pg.p === state.cursor + 1));
-          var pStr = 'P.' + (pg.p < 10 ? '0' + pg.p : pg.p);
+          var pStr = 'P.' + pad2(pg.p);
           var lbl = (pg.badge !== prevBadge) ? (pg.badge + ' (' + pStr + ')') : pStr;
           prevBadge = pg.badge;
           return '<button type="button" class="cbk-pchip' + (here ? ' is-here' : '') + '" data-jump-page="' + pg.p + '">' +
             esc(lbl) +
           '</button>';
         }).join('');
+
+      var nextVol = getNextVolume();
+      var rightActionBtn = canNext
+        ? '<button type="button" class="cbk-btn is-on" data-turn="next">다음 책장 넘기기</button>'
+        : (nextVol
+            ? '<button type="button" class="cbk-btn is-on" data-pick-vol="' + esc(nextVol.id) + '">다음 권 (' + esc(nextVol.badge) + ') →</button>'
+            : '<button type="button" class="cbk-btn is-on" data-jump-page="0">표지로 돌아가기</button>');
+      var restartBtn = !canNext
+        ? '<button type="button" class="cbk-btn" data-jump-page="0">표지부터 다시</button>'
+        : '';
 
       shell.innerHTML =
         '<div class="cbk-top">' +
@@ -380,21 +676,25 @@
             '<p class="cbk-vol-sub">' + esc(v.subtitle) + '</p>' +
           '</div>' +
           '<div class="cbk-ctrls">' +
-            '<button type="button" class="cbk-btn' + (state.showShelf ? ' is-on' : '') + '" data-act="toggle-shelf">' +
+            '<button type="button" class="cbk-btn cbk-btn--fs" data-act="fullscreen">' +
+              '<svg class="cbk-ic" viewBox="0 0 20 20"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>' +
+              '<span>전체화면</span>' +
+            '</button>' +
+            '<button type="button" class="cbk-btn' + (state.showShelf ? ' is-on' : '') + '" data-act="toggle-shelf" aria-expanded="' + (state.showShelf ? 'true' : 'false') + '">' +
               '<svg class="cbk-ic" viewBox="0 0 20 20"><path d="M3 4h4v12H3zM8.5 4h4v12h-4zM14 5l3-.6v11.6l-3 .6z"/></svg>' +
               '<span>다른 권 서가 (' + vols.length + '권)</span>' +
             '</button>' +
             '<button type="button" class="cbk-btn" data-act="toggle-mode">' +
               '<span>' + (isSingle ? '양면 펼침 책 보기' : '한 쪽 크게 보기') + '</span>' +
             '</button>' +
-            '<button type="button" class="cbk-btn' + (state.soundOn ? ' is-on' : '') + '" data-act="toggle-sound">' +
+            '<button type="button" class="cbk-btn' + (state.soundOn ? ' is-on' : '') + '" data-act="toggle-sound" aria-pressed="' + (state.soundOn ? 'true' : 'false') + '">' +
               '<span>책장 소리 ' + (state.soundOn ? '켬' : '끔') + '</span>' +
             '</button>' +
           '</div>' +
         '</div>' +
         shelfHtml +
         '<div class="cbk-desk">' +
-          '<div class="cbk-book-wrap' + (isSingle ? ' is-single' : '') + '" id="cbkBookWrap">' +
+          '<div class="cbk-book-wrap' + (isSingle ? ' is-single' : '') + '">' +
             '<div class="cbk-spread">' +
               stageHtml +
               '<div class="cbk-spine-fold"></div>' +
@@ -404,31 +704,461 @@
         '</div>' +
         '<div class="cbk-bar">' +
           '<div class="cbk-status">' +
-            '<span class="cbk-pg-pill">' + esc(rangeTxt) + '</span>' +
-            '<span>' + esc(focusPg ? (focusPg.badge + ' · ' + focusPg.title) : v.title) + '</span>' +
-            activePostLink +
+            '<span class="cbk-pg-pill">' + esc(epStatus.rangeTxt) + '</span>' +
+            '<span class="cbk-status-title">' + esc(epStatus.titleText) + '</span>' +
+            (epStatus.linksHtml ? '<span class="cbk-post-links">' + epStatus.linksHtml + '</span>' : '') +
           '</div>' +
           '<div class="cbk-ctrls">' +
             '<button type="button" class="cbk-btn" data-turn="prev"' + (canPrev ? '' : ' disabled') + '>이전 책장</button>' +
-            '<button type="button" class="cbk-btn is-on" data-turn="next"' + (canNext ? '' : ' disabled') + '>다음 책장 넘기기</button>' +
+            restartBtn +
+            rightActionBtn +
           '</div>' +
         '</div>' +
         '<div class="cbk-pages-strip" aria-label="이 단행본 안의 페이지 바로가기">' + chipsHtml + '</div>';
 
+      centerActiveChip(shell.querySelector('.cbk-pages-strip'), '.cbk-pchip.is-here');
+      centerActiveChip(shell.querySelector('.cbk-shelf'), '.cbk-spine-chip.is-active');
       preloadNeighbors();
+
+      if (state.fullscreen) renderFullscreen();
     }
 
-    function animateTurn(direction, targetCursor) {
-      if (state.animating || targetCursor === state.cursor) return;
+    function applyFsZoomTransform(dragging) {
+      if (!fsEl) return;
+      var vp = fsEl.querySelector('.cbk-fs-viewport');
+      if (!vp) return;
+      vp.classList.toggle('is-dragging', !!dragging);
+      if (state.fsZoom <= 1) {
+        state.fsPanX = 0;
+        state.fsPanY = 0;
+        vp.style.transform = '';
+      } else {
+        var maxX = (fsEl.clientWidth || 390) * 0.42;
+        var maxY = (fsEl.clientHeight || 800) * 0.42;
+        state.fsPanX = Math.max(-maxX, Math.min(maxX, state.fsPanX));
+        state.fsPanY = Math.max(-maxY, Math.min(maxY, state.fsPanY));
+        vp.style.transform = 'translate3d(' + Math.round(state.fsPanX) + 'px,' + Math.round(state.fsPanY) + 'px,0) scale(' + state.fsZoom + ')';
+      }
+    }
+
+    function renderFullscreen() {
+      if (!state.fullscreen) return;
+      if (!fsEl) {
+        fsEl = document.createElement('div');
+        fsEl.className = 'cbk-fs';
+        fsEl.setAttribute('role', 'dialog');
+        fsEl.setAttribute('aria-modal', 'true');
+        fsEl.setAttribute('aria-label', '만화책 전체화면 리더');
+        bindFullscreenEvents(fsEl);
+        document.body.appendChild(fsEl);
+      }
+
+      var v = state.vol;
+      var fsMode = effectiveMode(true);
+      var isSingle = fsMode === 'single';
+      state.cursor = normalizeCursor(state.cursor, fsMode);
+      var maxC = maxStepCursor(fsMode);
+      var canPrev = state.cursor > 0;
+      var canNext = state.cursor < maxC;
+      var epStatus = buildEpisodeStatus(fsMode);
+
+      fsEl.style.setProperty('--cbk-accent', v.accent || '#B62A20');
+      fsEl.classList.toggle('is-hud-hidden', !!state.fsHudHidden && !state.fsDrawer);
+
+      var bookHtml = '';
+      var animCls = state.fsAnimDir === 'next' ? ' anim-next' : (state.fsAnimDir === 'prev' ? ' anim-prev' : '');
+      state.fsAnimDir = '';
+
+      if (isSingle) {
+        bookHtml =
+          '<div class="cbk-fs-book is-single' + animCls + '">' +
+            '<div class="cbk-fs-slot">' + renderPageSlotHtml(state.cursor, 'right', false) + '</div>' +
+          '</div>';
+      } else {
+        var leftNo = state.cursor === 0 ? -1 : state.cursor;
+        var rightNo = state.cursor === 0 ? 0 : (state.cursor + 1);
+        bookHtml =
+          '<div class="cbk-fs-book is-spread' + animCls + '">' +
+            '<div class="cbk-fs-slot">' + renderPageSlotHtml(leftNo, 'left', false) + '</div>' +
+            '<div class="cbk-fs-slot">' + renderPageSlotHtml(rightNo, 'right', false) + '</div>' +
+          '</div>';
+      }
+
+      var drawerHtml = '';
+      if (state.fsDrawer === 'vols') {
+        drawerHtml =
+          '<div class="cbk-fs-drawer-bg" data-fs-act="close-drawer">' +
+            '<div class="cbk-fs-drawer" role="region" aria-label="다른 권 선택">' +
+              '<div class="cbk-fs-drawer-h"><strong>주제별 단행본 서가 (' + vols.length + '권)</strong><button type="button" class="cbk-fs-btn" data-fs-act="close-drawer">닫기</button></div>' +
+              '<div class="cbk-fs-drawer-body">' +
+                vols.map(function (item) {
+                  var on = item.id === v.id;
+                  return '<button type="button" class="cbk-fs-volitem' + (on ? ' is-active' : '') + '" style="--vc:' + esc(item.accent) + '" data-fs-pick-vol="' + esc(item.id) + '">' +
+                    '<img src="' + esc(imgUrl(item.cover)) + '" alt=""/>' +
+                    '<div class="cbk-fs-volitem-txt">' +
+                      '<b>' + esc(item.badge + ' · ' + item.title) + '</b>' +
+                      '<span>' + esc(item.subtitle) + ' (' + item.pageCount + '쪽)</span>' +
+                    '</div>' +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      } else if (state.fsDrawer === 'toc') {
+        var uniqueEps = getUniqueEpisodes(v);
+        var tocBtns = '<button type="button" class="cbk-fs-tocitem' + (state.cursor === 0 ? ' is-here' : '') + '" data-fs-jump="0"><span>단행본 표지</span><span>P.00</span></button>' +
+          uniqueEps.map(function (pg) {
+            var here = isSingle
+              ? (state.cursor === pg.p)
+              : (state.cursor > 0 && (pg.p === state.cursor || pg.p === state.cursor + 1));
+            return '<button type="button" class="cbk-fs-tocitem' + (here ? ' is-here' : '') + '" data-fs-jump="' + pg.p + '">' +
+              '<span>' + esc(pg.badge + ' · ' + pg.title) + '</span>' +
+              '<span>P.' + pad2(pg.p) + '</span>' +
+            '</button>';
+          }).join('');
+        drawerHtml =
+          '<div class="cbk-fs-drawer-bg" data-fs-act="close-drawer">' +
+            '<div class="cbk-fs-drawer" role="region" aria-label="목차 이동">' +
+              '<div class="cbk-fs-drawer-h"><strong>' + esc(v.badge + ' · 전체 목차 (' + v.pageCount + '쪽)') + '</strong><button type="button" class="cbk-fs-btn" data-fs-act="close-drawer">닫기</button></div>' +
+              '<div class="cbk-fs-drawer-body"><div class="cbk-fs-tocgrid">' + tocBtns + '</div></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var nextVol = getNextVolume();
+      var nextActionBtn = canNext
+        ? '<button type="button" class="cbk-fs-btn is-on" data-fs-turn="next">다음 ▶</button>'
+        : (nextVol
+            ? '<button type="button" class="cbk-fs-btn is-on" data-fs-pick-vol="' + esc(nextVol.id) + '">' + esc(nextVol.badge) + ' 보기 ▶</button>'
+            : '<button type="button" class="cbk-fs-btn is-on" data-fs-jump="0">표지로 ↺</button>');
+
+      fsEl.innerHTML =
+        '<header class="cbk-fs-top">' +
+          '<div class="cbk-fs-top-l">' +
+            '<button type="button" class="cbk-fs-btn" data-fs-act="close" aria-label="전체화면 닫기">← 닫기</button>' +
+            '<button type="button" class="cbk-fs-btn cbk-fs-volbtn" data-fs-act="toggle-vols" aria-expanded="' + (state.fsDrawer === 'vols' ? 'true' : 'false') + '">' +
+              '<span class="cbk-fs-dot"></span>' +
+              '<span>' + esc(v.badge + ' · ' + v.title) + ' ▾</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="cbk-fs-top-r">' +
+            '<button type="button" class="cbk-fs-btn' + (state.fsDrawer === 'toc' ? ' is-on' : '') + '" data-fs-act="toggle-toc">목차</button>' +
+            '<button type="button" class="cbk-fs-btn' + (state.fsZoom > 1 ? ' is-on' : '') + '" data-fs-act="toggle-zoom">' + (state.fsZoom > 1 ? '1x' : '2x') + '</button>' +
+            '<button type="button" class="cbk-fs-btn" data-fs-act="toggle-mode">' + (isSingle ? '양면' : '한쪽') + '</button>' +
+            '<button type="button" class="cbk-fs-btn' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound">소리 ' + (state.soundOn ? '켬' : '끔') + '</button>' +
+          '</div>' +
+        '</header>' +
+        '<button type="button" class="cbk-fs-hud-pill" data-fs-act="show-hud">메뉴 보기</button>' +
+        '<div class="cbk-fs-stage">' +
+          (canPrev ? '<button type="button" class="cbk-fs-sidehint cbk-fs-sidehint--l" data-fs-turn="prev" aria-label="이전 페이지">‹</button>' : '') +
+          '<div class="cbk-fs-viewport">' + bookHtml + '</div>' +
+          (canNext ? '<button type="button" class="cbk-fs-sidehint cbk-fs-sidehint--r" data-fs-turn="next" aria-label="다음 페이지">›</button>' : '') +
+        '</div>' +
+        '<footer class="cbk-fs-bot">' +
+          '<div class="cbk-fs-meta">' +
+            '<span class="cbk-fs-meta-ttl">' + esc(epStatus.titleText) + '</span>' +
+            (epStatus.linksHtml ? '<span class="cbk-post-links">' + epStatus.linksHtml + '</span>' : '') +
+          '</div>' +
+          '<div class="cbk-fs-scrubber">' +
+            '<input type="range" class="cbk-fs-range" min="0" max="' + v.pageCount + '" value="' + state.cursor + '" aria-label="페이지 이동 슬라이더"/>' +
+          '</div>' +
+          '<div class="cbk-fs-nav">' +
+            '<button type="button" class="cbk-fs-btn" data-fs-turn="prev"' + (canPrev ? '' : ' disabled') + '>◀ 이전</button>' +
+            '<button type="button" class="cbk-fs-pgbtn" data-fs-act="toggle-toc" title="눌러서 목차 열기">' + esc(epStatus.rangeTxt) + '</button>' +
+            nextActionBtn +
+          '</div>' +
+        '</footer>' +
+        drawerHtml;
+
+      applyFsZoomTransform(false);
+    }
+
+    function bindFullscreenEvents(root) {
+      var dragStartX = 0;
+      var dragStartY = 0;
+      var basePanX = 0;
+      var basePanY = 0;
+      var isTouching = false;
+      var moved = false;
+      var lastTapTime = 0;
+
+      root.addEventListener('click', function (e) {
+        // Links inside fullscreen (e.g. 본문 이동) navigate normally
+        if (e.target.closest('a.cbk-post-link')) return;
+
+        // 1) Volume pick & Page jump inside drawers / backpaper MUST be checked before backdrop close-drawer!
+        var pickVol = e.target.closest('[data-fs-pick-vol], [data-pick-vol]');
+        if (pickVol) {
+          var vid = pickVol.getAttribute('data-fs-pick-vol') || pickVol.getAttribute('data-pick-vol');
+          var found = vols.find(function (item) { return item.id === vid; });
+          if (found) {
+            cancelAllTimers();
+            state.vol = found;
+            state.cursor = 0;
+            state.selectedPage = 0;
+            state.fsDrawer = null;
+            state.fsZoom = 1;
+            state.fsPanX = 0;
+            state.fsPanY = 0;
+            if (state.soundOn) playPaperFlipSound();
+            render();
+          }
+          return;
+        }
+
+        var jumpEl = e.target.closest('[data-fs-jump], [data-jump-page]');
+        if (jumpEl) {
+          var jp = parseInt(jumpEl.getAttribute('data-fs-jump') || jumpEl.getAttribute('data-jump-page') || '0', 10);
+          var fsMode = effectiveMode(true);
+          var norm = jp <= 0 ? 0 : normalizeCursor(jp, fsMode);
+          state.fsDrawer = null;
+          state.fsZoom = 1;
+          state.fsPanX = 0;
+          state.fsPanY = 0;
+          state.fsAnimDir = norm > state.cursor ? 'next' : (norm < state.cursor ? 'prev' : '');
+          state.cursor = norm;
+          state.selectedPage = jp;
+          if (state.soundOn) playPaperFlipSound();
+          render();
+          return;
+        }
+
+        var actEl = e.target.closest('[data-fs-act]');
+        if (actEl) {
+          var act = actEl.getAttribute('data-fs-act');
+          if (act === 'close-drawer') {
+            if (actEl.classList.contains('cbk-fs-drawer-bg') && e.target !== actEl) return;
+            state.fsDrawer = null;
+            renderFullscreen();
+            return;
+          }
+          if (act === 'close') { closeFullscreen(false); return; }
+          if (act === 'show-hud') { state.fsHudHidden = false; renderFullscreen(); return; }
+          if (act === 'toggle-vols') { state.fsDrawer = state.fsDrawer === 'vols' ? null : 'vols'; renderFullscreen(); return; }
+          if (act === 'toggle-toc') { state.fsDrawer = state.fsDrawer === 'toc' ? null : 'toc'; renderFullscreen(); return; }
+          if (act === 'toggle-zoom') {
+            state.fsZoom = state.fsZoom > 1 ? 1 : 2.1;
+            state.fsPanX = 0;
+            state.fsPanY = 0;
+            renderFullscreen();
+            return;
+          }
+          if (act === 'toggle-mode') {
+            state.manualMode = true;
+            state.mode = state.mode === 'spread' ? 'single' : 'spread';
+            state.cursor = normalizeCursor(state.cursor);
+            render();
+            return;
+          }
+          if (act === 'toggle-sound') {
+            state.soundOn = !state.soundOn;
+            saveSoundPref(state.soundOn);
+            if (state.soundOn) playPaperFlipSound();
+            render();
+            return;
+          }
+          return;
+        }
+
+        var turnEl = e.target.closest('[data-fs-turn]');
+        if (turnEl) {
+          var dir = turnEl.getAttribute('data-fs-turn');
+          if (dir === 'next') turnNext();
+          else if (dir === 'prev') turnPrev();
+          return;
+        }
+
+        // Stage tap zones: Left 25% = Prev, Right 25% = Next, Center 50% = Toggle Immersive HUD (double-tap = 2x zoom)
+        var stage = e.target.closest('.cbk-fs-stage');
+        if (stage && !e.target.closest('button') && !e.target.closest('.cbk-ep-toc')) {
+          if (moved) { moved = false; return; }
+          var rect = stage.getBoundingClientRect();
+          var relX = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
+          var now = Date.now();
+          if (relX < 0.25 && state.fsZoom <= 1) {
+            turnPrev();
+          } else if (relX > 0.75 && state.fsZoom <= 1) {
+            turnNext();
+          } else {
+            if (now - lastTapTime < 280) {
+              lastTapTime = 0;
+              state.fsZoom = state.fsZoom > 1 ? 1 : 2.1;
+              state.fsPanX = 0;
+              state.fsPanY = 0;
+              renderFullscreen();
+            } else {
+              lastTapTime = now;
+              state.fsHudHidden = !state.fsHudHidden;
+              fsEl.classList.toggle('is-hud-hidden', state.fsHudHidden);
+            }
+          }
+        }
+      });
+
+      root.addEventListener('input', function (e) {
+        if (!e.target.classList.contains('cbk-fs-range')) return;
+        var val = parseInt(e.target.value || '0', 10);
+        var pgBtn = root.querySelector('.cbk-fs-pgbtn');
+        if (pgBtn) {
+          pgBtn.textContent = val === 0 ? ('표지 / 전 ' + state.vol.pageCount + '쪽') : ('P.' + pad2(val) + ' / 전 ' + state.vol.pageCount + '쪽');
+        }
+      });
+
+      root.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('cbk-fs-range')) return;
+        var val = parseInt(e.target.value || '0', 10);
+        var fsMode = effectiveMode(true);
+        state.cursor = val <= 0 ? 0 : normalizeCursor(val, fsMode);
+        state.selectedPage = val;
+        state.fsZoom = 1;
+        state.fsPanX = 0;
+        state.fsPanY = 0;
+        if (state.soundOn) playPaperFlipSound();
+        render();
+      });
+
+      root.addEventListener('touchstart', function (e) {
+        if (!e.target.closest('.cbk-fs-stage') || e.target.closest('button') || e.target.closest('.cbk-ep-toc')) return;
+        if (e.touches && e.touches.length === 1) {
+          isTouching = true;
+          moved = false;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          basePanX = state.fsPanX;
+          basePanY = state.fsPanY;
+        }
+      }, { passive: true });
+
+      root.addEventListener('touchmove', function (e) {
+        if (!isTouching || !e.touches || e.touches.length !== 1) return;
+        var dx = e.touches[0].clientX - dragStartX;
+        var dy = e.touches[0].clientY - dragStartY;
+        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) moved = true;
+        if (state.fsZoom > 1) {
+          state.fsPanX = basePanX + dx;
+          state.fsPanY = basePanY + dy;
+          applyFsZoomTransform(true);
+        }
+      }, { passive: true });
+
+      root.addEventListener('touchend', function (e) {
+        if (!isTouching) return;
+        isTouching = false;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - dragStartX;
+        var dy = e.changedTouches[0].clientY - dragStartY;
+        if (state.fsZoom > 1) {
+          applyFsZoomTransform(false);
+          return;
+        }
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) turnNext();
+          else turnPrev();
+        }
+      }, { passive: true });
+    }
+
+    function openFullscreen(tryNativeApi) {
+      cancelAllTimers();
+      if (activeFullscreenApi && activeFullscreenApi !== api) {
+        activeFullscreenApi.closeFullscreen(true);
+      }
+      state.fullscreen = true;
+      state.fsHudHidden = false;
+      state.fsDrawer = null;
+      state.fsZoom = 1;
+      state.fsPanX = 0;
+      state.fsPanY = 0;
+      activeFullscreenApi = api;
+      lockBodyScroll();
+      renderFullscreen();
+      if (tryNativeApi && fsEl) tryRequestNativeFullscreen(fsEl);
+      try {
+        if (!fsPushedHistory && global.history && global.history.pushState) {
+          global.history.pushState({ cbkFs: true }, '');
+          fsPushedHistory = true;
+        }
+      } catch (e) {}
+    }
+
+    function closeFullscreen(fromPopstate) {
+      if (!state.fullscreen) return;
+      state.fullscreen = false;
+      state.fsDrawer = null;
+      state.fsZoom = 1;
+      state.fsPanX = 0;
+      state.fsPanY = 0;
+      if (activeFullscreenApi === api) activeFullscreenApi = null;
+      tryExitNativeFullscreen();
+      if (fsEl && fsEl.parentNode) fsEl.parentNode.removeChild(fsEl);
+      fsEl = null;
+      unlockBodyScroll();
+      if (!fromPopstate && fsPushedHistory) {
+        fsPushedHistory = false;
+        try {
+          if (global.history && global.history.state && global.history.state.cbkFs) {
+            global.history.back();
+          }
+        } catch (e) {}
+      }
+      render();
+    }
+
+    function handleEscape() {
+      if (state.fsDrawer) {
+        state.fsDrawer = null;
+        renderFullscreen();
+      } else if (state.fsZoom > 1) {
+        state.fsZoom = 1;
+        state.fsPanX = 0;
+        state.fsPanY = 0;
+        renderFullscreen();
+      } else {
+        closeFullscreen(false);
+      }
+    }
+
+    function animateTurn(direction, targetCursor, rawTargetPage) {
+      if (state.fullscreen) {
+        var fsMode = effectiveMode(true);
+        var fsNorm = targetCursor <= 0 ? 0 : normalizeCursor(targetCursor, fsMode);
+        if (fsNorm === state.cursor) return;
+        state.cursor = fsNorm;
+        state.selectedPage = typeof rawTargetPage === 'number' ? rawTargetPage : fsNorm;
+        state.fsZoom = 1;
+        state.fsPanX = 0;
+        state.fsPanY = 0;
+        state.fsAnimDir = direction;
+        if (state.soundOn) playPaperFlipSound();
+        render();
+        return;
+      }
+
+      // If rapid-clicking during an animation, immediately commit the in-flight page and execute the new turn!
+      if (state.animating) {
+        commitPendingTurn();
+        render();
+      }
+      if (targetCursor === state.cursor) {
+        if (typeof rawTargetPage === 'number' && rawTargetPage !== state.selectedPage) {
+          state.selectedPage = rawTargetPage;
+          render();
+        }
+        return;
+      }
+
       var spreadEl = shell.querySelector('.cbk-spread');
       var shadowEl = shell.querySelector('.cbk-under-shadow');
       if (!spreadEl) {
         state.cursor = targetCursor;
+        state.selectedPage = typeof rawTargetPage === 'number' ? rawTargetPage : targetCursor;
         render();
         return;
       }
 
       state.animating = true;
+      state.animTarget = targetCursor;
+      state.selectedPage = typeof rawTargetPage === 'number' ? rawTargetPage : targetCursor;
       if (state.soundOn) playPaperFlipSound();
 
       var isSingle = state.mode === 'single';
@@ -464,55 +1194,101 @@
           '<div class="cbk-sheen"></div>' +
         '</div>';
 
-      // Immediately update underlying side that gets uncovered while flipping!
       if (!isSingle && direction === 'next') {
         var rightSlot = spreadEl.querySelector('.cbk-page--right');
-        if (rightSlot) rightSlot.innerHTML = renderPageSlotHtml(targetCursor + 1, 'right');
+        if (rightSlot) rightSlot.innerHTML = renderPageSlotHtml(targetCursor + 1, 'right', false);
       } else if (!isSingle && direction === 'prev') {
         var leftSlot = spreadEl.querySelector('.cbk-page--left');
-        if (leftSlot) leftSlot.innerHTML = renderPageSlotHtml(targetCursor === 0 ? -1 : targetCursor, 'left');
+        if (leftSlot) leftSlot.innerHTML = renderPageSlotHtml(targetCursor === 0 ? -1 : targetCursor, 'left', false);
       } else if (isSingle && direction === 'next') {
         var singleSlot = spreadEl.querySelector('.cbk-page');
-        if (singleSlot) singleSlot.innerHTML = renderPageSlotHtml(targetCursor, 'right');
+        if (singleSlot) singleSlot.innerHTML = renderPageSlotHtml(targetCursor, 'right', false);
       }
 
       if (shadowEl) shadowEl.classList.add(direction === 'next' ? 'is-fwd' : 'is-bwd');
       spreadEl.appendChild(flipper);
 
-      setTimeout(function () {
+      animTimer = setTimeout(function () {
+        animTimer = null;
         state.cursor = targetCursor;
         state.animating = false;
+        state.animTarget = null;
         render();
-      }, isSingle ? 650 : 750);
+      }, isSingle ? 520 : 620);
     }
 
     function turnNext() {
-      var maxC = maxStepCursor();
+      var modeNow = state.fullscreen ? effectiveMode(true) : state.mode;
+      if (state.animating && !state.fullscreen) {
+        commitPendingTurn();
+        render();
+      }
+      var maxC = maxStepCursor(modeNow);
       if (state.cursor >= maxC) return;
-      var nxt = state.mode === 'spread' ? (state.cursor === 0 ? 1 : state.cursor + 2) : (state.cursor + 1);
-      animateTurn('next', normalizeCursor(nxt));
+      var nxt = modeNow === 'spread' ? (state.cursor === 0 ? 1 : state.cursor + 2) : (state.cursor + 1);
+      var norm = normalizeCursor(nxt, modeNow);
+      animateTurn('next', norm, norm);
     }
 
     function turnPrev() {
+      var modeNow = state.fullscreen ? effectiveMode(true) : state.mode;
+      if (state.animating && !state.fullscreen) {
+        commitPendingTurn();
+        render();
+      }
       if (state.cursor <= 0) return;
-      var prv = state.mode === 'spread' ? (state.cursor <= 1 ? 0 : state.cursor - 2) : (state.cursor - 1);
-      animateTurn('prev', prv <= 0 ? 0 : normalizeCursor(prv));
+      var prv = modeNow === 'spread' ? (state.cursor <= 1 ? 0 : state.cursor - 2) : (state.cursor - 1);
+      var norm = prv <= 0 ? 0 : normalizeCursor(prv, modeNow);
+      animateTurn('prev', norm, norm);
+    }
+
+    function switchVolume(nextVolId, startPage, withSwapAnim) {
+      var found = vols.find(function (v) { return v.id === nextVolId; });
+      if (!found) return;
+      cancelAllTimers();
+      var targetPage = typeof startPage === 'number' ? startPage : 0;
+      if (withSwapAnim && !state.fullscreen && found.id !== state.vol.id) {
+        var wrap = shell.querySelector('.cbk-book-wrap');
+        if (wrap) wrap.classList.add('is-swapping');
+        if (state.soundOn) playPaperFlipSound();
+        swapTimer = setTimeout(function () {
+          swapTimer = null;
+          state.vol = found;
+          state.cursor = normalizeCursor(targetPage);
+          state.selectedPage = targetPage;
+          render();
+        }, 170);
+      } else {
+        state.vol = found;
+        state.cursor = normalizeCursor(targetPage);
+        state.selectedPage = targetPage;
+        if (state.soundOn && withSwapAnim) playPaperFlipSound();
+        render();
+      }
     }
 
     shell.addEventListener('click', function (e) {
+      if (e.target.closest('a.cbk-post-link')) return;
+
       var actBtn = e.target.closest('[data-act]');
       if (actBtn) {
         var act = actBtn.getAttribute('data-act');
-        if (act === 'toggle-shelf') {
+        if (act === 'fullscreen') {
+          openFullscreen(true);
+        } else if (act === 'toggle-shelf') {
+          commitPendingTurn();
           state.showShelf = !state.showShelf;
           render();
         } else if (act === 'toggle-mode') {
+          commitPendingTurn();
           state.manualMode = true;
           state.mode = state.mode === 'spread' ? 'single' : 'spread';
           state.cursor = normalizeCursor(state.cursor);
           render();
         } else if (act === 'toggle-sound') {
+          commitPendingTurn();
           state.soundOn = !state.soundOn;
+          saveSoundPref(state.soundOn);
           if (state.soundOn) playPaperFlipSound();
           render();
         }
@@ -522,64 +1298,97 @@
       var volBtn = e.target.closest('[data-pick-vol]');
       if (volBtn) {
         var nextVolId = volBtn.getAttribute('data-pick-vol');
-        var found = vols.find(function (v) { return v.id === nextVolId; });
-        if (found && found.id !== state.vol.id) {
-          var wrap = shell.querySelector('.cbk-book-wrap');
-          if (wrap) wrap.classList.add('is-swapping');
-          if (state.soundOn) playPaperFlipSound();
-          setTimeout(function () {
-            state.vol = found;
-            state.cursor = 0; // 새 단행본을 꺼내면 표지부터 시작!
-            render();
-          }, 210);
+        if (nextVolId !== state.vol.id) {
+          switchVolume(nextVolId, 0, true);
         }
         return;
       }
 
       var jumpBtn = e.target.closest('[data-jump-page]');
       if (jumpBtn) {
+        e.stopPropagation();
         var jp = parseInt(jumpBtn.getAttribute('data-jump-page') || '0', 10);
         var normJp = jp <= 0 ? 0 : normalizeCursor(jp);
         if (normJp !== state.cursor) {
-          animateTurn(normJp > state.cursor ? 'next' : 'prev', normJp);
+          animateTurn(normJp > state.cursor ? 'next' : 'prev', normJp, jp);
+        } else if (jp !== state.selectedPage) {
+          state.selectedPage = jp;
+          render();
         }
         return;
       }
 
+      // Single-page stage 3-zone tap: Left 27% = Prev, Right 27% = Next, Center 46% = Open Fullscreen!
+      var singleStage = e.target.closest('[data-single-stage]');
+      if (singleStage && !e.target.closest('button')) {
+        var rect = singleStage.getBoundingClientRect();
+        var relX = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
+        if (relX < 0.27) turnPrev();
+        else if (relX > 0.73) turnNext();
+        else openFullscreen(true);
+        return;
+      }
+
       var turnEl = e.target.closest('[data-turn]');
-      if (turnEl && !e.target.closest('button[data-jump-page]')) {
+      if (turnEl && !e.target.closest('button[data-jump-page]') && !e.target.closest('button[data-pick-vol]') && !e.target.closest('.cbk-ep-toc')) {
         var dir = turnEl.getAttribute('data-turn');
         if (dir === 'next') turnNext();
         else if (dir === 'prev') turnPrev();
       }
     });
 
-    // Touch swipe page turning
-    var touchX = null;
+    // Inline touch swipe page turning (diagonal-guarded + ignores horizontal strips/TOC)
+    var touchStartX = null;
+    var touchStartY = null;
     shell.addEventListener('touchstart', function (e) {
-      if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+      if (e.target.closest('.cbk-shelf, .cbk-pages-strip, .cbk-ep-toc, input, button')) {
+        touchStartX = null;
+        touchStartY = null;
+        return;
+      }
+      if (e.touches && e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
     }, { passive: true });
+
     shell.addEventListener('touchend', function (e) {
-      if (touchX == null || !e.changedTouches || !e.changedTouches.length) return;
-      var dx = e.changedTouches[0].clientX - touchX;
-      touchX = null;
-      if (Math.abs(dx) > 46) {
+      if (touchStartX == null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         if (dx < 0) turnNext();
         else turnPrev();
       }
     }, { passive: true });
 
-    function selectVolume(volId, startPage) {
-      var found = vols.find(function (v) { return v.id === volId; });
+    function selectVolume(volId, startPage, autoOpenFsOnMobile) {
+      cancelAllTimers();
+      var found = volId ? vols.find(function (v) { return v.id === volId; }) : null;
       if (found) state.vol = found;
       if (!state.manualMode) state.mode = isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread');
-      if (typeof startPage === 'number') state.cursor = normalizeCursor(startPage);
-      else if (found) state.cursor = 0;
-      else state.cursor = normalizeCursor(state.cursor);
+      if (typeof startPage === 'number') {
+        state.cursor = normalizeCursor(startPage);
+        state.selectedPage = startPage;
+      } else if (found) {
+        state.cursor = 0;
+        state.selectedPage = 0;
+      } else {
+        state.cursor = normalizeCursor(state.cursor);
+      }
       render();
+      if (autoOpenFsOnMobile && isMobileViewport()) {
+        openFullscreen(false);
+      }
     }
 
     global.addEventListener('resize', function () {
+      if (state.fullscreen) {
+        renderFullscreen();
+        return;
+      }
       if (state.manualMode || state.animating) return;
       var targetMode = isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread');
       if (targetMode !== state.mode) {
@@ -589,8 +1398,19 @@
       }
     });
 
+    var api = {
+      shell: shell,
+      turnNext: turnNext,
+      turnPrev: turnPrev,
+      selectVolume: selectVolume,
+      openFullscreen: openFullscreen,
+      closeFullscreen: closeFullscreen,
+      handleEscape: handleEscape,
+      isFullscreen: function () { return state.fullscreen; }
+    };
+
     render();
-    return { shell: shell, turnNext: turnNext, turnPrev: turnPrev, selectVolume: selectVolume };
+    return api;
   }
 
   function renderCoverShowcase(mountEl, manifest) {
@@ -613,7 +1433,7 @@
       if (typeof global.__tavOpenComicVolume === 'function') {
         global.__tavOpenComicVolume(vid);
       } else if (global.TAV_MAIN_BOOK_READER) {
-        global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0);
+        global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0, true);
         var bs = document.getElementById('comicBookshelf');
         if (bs) bs.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -636,7 +1456,17 @@
     return null;
   }
 
+  function syncTotalPageLabels(manifest) {
+    var tot = manifest && manifest.totalPages;
+    if (!tot) return;
+    Array.prototype.slice.call(document.querySelectorAll('[data-cbk-total-pages]')).forEach(function (el) {
+      el.textContent = String(tot);
+    });
+  }
+
   function initOnPage(manifest) {
+    syncTotalPageLabels(manifest);
+
     // 0) Compact 7-Volume Cover Showcase on Homepage (#comicCoverShowcase)
     var coverMount = document.getElementById('comicCoverShowcase');
     if (coverMount && !coverMount.dataset.cbkCoverMounted) {
@@ -654,12 +1484,19 @@
         showShelf: true,
         defaultMode: 'spread'
       });
+      // If user landed directly on /#comics on mobile (e.g. from an article bottom nav tap), open mobile fullscreen right away!
+      var pendingVol = global.__tavPendingComicVol;
+      var pendingAutoFs = !!global.__tavPendingComicAutoFs;
+      if (pendingVol || pendingAutoFs) {
+        global.__tavPendingComicVol = null;
+        global.__tavPendingComicAutoFs = false;
+        global.TAV_MAIN_BOOK_READER.selectVolume(pendingVol || null, pendingVol ? 0 : undefined, pendingAutoFs);
+      }
     }
 
     // 2) Article Page In-Place Upgrade (.post-body figure.cy-comic-figure)
     var postBody = document.querySelector('.post-body') || document.querySelector('article');
     if (!postBody) return;
-    // Unwrap any legacy <details class="legacy-comic"> if present so the 3D reader is never hidden!
     Array.prototype.slice.call(postBody.querySelectorAll('details.legacy-comic')).forEach(function (det) {
       var figInside = det.querySelector('figure.cy-comic-figure, img');
       if (figInside && det.parentNode) {
