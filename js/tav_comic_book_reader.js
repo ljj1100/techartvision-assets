@@ -21,7 +21,13 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; });
   }
 
-  var CDN_ROOT = global.__TAV_COMIC_ASSET_BASE__ || 'https://cdn.jsdelivr.net/gh/ljj1100/techartvision-assets@main';
+  var SCRIPT_CDN_ROOT = '';
+  try {
+    var curScript = document.currentScript && document.currentScript.getAttribute('src');
+    var cdnMatch = curScript && curScript.match(/^(https?:\/\/cdn\.jsdelivr\.net\/gh\/[^\/]+\/[^\/@]+@[^\/]+)\/js\/tav_comic_book_reader\.js/i);
+    if (cdnMatch) SCRIPT_CDN_ROOT = cdnMatch[1];
+  } catch (e) {}
+  var CDN_ROOT = global.__TAV_COMIC_ASSET_BASE__ || SCRIPT_CDN_ROOT || 'https://cdn.jsdelivr.net/gh/ljj1100/techartvision-assets@main';
   var MANIFEST_URL = CDN_ROOT + '/data/comics/volumes_v1.json';
   var SOUND_STORAGE_KEY = 'tav_cbk_sound_v1';
 
