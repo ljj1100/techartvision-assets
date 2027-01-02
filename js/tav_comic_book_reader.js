@@ -31,12 +31,25 @@
   var MANIFEST_URL = CDN_ROOT + '/data/comics/volumes_v1.json';
   var SOUND_STORAGE_KEY = 'tav_cbk_sound_v1';
   var HINT_STORAGE_KEY = 'tav_cbk_fshint_v1';
+  var POS_STORAGE_KEY = 'tav_cbk_pos_v1';
 
   function loadSoundPref() {
     try { return global.localStorage && global.localStorage.getItem(SOUND_STORAGE_KEY) === '1'; } catch (e) { return false; }
   }
   function saveSoundPref(on) {
     try { if (global.localStorage) global.localStorage.setItem(SOUND_STORAGE_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  function loadSavedPos() {
+    try {
+      var raw = global.localStorage && global.localStorage.getItem(POS_STORAGE_KEY);
+      if (!raw || raw.indexOf('|') === -1) return null;
+      var parts = raw.split('|');
+      var pg = parseInt(parts[1], 10);
+      return parts[0] ? { volId: parts[0], page: isNaN(pg) ? 0 : Math.max(0, pg) } : null;
+    } catch (e) { return null; }
+  }
+  function saveReadPos(volId, page) {
+    try { if (global.localStorage && volId) global.localStorage.setItem(POS_STORAGE_KEY, volId + '|' + Math.max(0, page || 0)); } catch (e) {}
   }
   function hasSeenFsHint() {
     try { return global.localStorage && global.localStorage.getItem(HINT_STORAGE_KEY) === '1'; } catch (e) { return false; }
@@ -162,7 +175,18 @@
       }
     });
 
+    function onNativeFsChange() {
+      var isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isNative && activeFullscreenApi && activeFullscreenApi._usedNativeFs) {
+        activeFullscreenApi._usedNativeFs = false;
+        activeFullscreenApi.closeFullscreen(false);
+      }
+    }
+    document.addEventListener('fullscreenchange', onNativeFsChange);
+    document.addEventListener('webkitfullscreenchange', onNativeFsChange);
+
     document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       var tag = (document.activeElement && document.activeElement.tagName) || '';
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) {
         if (e.key === 'Escape' && activeFullscreenApi) {
@@ -171,7 +195,7 @@
         }
         return;
       }
-      if (document.querySelector('dialog[open]')) return;
+      if (document.querySelector('dialog[open], .wt-modal.is-open')) return;
 
       if (activeFullscreenApi) {
         if (e.key === 'Escape') { e.preventDefault(); activeFullscreenApi.handleEscape(); }
@@ -180,9 +204,12 @@
         return;
       }
 
-      // Keyboard navigation for visible bookshelf reader (non-fullscreen)
+      // Keyboard navigation for visible bookshelf reader (non-fullscreen) — only when in viewport
       var mainReader = global.TAV_MAIN_BOOK_READER;
       if (mainReader && mainReader.shell && mainReader.shell.offsetParent !== null) {
+        var r = mainReader.shell.getBoundingClientRect();
+        var vh = global.innerHeight || document.documentElement.clientHeight || 800;
+        if (r.bottom < 40 || r.top > vh - 40) return;
         var sec = document.getElementById('comicBookshelf');
         var isWebtoon = !!document.getElementById('tavWebtoonShelf');
         if (isWebtoon || (sec && !sec.hidden)) {
@@ -208,23 +235,33 @@
       '.cbk-vol-sub{font-size:12.8px;color:var(--mute,#94959D);margin:0!important;line-height:1.45}',
       '.cbk-ctrls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}',
       '.cbk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2,rgba(255,255,255,.16));background:var(--surf,#1E1E22);color:inherit;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:border-color .16s,background .16s,transform .14s}',
-      'html[data-tone="paper"] .cbk-btn{background:#F3EFE6;border-color:rgba(29,29,31,.15)}',
+      'html[data-tone="paper"] .cbk-btn:where(:not(.is-on)){background:#F3EFE6;border-color:rgba(29,29,31,.15);color:#1D1D1F}',
       '.cbk-btn:hover:not(:disabled){border-color:var(--cbk-accent);transform:translateY(-1px)}',
-      '.cbk-btn:disabled{opacity:.38;cursor:default}',
+      '.cbk-btn:disabled{opacity:.42;cursor:default}',
+      'html[data-tone="paper"] .cbk-btn:disabled{opacity:.55}',
       '.cbk-btn.is-on{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
       '.cbk-btn--fs{border-color:rgba(216,176,122,.48);background:rgba(216,176,122,.14);color:var(--brass-txt,#E6C594)}',
-      'html[data-tone="paper"] .cbk-btn--fs{border-color:rgba(156,102,38,.42);background:rgba(156,102,38,.12);color:#7D4E16}',
+      'html[data-tone="paper"] .cbk-btn--fs:where(:not(.is-on)){border-color:rgba(156,102,38,.42);background:rgba(156,102,38,.12);color:#7D4E16}',
       '.cbk-ic{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}',
 
-      /* 7-Volume Separated Bookshelf Strip */
-      '.cbk-shelf{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;margin-bottom:10px;scrollbar-width:thin}',
-      '.cbk-spine-chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--surf,#1E1E22);color:var(--ink-2,#D2D2D7);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}',
-      'html[data-tone="paper"] .cbk-spine-chip{background:#F6F3EC;color:#3A3A3D;border-color:rgba(29,29,31,.12)}',
+      /* 7-Volume Printed Tankobon Book-Spine Shelf (C-08) & Fallback Snap Strip (C-04) */
+      '.cbk-shelf{position:relative;display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 10px;margin-bottom:10px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:36px}',
+      '.cbk-shelf::-webkit-scrollbar,.cbk-pages-strip::-webkit-scrollbar{display:none}',
+      '.cbk-shelf--spines{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:12px 4px 10px;margin-bottom:12px;overflow:visible;border-bottom:1px solid var(--line,rgba(255,255,255,.09))}',
+      '.cbk-spine{position:relative;flex:1 1 0;max-width:74px;min-width:36px;height:clamp(142px,32vw,152px);border:0;border-radius:7px 7px 3px 3px;background:var(--chip-c,#B62A20);color:#FFF9EE;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;padding:9px 2px 8px;gap:5px;cursor:pointer;font:inherit;box-shadow:inset -3px 0 0 rgba(0,0,0,.22),inset 2px 0 0 rgba(255,255,255,.16),0 4px 10px -4px rgba(0,0,0,.45);opacity:.84;transition:transform .18s cubic-bezier(.22,.8,.24,1),opacity .16s,box-shadow .18s}',
+      '.cbk-spine:hover{opacity:1;transform:translateY(-4px)}',
+      '.cbk-spine[aria-pressed="true"]{opacity:1;transform:translateY(-9px);box-shadow:0 14px 26px -12px rgba(0,0,0,.62),inset -3px 0 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.35),0 0 0 2px var(--brass,#D8B07A)}',
+      '.cbk-spine__no{font-size:9.5px;font-weight:800;letter-spacing:.02em;opacity:.82;font-variant-numeric:tabular-nums}',
+      '.cbk-spine__t{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-family:var(--font-display,"SUIT Variable",sans-serif);font-weight:800;font-size:clamp(11px,2.7vw,12.8px);letter-spacing:0;line-height:1}',
+      '.cbk-spine__n{font-size:9.5px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.86}',
+      '.cbk-spine-chip{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.1));background:var(--surf,#1E1E22);color:var(--ink-2,#D2D2D7);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}',
+      'html[data-tone="paper"] .cbk-spine-chip:where(:not(.is-active)){background:#F6F3EC;color:#3A3A3D;border-color:rgba(29,29,31,.12)}',
       '.cbk-spine-chip:hover{transform:translateY(-2px);border-color:var(--chip-c,#B62A20)}',
       '.cbk-spine-chip.is-active{border-color:var(--chip-c,#B62A20);background:linear-gradient(145deg,rgba(216,176,122,.14),transparent 76%),var(--surf,#1E1E22);color:var(--ink,#F5F5F7);box-shadow:inset 3px 0 0 var(--chip-c,#B62A20)}',
-      'html[data-tone="paper"] .cbk-spine-chip.is-active{background:#FFFDF7;color:#1D1D1F}',
+      'html[data-tone="paper"] .cbk-spine-chip.is-active{background:#FFFDF7;color:#1D1D1F;border-color:var(--chip-c,#B62A20)}',
+      'html[data-tone="paper"] .cbk-spine-chip:hover{border-color:var(--chip-c,#B62A20)}',
       '.cbk-spine-dot{width:8px;height:8px;border-radius:2px;background:var(--chip-c,#B62A20);flex:none}',
-      '.cbk-spine-cnt{font-family:var(--font-mono,monospace);font-size:10.5px;opacity:.74}',
+      '.cbk-spine-cnt{font-family:var(--font-sans,sans-serif);font-variant-numeric:tabular-nums;font-size:10.5px;opacity:.74}',
 
       /* Desk Stage & Open Physical Book */
       '.cbk-desk{position:relative;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:18px 16px 20px;border-radius:20px;background:radial-gradient(circle at 50% 35%,rgba(236,226,204,.10),rgba(8,8,10,.45)),#111114;border:1px solid rgba(255,255,255,.08);perspective:2400px;user-select:none}',
@@ -304,8 +341,9 @@
       '.cbk-post-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(216,176,122,.12);border:1px solid rgba(216,176,122,.32);font-size:11.5px;font-weight:700;color:var(--brass-txt,#E6C594)!important;text-decoration:none!important;white-space:nowrap;transition:background .15s,border-color .15s}',
       '.cbk-post-link:hover{background:rgba(216,176,122,.22);border-color:var(--brass,#D8B07A);text-decoration:none!important}',
       'html[data-tone="paper"] .cbk-post-link{background:rgba(156,102,38,.08);border-color:rgba(156,102,38,.3);color:#8A5618!important}',
-      '.cbk-pages-strip{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;padding-bottom:2px;scrollbar-width:thin}',
-      '.cbk-pchip{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
+      '.cbk-pages-strip{position:relative;display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;padding-bottom:2px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:36px}',
+      '.cbk-shelf.is-more-r,.cbk-pages-strip.is-more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}',
+      '.cbk-pchip{flex:none;scroll-snap-align:center;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}',
       '.cbk-pchip:hover{color:var(--ink,#F5F5F7);border-color:var(--cbk-accent)}',
       '.cbk-pchip.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
       '.cbk-seo-preserve{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:0!important}',
@@ -414,17 +452,17 @@
       /* Mobile 1-Screen-Fit Inline Reader & Compact Fullscreen Chrome */
       '@media (max-width:820px){.cbk-shell{margin:4px 0 14px;padding:10px 10px 12px;border-radius:16px}.cbk-desk{padding:6px;border-radius:12px}.cbk-book-wrap.is-single{max-width:100%;display:flex;justify-content:center}.cbk-book-wrap.is-single .cbk-spread{width:min(100%,calc((var(--cbk-vh,100dvh) - 270px) * 0.6667));max-width:100%}.cbk-single-fs-pill{display:none!important}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 136px;scroll-snap-align:start}}',
       '@media (max-width:767px){.cbk-fs-desk-only,.cbk-fs-sidehint,.cbk-fs-meta-ttl{display:none!important}.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}}',
-      '@media (max-width:640px){.cbk-top{flex-direction:row;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:nowrap}.cbk-vol-meta{flex:1 1 auto;min-width:0;gap:2px}.cbk-kicker-row,.cbk-vol-sub{display:none!important}.cbk-vol-title{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbk-top .cbk-ctrls{flex:none;gap:5px}.cbk-top .cbk-btn{height:32px;padding:0 9px;font-size:11.5px}.cbk-top .cbk-btn[data-act="toggle-sound"]{display:none}.cbk-top .cbk-btn .cbk-mob-hide{display:none}.cbk-shelf{padding:2px 0 8px;margin-bottom:6px;gap:6px}.cbk-spine-chip{padding:5px 9px;font-size:11.5px;border-radius:10px}.cbk-bar{flex-direction:column;align-items:stretch;gap:6px;margin-top:7px}.cbk-status{justify-content:space-between;gap:6px}.cbk-status-title{display:none}.cbk-bar .cbk-ctrls{width:100%;display:flex;flex-wrap:nowrap;gap:6px}.cbk-bar .cbk-btn{flex:1 1 0;min-width:0;height:36px;padding:0 8px;font-size:11.8px}.cbk-pages-strip{padding-top:6px}.comics-view__head{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:8px 11px!important;border-radius:14px!important;gap:8px!important;flex-wrap:nowrap!important}.comics-view__head .sec-kicker{display:none!important}.comics-view__head .sec-title{font-size:14px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important}.comics-view__acts{width:auto!important;display:flex!important;align-items:center!important;gap:5px!important;flex:none!important}.comics-view__acts a.btn{display:none!important}.comics-view__acts .btn{min-height:32px!important;height:32px!important;padding:0 9px!important;font-size:11.5px!important;white-space:nowrap!important}}',
-      /* Harmonize legacy /p/webtoon.html cards & modal with dark/paper theme tokens */
-      'html:not([data-tone="paper"]) .wt-intro,html:not([data-tone="paper"]) .wt-toolbar,html:not([data-tone="paper"]) .wt-card,html:not([data-tone="paper"]) .wt-guide,html:not([data-tone="paper"]) .wt-arcade-cta,html:not([data-tone="paper"]) .wt-modal-inner{background:var(--bento,#161618)!important;border-color:var(--line-2,rgba(255,255,255,.14))!important;color:var(--ink-2,#D2D2D7)!important}',
-      'html:not([data-tone="paper"]) .wt-intro strong,html:not([data-tone="paper"]) .wt-card-title,html:not([data-tone="paper"]) .wt-guide h2,html:not([data-tone="paper"]) .wt-guide-card strong,html:not([data-tone="paper"]) .wt-modal-title{color:var(--ink,#F5F5F7)!important}',
-      'html:not([data-tone="paper"]) .wt-guide-card,html:not([data-tone="paper"]) .wt-btn,html:not([data-tone="paper"]) .wt-chip,html:not([data-tone="paper"]) .wt-ep-tag,html:not([data-tone="paper"]) .wt-modal-close{background:var(--surf,#1E1E22)!important;border-color:var(--line-2,rgba(255,255,255,.15))!important;color:var(--ink-2,#D2D2D7)!important}',
-      'html:not([data-tone="paper"]) .wt-btn.is-on{background:var(--brass-soft,rgba(216,176,122,.18))!important;border-color:var(--brass,#D8B07A)!important;color:var(--brass-txt,#E6C594)!important}',
-      'html:not([data-tone="paper"]) .wt-chip.is-on{background:#B62A20!important;border-color:#B62A20!important;color:#FFF9EE!important}',
-      'html:not([data-tone="paper"]) .wt-count-badge,html:not([data-tone="paper"]) .wt-read-link{background:var(--brass-soft,rgba(216,176,122,.14))!important;border-color:rgba(216,176,122,.35)!important;color:var(--brass-txt,#E6C594)!important}',
-      'html:not([data-tone="paper"]) .wt-snippet,html:not([data-tone="paper"]) .wt-ep-date{color:var(--mute,#94959D)!important}',
-      'html:not([data-tone="paper"]) .wt-guide-card a{color:var(--brass-txt,#E6C594)!important}',
-      '.wt-fs-cta{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--brass,#D8B07A);background:var(--brass-soft,rgba(216,176,122,.16));color:var(--brass-txt,#E6C594);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:8px}'
+      '@media (max-width:640px){.cbk-top{flex-direction:row;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:nowrap}.cbk-vol-meta{flex:1 1 auto;min-width:0;gap:2px}.cbk-kicker-row,.cbk-vol-sub{display:none!important}.cbk-vol-title{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbk-top .cbk-ctrls{flex:none;gap:5px}.cbk-top .cbk-btn{height:32px;padding:0 9px;font-size:11.5px}.cbk-top .cbk-btn[data-act="toggle-sound"]{display:none}.cbk-top .cbk-btn .cbk-mob-hide{display:none}.cbk-shelf--spines{gap:4px;padding:9px 2px 8px;margin-bottom:6px}.cbk-spine{min-width:30px;height:94px;padding:5px 1px}.cbk-spine__t{font-size:11px;max-height:58px}.cbk-bar{flex-direction:column;align-items:stretch;gap:6px;margin-top:7px}.cbk-status{justify-content:space-between;gap:6px}.cbk-status-title{display:none}.cbk-bar .cbk-ctrls{width:100%;display:flex;flex-wrap:nowrap;gap:6px}.cbk-bar .cbk-btn{flex:1 1 0;min-width:0;height:36px;padding:0 8px;font-size:11.8px}.cbk-pages-strip{padding-top:6px}}',
+      /* Harmonize /p/webtoon.html cards & modal cleanly in BOTH dark and paper light modes (WT-03) */
+      'html[data-tone] .wt-intro,html[data-tone] .wt-toolbar,html[data-tone] .wt-card,html[data-tone] .wt-guide,html[data-tone] .wt-arcade-cta,html[data-tone] .wt-modal-inner{background:var(--bento,#161618)!important;border-color:var(--line-2,rgba(255,255,255,.14))!important;color:var(--ink-2,#D2D2D7)!important;font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif)!important}',
+      'html[data-tone] .wt-intro strong,html[data-tone] .wt-card-title,html[data-tone] .wt-guide h2,html[data-tone] .wt-guide-card strong,html[data-tone] .wt-modal-title{color:var(--ink,#F5F5F7)!important}',
+      'html[data-tone] .wt-guide-card,html[data-tone] .wt-btn,html[data-tone] .wt-chip,html[data-tone] .wt-ep-tag,html[data-tone] .wt-modal-close{background:var(--surf,#1E1E22)!important;border-color:var(--line-2,rgba(255,255,255,.15))!important;color:var(--ink-2,#D2D2D7)!important;border-radius:999px!important;border-width:1px!important;font-family:var(--font-sans,sans-serif)!important}',
+      'html[data-tone] .wt-guide-card{border-radius:14px!important}',
+      'html[data-tone] .wt-btn.is-on,html[data-tone] .wt-chip.is-on{background:var(--brass-soft,rgba(216,176,122,.16))!important;border-color:var(--brass,#D8B07A)!important;color:var(--brass-txt,#D8B07A)!important}',
+      'html[data-tone] .wt-count-badge,html[data-tone] .wt-read-link{background:var(--brass-soft,rgba(216,176,122,.14))!important;border-color:rgba(216,176,122,.35)!important;color:var(--brass-txt,#D8B07A)!important}',
+      'html[data-tone] .wt-snippet,html[data-tone] .wt-ep-date{color:var(--mute,#94959D)!important}',
+      'html[data-tone] .wt-guide-card a{color:var(--brass-txt,#D8B07A)!important}',
+      '.wt-fs-cta{display:flex;width:max-content;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--brass,#D8B07A);background:var(--brass-soft,rgba(216,176,122,.16));color:var(--brass-txt,#D8B07A);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin:0 0 14px}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'tavComicBookStyles';
@@ -519,6 +557,14 @@
     var animTimer = null;
     var swapTimer = null;
     var fsEl = null;
+    var fsAbort = null;
+    var fsPrevFocus = null;
+    var inertNodes = [];
+    var persistPos = !!initOpts.persistPos;
+
+    function syncStripFade(el) {
+      if (el) el.classList.toggle('is-more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    }
 
     function getNextVolume() {
       var idx = vols.findIndex(function (v) { return v.id === state.vol.id; });
@@ -647,22 +693,23 @@
         titleText = focusedRight
           ? (rightPg.badge + ' · ' + rightPg.title + (curPg ? '  |  좌: ' + curPg.badge : ''))
           : ((curPg ? curPg.badge + ' · ' + curPg.title : '') + (rightPg ? '  |  우: ' + rightPg.badge + ' · ' + rightPg.title : ''));
-        if (curPg && curPg.postUrl) linkCandidates.push({ label: curPg.badge + ' 본문 ↗', href: curPg.postUrl });
-        if (rightPg && rightPg.postUrl) linkCandidates.push({ label: rightPg.badge + ' 본문 ↗', href: rightPg.postUrl });
+        if (curPg && curPg.postUrl) linkCandidates.push({ label: curPg.badge + ' 본문', href: curPg.postUrl });
+        if (rightPg && rightPg.postUrl) linkCandidates.push({ label: rightPg.badge + ' 본문', href: rightPg.postUrl });
       }
 
       var curPath = initOpts.currentSlug || '';
       var isCompact = isNarrowFullscreen();
+      var extSvg = '<svg viewBox="0 0 20 20" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px;vertical-align:-1px"><path d="M7 5h8v8M15 5 6 14"/></svg>';
       var linksHtml = linkCandidates
         .filter(function (lk) { return lk.href && (!curPath || curPath !== lk.href); })
         .map(function (lk) {
-          return '<a class="cbk-post-link" href="' + esc(lk.href) + '">' + esc(lk.label) + '</a>';
+          return '<a class="cbk-post-link" href="' + esc(lk.href) + '">' + esc(lk.label) + extSvg + '</a>';
         }).join('');
       var compactLinksHtml = linkCandidates
         .filter(function (lk) { return lk.href && (!curPath || curPath !== lk.href); })
         .map(function (lk) {
-          var lbl = isCompact && linkCandidates.length === 1 ? '본문 ↗' : lk.label;
-          return '<a class="cbk-post-link" href="' + esc(lk.href) + '" title="' + esc(lk.label) + '">' + esc(lbl) + '</a>';
+          var lbl = isCompact && linkCandidates.length === 1 ? '본문' : lk.label;
+          return '<a class="cbk-post-link" href="' + esc(lk.href) + '" title="' + esc(lk.label) + '">' + esc(lbl) + extSvg + '</a>';
         }).join('');
 
       var shortRangeTxt = state.cursor === 0
@@ -684,16 +731,30 @@
 
       var shelfHtml = '';
       if (state.showShelf) {
-        shelfHtml = '<div class="cbk-shelf" role="tablist" aria-label="주제별 분리 만화책 서가">' +
-          vols.map(function (item) {
-            var on = item.id === v.id;
-            return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="cbk-spine-chip' + (on ? ' is-active' : '') + '" style="--chip-c:' + esc(item.accent) + '" data-pick-vol="' + esc(item.id) + '">' +
-              '<span class="cbk-spine-dot"></span>' +
-              '<span>' + esc(item.badge + ' · ' + item.title) + '</span>' +
-              '<span class="cbk-spine-cnt">' + item.pageCount + '쪽</span>' +
-            '</button>';
-          }).join('') +
-        '</div>';
+        if (vols.length <= 9) {
+          shelfHtml = '<div class="cbk-shelf--spines" role="group" aria-label="주제별 단행본 책등 서가">' +
+            vols.map(function (item) {
+              var on = item.id === v.id;
+              var shortSpine = item.spine || item.title.slice(0, 6);
+              return '<button type="button" class="cbk-spine" aria-pressed="' + (on ? 'true' : 'false') + '" style="--chip-c:' + esc(item.accent) + '" data-pick-vol="' + esc(item.id) + '" title="' + esc(item.badge + ' · ' + item.title + ' (' + item.pageCount + '쪽)') + '">' +
+                '<span class="cbk-spine__no">' + esc(item.volNo ? ('0' + item.volNo).slice(-2) : item.badge) + '</span>' +
+                '<span class="cbk-spine__t">' + esc(shortSpine) + '</span>' +
+                '<span class="cbk-spine__n">' + item.pageCount + '쪽</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+        } else {
+          shelfHtml = '<div class="cbk-shelf" role="group" aria-label="주제별 분리 만화책 서가">' +
+            vols.map(function (item) {
+              var on = item.id === v.id;
+              return '<button type="button" aria-pressed="' + (on ? 'true' : 'false') + '" class="cbk-spine-chip' + (on ? ' is-active' : '') + '" style="--chip-c:' + esc(item.accent) + '" data-pick-vol="' + esc(item.id) + '">' +
+                '<span class="cbk-spine-dot"></span>' +
+                '<span>' + esc(item.badge + ' · ' + item.title) + '</span>' +
+                '<span class="cbk-spine-cnt">' + item.pageCount + '쪽</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+        }
       }
 
       var stageHtml = '';
@@ -721,7 +782,7 @@
 
       var epStatus = buildEpisodeStatus(state.mode);
       var prevBadge = '';
-      var chipsHtml = '<button type="button" class="cbk-pchip' + (state.cursor === 0 ? ' is-here' : '') + '" data-jump-page="0">표지</button>' +
+      var chipsHtml = '<button type="button" class="cbk-pchip' + (state.cursor === 0 ? ' is-here' : '') + '"' + (state.cursor === 0 ? ' aria-current="page"' : '') + ' data-jump-page="0">표지</button>' +
         v.pages.map(function (pg) {
           var here = isSingle
             ? (state.cursor === pg.p)
@@ -729,7 +790,7 @@
           var pStr = 'P.' + pad2(pg.p);
           var lbl = (pg.badge !== prevBadge) ? (pg.badge + ' (' + pStr + ')') : pStr;
           prevBadge = pg.badge;
-          return '<button type="button" class="cbk-pchip' + (here ? ' is-here' : '') + '" data-jump-page="' + pg.p + '">' +
+          return '<button type="button" class="cbk-pchip' + (here ? ' is-here' : '') + '"' + (here ? ' aria-current="page"' : '') + ' data-jump-page="' + pg.p + '">' +
             esc(lbl) +
           '</button>';
         }).join('');
@@ -793,10 +854,15 @@
             rightActionBtn +
           '</div>' +
         '</div>' +
-        '<div class="cbk-pages-strip" aria-label="이 단행본 안의 페이지 바로가기">' + chipsHtml + '</div>';
+        '<div class="cbk-pages-strip" role="group" aria-label="이 단행본 안의 페이지 바로가기">' + chipsHtml + '</div>';
 
-      centerActiveChip(shell.querySelector('.cbk-pages-strip'), '.cbk-pchip.is-here');
-      centerActiveChip(shell.querySelector('.cbk-shelf'), '.cbk-spine-chip.is-active');
+      var pagesStrip = shell.querySelector('.cbk-pages-strip');
+      var shelfStrip = shell.querySelector('.cbk-shelf');
+      centerActiveChip(pagesStrip, '.cbk-pchip.is-here');
+      centerActiveChip(shelfStrip, '.cbk-spine-chip.is-active');
+      syncStripFade(pagesStrip);
+      syncStripFade(shelfStrip);
+      if (persistPos) saveReadPos(v.id, state.cursor);
       preloadNeighbors();
 
       if (state.fullscreen) renderFullscreen();
@@ -822,6 +888,12 @@
 
     function renderFullscreen() {
       if (!state.fullscreen) return;
+      var refocusAttr = null;
+      if (fsEl && document.activeElement && fsEl.contains(document.activeElement)) {
+        var ae = document.activeElement;
+        if (ae.getAttribute('data-fs-turn')) refocusAttr = '[data-fs-turn="' + ae.getAttribute('data-fs-turn') + '"]';
+        else if (ae.getAttribute('data-fs-act')) refocusAttr = '[data-fs-act="' + ae.getAttribute('data-fs-act') + '"]';
+      }
       if (!fsEl) {
         fsEl = document.createElement('div');
         fsEl.className = 'cbk-fs';
@@ -990,6 +1062,10 @@
       }
 
       applyFsZoomTransform(false);
+      if (refocusAttr && fsEl) {
+        var rf = fsEl.querySelector(refocusAttr);
+        if (rf && !rf.disabled && rf.focus) { try { rf.focus({ preventScroll: true }); } catch (e) {} }
+      }
     }
 
     function bindFullscreenEvents(root) {
@@ -1260,8 +1336,9 @@
         gestureMode = 'none';
       }, { passive: true });
 
-      // Desktop mouse drag panning when zoomed in
+      // Desktop mouse drag panning when zoomed in (cleaned up on close via AbortController)
       var mouseDragging = false;
+      var sigOpt = fsAbort ? { signal: fsAbort.signal } : undefined;
       root.addEventListener('mousedown', function (e) {
         if (state.fsZoom <= 1.05 || e.button !== 0 || !e.target.closest('.cbk-fs-stage') || e.target.closest('button')) return;
         mouseDragging = true;
@@ -1278,12 +1355,12 @@
         state.fsPanX = basePanX + dx;
         state.fsPanY = basePanY + dy;
         applyFsZoomTransform(true);
-      });
+      }, sigOpt);
       global.addEventListener('mouseup', function () {
         if (!mouseDragging) return;
         mouseDragging = false;
         applyFsZoomTransform(false);
-      });
+      }, sigOpt);
     }
 
     function openFullscreen(tryNativeApi) {
@@ -1292,6 +1369,8 @@
       if (activeFullscreenApi && activeFullscreenApi !== api) {
         activeFullscreenApi.closeFullscreen(true);
       }
+      fsPrevFocus = document.activeElement;
+      if (typeof AbortController !== 'undefined') fsAbort = new AbortController();
       state.fullscreen = true;
       state.fsHudHidden = false;
       state.fsDrawer = null;
@@ -1299,8 +1378,21 @@
       state.fsPanX = 0;
       state.fsPanY = 0;
       activeFullscreenApi = api;
+      api._usedNativeFs = !!tryNativeApi;
       lockBodyScroll();
       renderFullscreen();
+      // Mark background body children inert so Tab stays trapped inside the modal dialog
+      inertNodes = [];
+      Array.prototype.slice.call(document.body.children).forEach(function (ch) {
+        if (ch !== fsEl && !ch.inert) {
+          ch.inert = true;
+          inertNodes.push(ch);
+        }
+      });
+      if (fsEl) {
+        var closeBtn = fsEl.querySelector('[data-fs-act="close"]');
+        if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+      }
       if (tryNativeApi && fsEl) tryRequestNativeFullscreen(fsEl);
       try {
         if (!fsPushedHistory && global.history && global.history.pushState) {
@@ -1317,11 +1409,19 @@
       state.fsZoom = 1;
       state.fsPanX = 0;
       state.fsPanY = 0;
+      api._usedNativeFs = false;
       if (activeFullscreenApi === api) activeFullscreenApi = null;
+      if (fsAbort) { try { fsAbort.abort(); } catch (e) {} fsAbort = null; }
       tryExitNativeFullscreen();
+      inertNodes.forEach(function (ch) { ch.inert = false; });
+      inertNodes = [];
       if (fsEl && fsEl.parentNode) fsEl.parentNode.removeChild(fsEl);
       fsEl = null;
       unlockBodyScroll();
+      if (!state.manualMode) {
+        state.mode = isMobileViewport() ? 'single' : (initOpts.defaultMode || 'spread');
+        state.cursor = normalizeCursor(state.cursor);
+      }
       if (!fromPopstate && !skipHistoryBack && fsPushedHistory) {
         fsPushedHistory = false;
         try {
@@ -1333,6 +1433,10 @@
         fsPushedHistory = false;
       }
       render();
+      if (fsPrevFocus && typeof fsPrevFocus.focus === 'function') {
+        try { fsPrevFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      fsPrevFocus = null;
     }
 
     function handleEscape() {
@@ -1497,6 +1601,11 @@
         render();
       }
     }
+
+    shell.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && /cbk-(shelf|pages-strip)/.test(t.className)) syncStripFade(t);
+    }, true);
 
     shell.addEventListener('click', function (e) {
       if (e.target.closest('a.cbk-post-link')) return;
@@ -1714,24 +1823,7 @@
     if (hostShellWired) return;
     hostShellWired = true;
 
-    // 1) Ensure prominent '전체화면으로 읽기' CTA exists in #comicBookshelf .comics-view__acts
-    var acts = document.querySelector('#comicBookshelf .comics-view__acts');
-    if (acts && !document.getElementById('comicsOpenFsBtn')) {
-      var fsBtn = document.createElement('button');
-      fsBtn.type = 'button';
-      fsBtn.id = 'comicsOpenFsBtn';
-      fsBtn.className = 'btn btn--brass btn--sm';
-      fsBtn.textContent = '전체화면';
-      fsBtn.addEventListener('click', function () {
-        if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.openFullscreen) {
-          global.TAV_MAIN_BOOK_READER.openFullscreen(true);
-        }
-      });
-      acts.insertBefore(fsBtn, acts.firstChild);
-    }
-
-    // 2) On mobile (<=820px), clicking bottom nav '만화책' or '3D 만화책 리더 펼치기' auto-opens Fullscreen,
-    //    and returning Home cleans up stale #comics / #works URL hashes.
+    // 1) On mobile (<=820px), clicking bottom nav '만화책' or '3D 만화책 리더 펼치기' auto-opens Fullscreen
     document.addEventListener('click', function (e) {
       var goEl = e.target.closest('[data-go]');
       if (goEl) {
@@ -1742,14 +1834,9 @@
               global.TAV_MAIN_BOOK_READER.openFullscreen(false);
             }
           }, 55);
-        } else if (dest === 'home' && document.getElementById('comicBookshelf')) {
+        } else if (dest !== 'comics' && document.getElementById('comicBookshelf')) {
           if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.isFullscreen()) {
             global.TAV_MAIN_BOOK_READER.closeFullscreen(false, true);
-          }
-          if (/^#(comics|works)/i.test(global.location.hash || '')) {
-            setTimeout(function () {
-              try { global.history.replaceState(null, '', global.location.pathname + global.location.search); } catch (err) {}
-            }, 20);
           }
         }
       }
@@ -1762,7 +1849,7 @@
       }
     });
 
-    // 3) If landing directly on /#comics (or /#comics-volX) on mobile, open mobile fullscreen automatically
+    // 2) If landing directly on /#comics (or /#comics-volX) on mobile, open mobile fullscreen automatically
     var hashMatch = (global.location.hash || '').match(/^#comics(?:-(vol\d_[a-z0-9_]+))?$/i);
     if (hashMatch && document.getElementById('comicBookshelf') && isMobileViewport()) {
       setTimeout(function () {
@@ -1772,7 +1859,7 @@
       }, 90);
     }
 
-    // 4) /p/webtoon.html upgrades: highlight '만화책' in rail nav, inject fullscreen CTA, fix #wt-modal focus warning
+    // 3) /p/webtoon.html upgrades: highlight '만화책' in rail nav, place fullscreen CTA below intro (WT-02), fix #wt-modal focus warning
     if (document.getElementById('tavWebtoonShelf')) {
       Array.prototype.slice.call(document.querySelectorAll('#railNav .rail-btn')).forEach(function (b) {
         b.classList.toggle('is-active', b.getAttribute('data-go') === 'comics');
@@ -1789,7 +1876,7 @@
             global.TAV_MAIN_BOOK_READER.openFullscreen(true);
           }
         });
-        wtIntro.appendChild(wtFsBtn);
+        wtIntro.insertAdjacentElement('afterend', wtFsBtn);
       }
       var wtModal = document.getElementById('wt-modal');
       var wtClose = document.getElementById('wt-modal-close');
@@ -1800,7 +1887,7 @@
       }
     }
 
-    // 5) Restore click-to-zoom lightbox on _diagram / _real_site images inside article pages
+    // 4) Restore click-to-zoom lightbox on _diagram / _real_site images inside article pages (with !lb.open guard)
     var lb = document.getElementById('lightbox');
     var lbImg = document.getElementById('lbImg');
     var lbTitle = document.getElementById('lbTitle');
@@ -1809,11 +1896,11 @@
         var s = im.getAttribute('src') || '';
         if (/_diagram\.|_real_site\.|_capture\.|_ui\./i.test(s) && !im.dataset.cbkZoomBound) {
           im.dataset.cbkZoomBound = '1';
-          im.style.cursor = 'zoom-in';
+          im.classList.add('is-zoomable');
           im.addEventListener('click', function () {
             lbImg.src = s;
             if (lbTitle) lbTitle.textContent = im.getAttribute('alt') || document.title;
-            if (lb.showModal) lb.showModal();
+            if (!lb.open && lb.showModal) lb.showModal();
           });
         }
       });
@@ -1834,10 +1921,12 @@
     var shelfMount = document.getElementById('comicBookshelfMount') || document.getElementById('tavWebtoonShelf');
     if (shelfMount && !shelfMount.dataset.cbkMounted) {
       shelfMount.dataset.cbkMounted = '1';
+      var saved = (!global.__tavPendingComicVol && !/^#comics-vol/i.test(global.location.hash || '')) ? loadSavedPos() : null;
       global.TAV_MAIN_BOOK_READER = createReaderWidget(shelfMount, manifest, {
-        volId: 'vol1_ai_manga',
-        startPage: 0,
+        volId: (saved && saved.volId) || 'vol1_ai_manga',
+        startPage: (saved && typeof saved.page === 'number') ? saved.page : 0,
         showShelf: true,
+        persistPos: true,
         defaultMode: 'spread'
       });
       // If user landed directly on /#comics on mobile (e.g. from an article bottom nav tap), open mobile fullscreen right away!

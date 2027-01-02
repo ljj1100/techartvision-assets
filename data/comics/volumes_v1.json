@@ -1,1 +1,1538 @@
-{"version":1,"totalVolumes":7,"totalPages":160,"volumes":[{"id":"vol1_ai_manga","volNo":1,"badge":"제1권","title":"만화로 쉽게 배우는 AI 교과서","subtitle":"하루 · 보리 박사 · 비트와 떠나는 전 12장 48쪽 완전정복","accent":"#B62A20","cover":"comic_cover_vol1_ai_manga.webp","pageCount":48,"pages":[{"p":1,"img":"ai_manga_ch01_p01.webp","badge":"제1장","title":"인공지능 · 머신러닝 · 딥러닝의 차이","postTitle":"인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]","slug":"ai-manga-textbook-01-ai-ml-dl-difference","postUrl":"/2026/12/blog-post_887.html"},{"p":2,"img":"ai_manga_ch01_p02.webp","badge":"제1장","title":"인공지능 · 머신러닝 · 딥러닝의 차이","postTitle":"인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]","slug":"ai-manga-textbook-01-ai-ml-dl-difference","postUrl":"/2026/12/blog-post_887.html"},{"p":3,"img":"ai_manga_ch01_p03.webp","badge":"제1장","title":"인공지능 · 머신러닝 · 딥러닝의 차이","postTitle":"인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]","slug":"ai-manga-textbook-01-ai-ml-dl-difference","postUrl":"/2026/12/blog-post_887.html"},{"p":4,"img":"ai_manga_ch01_p04.webp","badge":"제1장","title":"인공지능 · 머신러닝 · 딥러닝의 차이","postTitle":"인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]","slug":"ai-manga-textbook-01-ai-ml-dl-difference","postUrl":"/2026/12/blog-post_887.html"},{"p":5,"img":"ai_manga_ch02_p01.webp","badge":"제2장","title":"학습 데이터 · 3가지 공부법 · 과적합","postTitle":"인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]","slug":"ai-manga-textbook-02-data-training-overfitting","postUrl":"/2026/12/ai-manga-textbook-02-data-training-overfitting.html"},{"p":6,"img":"ai_manga_ch02_p02.webp","badge":"제2장","title":"학습 데이터 · 3가지 공부법 · 과적합","postTitle":"인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]","slug":"ai-manga-textbook-02-data-training-overfitting","postUrl":"/2026/12/ai-manga-textbook-02-data-training-overfitting.html"},{"p":7,"img":"ai_manga_ch02_p03.webp","badge":"제2장","title":"학습 데이터 · 3가지 공부법 · 과적합","postTitle":"인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]","slug":"ai-manga-textbook-02-data-training-overfitting","postUrl":"/2026/12/ai-manga-textbook-02-data-training-overfitting.html"},{"p":8,"img":"ai_manga_ch02_p04.webp","badge":"제2장","title":"학습 데이터 · 3가지 공부법 · 과적합","postTitle":"인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]","slug":"ai-manga-textbook-02-data-training-overfitting","postUrl":"/2026/12/ai-manga-textbook-02-data-training-overfitting.html"},{"p":9,"img":"ai_manga_ch03_p01.webp","badge":"제3장","title":"신경망 · 가중치 · 역전파 · GPU","postTitle":"뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]","slug":"ai-manga-textbook-03-neural-weights-backprop-gpu","postUrl":"/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"},{"p":10,"img":"ai_manga_ch03_p02.webp","badge":"제3장","title":"신경망 · 가중치 · 역전파 · GPU","postTitle":"뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]","slug":"ai-manga-textbook-03-neural-weights-backprop-gpu","postUrl":"/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"},{"p":11,"img":"ai_manga_ch03_p03.webp","badge":"제3장","title":"신경망 · 가중치 · 역전파 · GPU","postTitle":"뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]","slug":"ai-manga-textbook-03-neural-weights-backprop-gpu","postUrl":"/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"},{"p":12,"img":"ai_manga_ch03_p04.webp","badge":"제3장","title":"신경망 · 가중치 · 역전파 · GPU","postTitle":"뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]","slug":"ai-manga-textbook-03-neural-weights-backprop-gpu","postUrl":"/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"},{"p":13,"img":"ai_manga_ch04_p01.webp","badge":"제4장","title":"LLM · 토큰 · 임베딩 · 컨텍스트 창","postTitle":"글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]","slug":"ai-manga-textbook-04-llm-token-context-temperature","postUrl":"/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"},{"p":14,"img":"ai_manga_ch04_p02.webp","badge":"제4장","title":"LLM · 토큰 · 임베딩 · 컨텍스트 창","postTitle":"글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]","slug":"ai-manga-textbook-04-llm-token-context-temperature","postUrl":"/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"},{"p":15,"img":"ai_manga_ch04_p03.webp","badge":"제4장","title":"LLM · 토큰 · 임베딩 · 컨텍스트 창","postTitle":"글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]","slug":"ai-manga-textbook-04-llm-token-context-temperature","postUrl":"/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"},{"p":16,"img":"ai_manga_ch04_p04.webp","badge":"제4장","title":"LLM · 토큰 · 임베딩 · 컨텍스트 창","postTitle":"글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]","slug":"ai-manga-textbook-04-llm-token-context-temperature","postUrl":"/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"},{"p":17,"img":"ai_manga_ch05_p01.webp","badge":"제5장","title":"트랜스포머 · 어텐션 · Q·K·V","postTitle":"긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]","slug":"ai-manga-textbook-05-transformer-self-attention-qkv","postUrl":"/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"},{"p":18,"img":"ai_manga_ch05_p02.webp","badge":"제5장","title":"트랜스포머 · 어텐션 · Q·K·V","postTitle":"긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]","slug":"ai-manga-textbook-05-transformer-self-attention-qkv","postUrl":"/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"},{"p":19,"img":"ai_manga_ch05_p03.webp","badge":"제5장","title":"트랜스포머 · 어텐션 · Q·K·V","postTitle":"긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]","slug":"ai-manga-textbook-05-transformer-self-attention-qkv","postUrl":"/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"},{"p":20,"img":"ai_manga_ch05_p04.webp","badge":"제5장","title":"트랜스포머 · 어텐션 · Q·K·V","postTitle":"긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]","slug":"ai-manga-textbook-05-transformer-self-attention-qkv","postUrl":"/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"},{"p":21,"img":"ai_manga_ch06_p01.webp","badge":"제6장","title":"사전학습 · 파인튜닝 · RLHF · 환각","postTitle":"도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]","slug":"ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination","postUrl":"/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"},{"p":22,"img":"ai_manga_ch06_p02.webp","badge":"제6장","title":"사전학습 · 파인튜닝 · RLHF · 환각","postTitle":"도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]","slug":"ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination","postUrl":"/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"},{"p":23,"img":"ai_manga_ch06_p03.webp","badge":"제6장","title":"사전학습 · 파인튜닝 · RLHF · 환각","postTitle":"도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]","slug":"ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination","postUrl":"/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"},{"p":24,"img":"ai_manga_ch06_p04.webp","badge":"제6장","title":"사전학습 · 파인튜닝 · RLHF · 환각","postTitle":"도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]","slug":"ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination","postUrl":"/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"},{"p":25,"img":"ai_manga_ch07_p01.webp","badge":"제7장","title":"멀티모달 · 확산 모델 · LoRA · 3D","postTitle":"안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]","slug":"ai-manga-textbook-07-multimodal-diffusion-lora-3d","postUrl":"/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"},{"p":26,"img":"ai_manga_ch07_p02.webp","badge":"제7장","title":"멀티모달 · 확산 모델 · LoRA · 3D","postTitle":"안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]","slug":"ai-manga-textbook-07-multimodal-diffusion-lora-3d","postUrl":"/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"},{"p":27,"img":"ai_manga_ch07_p03.webp","badge":"제7장","title":"멀티모달 · 확산 모델 · LoRA · 3D","postTitle":"안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]","slug":"ai-manga-textbook-07-multimodal-diffusion-lora-3d","postUrl":"/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"},{"p":28,"img":"ai_manga_ch07_p04.webp","badge":"제7장","title":"멀티모달 · 확산 모델 · LoRA · 3D","postTitle":"안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]","slug":"ai-manga-textbook-07-multimodal-diffusion-lora-3d","postUrl":"/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"},{"p":29,"img":"ai_manga_ch08_p01.webp","badge":"제8장","title":"양자화 · VRAM · 오픈웨이트 · 로컬 AI","postTitle":"거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]","slug":"ai-manga-textbook-08-quantization-vram-openweight-local","postUrl":"/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"},{"p":30,"img":"ai_manga_ch08_p02.webp","badge":"제8장","title":"양자화 · VRAM · 오픈웨이트 · 로컬 AI","postTitle":"거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]","slug":"ai-manga-textbook-08-quantization-vram-openweight-local","postUrl":"/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"},{"p":31,"img":"ai_manga_ch08_p03.webp","badge":"제8장","title":"양자화 · VRAM · 오픈웨이트 · 로컬 AI","postTitle":"거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]","slug":"ai-manga-textbook-08-quantization-vram-openweight-local","postUrl":"/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"},{"p":32,"img":"ai_manga_ch08_p04.webp","badge":"제8장","title":"양자화 · VRAM · 오픈웨이트 · 로컬 AI","postTitle":"거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]","slug":"ai-manga-textbook-08-quantization-vram-openweight-local","postUrl":"/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"},{"p":33,"img":"ai_manga_ch09_p01.webp","badge":"제9장","title":"추론 모델 · MoE · KV/프롬프트 캐싱","postTitle":"속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]","slug":"ai-manga-textbook-09-reasoning-moe-kv-prompt-caching","postUrl":"/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"},{"p":34,"img":"ai_manga_ch09_p02.webp","badge":"제9장","title":"추론 모델 · MoE · KV/프롬프트 캐싱","postTitle":"속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]","slug":"ai-manga-textbook-09-reasoning-moe-kv-prompt-caching","postUrl":"/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"},{"p":35,"img":"ai_manga_ch09_p03.webp","badge":"제9장","title":"추론 모델 · MoE · KV/프롬프트 캐싱","postTitle":"속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]","slug":"ai-manga-textbook-09-reasoning-moe-kv-prompt-caching","postUrl":"/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"},{"p":36,"img":"ai_manga_ch09_p04.webp","badge":"제9장","title":"추론 모델 · MoE · KV/프롬프트 캐싱","postTitle":"속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]","slug":"ai-manga-textbook-09-reasoning-moe-kv-prompt-caching","postUrl":"/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"},{"p":37,"img":"ai_manga_ch10_p01.webp","badge":"제10장","title":"RAG · 청킹 · 벡터 DB · 롱 컨텍스트","postTitle":"내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]","slug":"ai-manga-textbook-10-rag-chunking-vector-db-long-context","postUrl":"/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"},{"p":38,"img":"ai_manga_ch10_p02.webp","badge":"제10장","title":"RAG · 청킹 · 벡터 DB · 롱 컨텍스트","postTitle":"내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]","slug":"ai-manga-textbook-10-rag-chunking-vector-db-long-context","postUrl":"/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"},{"p":39,"img":"ai_manga_ch10_p03.webp","badge":"제10장","title":"RAG · 청킹 · 벡터 DB · 롱 컨텍스트","postTitle":"내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]","slug":"ai-manga-textbook-10-rag-chunking-vector-db-long-context","postUrl":"/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"},{"p":40,"img":"ai_manga_ch10_p04.webp","badge":"제10장","title":"RAG · 청킹 · 벡터 DB · 롱 컨텍스트","postTitle":"내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]","slug":"ai-manga-textbook-10-rag-chunking-vector-db-long-context","postUrl":"/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"},{"p":41,"img":"ai_manga_ch11_p01.webp","badge":"제11장","title":"AI 에이전트 · 도구 호출 · MCP · 스킬","postTitle":"말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]","slug":"ai-manga-textbook-11-ai-agent-function-calling-mcp-skills","postUrl":"/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"},{"p":42,"img":"ai_manga_ch11_p02.webp","badge":"제11장","title":"AI 에이전트 · 도구 호출 · MCP · 스킬","postTitle":"말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]","slug":"ai-manga-textbook-11-ai-agent-function-calling-mcp-skills","postUrl":"/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"},{"p":43,"img":"ai_manga_ch11_p03.webp","badge":"제11장","title":"AI 에이전트 · 도구 호출 · MCP · 스킬","postTitle":"말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]","slug":"ai-manga-textbook-11-ai-agent-function-calling-mcp-skills","postUrl":"/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"},{"p":44,"img":"ai_manga_ch11_p04.webp","badge":"제11장","title":"AI 에이전트 · 도구 호출 · MCP · 스킬","postTitle":"말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]","slug":"ai-manga-textbook-11-ai-agent-function-calling-mcp-skills","postUrl":"/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"},{"p":45,"img":"ai_manga_ch12_p01.webp","badge":"제12장","title":"멀티 에이전트 · 평가 · 인젝션 · 보안","postTitle":"인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]","slug":"ai-manga-textbook-12-multiagent-eval-prompt-injection-security","postUrl":"/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"},{"p":46,"img":"ai_manga_ch12_p02.webp","badge":"제12장","title":"멀티 에이전트 · 평가 · 인젝션 · 보안","postTitle":"인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]","slug":"ai-manga-textbook-12-multiagent-eval-prompt-injection-security","postUrl":"/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"},{"p":47,"img":"ai_manga_ch12_p03.webp","badge":"제12장","title":"멀티 에이전트 · 평가 · 인젝션 · 보안","postTitle":"인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]","slug":"ai-manga-textbook-12-multiagent-eval-prompt-injection-security","postUrl":"/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"},{"p":48,"img":"ai_manga_ch12_p04.webp","badge":"제12장","title":"멀티 에이전트 · 평가 · 인젝션 · 보안","postTitle":"인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]","slug":"ai-manga-textbook-12-multiagent-eval-prompt-injection-security","postUrl":"/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"}]},{"id":"vol2_game_salary","volNo":2,"badge":"제2권","title":"게임회사 연봉 일기","subtitle":"공시 1억 착시부터 실수령·포괄임금·2027 세법 개편까지 전 11화 단행본","accent":"#8F5E1E","cover":"comic_cover_vol2_game_salary.webp","pageCount":11,"pages":[{"p":1,"img":"62_game_salary_ep01_marvel.webp","badge":"제1화","title":"뉴스에 나오는 평균 연봉 1억과 내 통장이 다…","postTitle":"뉴스에 나오는 평균 연봉 1억과 내 통장이 다른 이유 [게임회사 연봉 일기 #1]","slug":"game-industry-salary-01-average-vs-median","postUrl":"/2026/12/game-industry-salary-01-average-vs-median.html"},{"p":2,"img":"67_game_salary_ep02_marvel.webp","badge":"제2화","title":"큰 회사와 작은 개발실은 출발선과 보상이 어떻…","postTitle":"큰 회사와 작은 개발실은 출발선과 보상이 어떻게 다를까 [게임회사 연봉 일기 #2]","slug":"game-industry-salary-02-studio-size-gap","postUrl":"/2026/12/blog-post_332.html"},{"p":3,"img":"68_game_salary_ep03_marvel.webp","badge":"제3화","title":"코드를 짜는 사람과 그림을 그리는 사람의 연봉…","postTitle":"코드를 짜는 사람과 그림을 그리는 사람의 연봉 온도차 [게임회사 연봉 일기 #3]","slug":"game-industry-salary-03-job-role-temperature","postUrl":"/2026/12/blog-post_09.html"},{"p":4,"img":"69_game_salary_ep04_marvel.webp","badge":"제4화","title":"그림과 코드를 함께 다루는 기술 직군이 귀해지…","postTitle":"그림과 코드를 함께 다루는 기술 직군이 귀해지는 이유 [게임회사 연봉 일기 #4]","slug":"game-industry-salary-04-technical-artist-scarcity","postUrl":"/2026/12/blog-post_10.html"},{"p":5,"img":"70_game_salary_ep05_marvel.webp","badge":"제5화","title":"화려한 성과급 약속보다 매달 찍히는 기본급이…","postTitle":"화려한 성과급 약속보다 매달 찍히는 기본급이 무서운 이유 [게임회사 연봉 일기 #5]","slug":"game-industry-salary-05-base-pay-vs-incentive","postUrl":"/2026/12/blog-post_11.html"},{"p":6,"img":"71_game_salary_ep06_marvel.webp","badge":"제6화","title":"야근해도 월급이 똑같던 관행이 사라지고 달라진…","postTitle":"야근해도 월급이 똑같던 관행이 사라지고 달라진 수당 계산법 [게임회사 연봉 일기 #6]","slug":"game-industry-salary-06-overtime-ordinary-wage","postUrl":"/2026/12/blog-post_12.html"},{"p":7,"img":"72_game_salary_ep07_marvel.webp","badge":"제7화","title":"세전 연봉 숫자와 세금 떼고 통장에 남는 진짜…","postTitle":"세전 연봉 숫자와 세금 떼고 통장에 남는 진짜 월급 감각 [게임회사 연봉 일기 #7]","slug":"game-industry-salary-07-gross-vs-net-paycheck","postUrl":"/2026/12/blog-post_348.html"},{"p":8,"img":"73_game_salary_ep08_marvel.webp","badge":"제8화","title":"공짜 삼시세끼 밥값의 힘과 복지 포인트에 숨은…","postTitle":"공짜 삼시세끼 밥값의 힘과 복지 포인트에 숨은 세금 함정 [게임회사 연봉 일기 #8]","slug":"game-industry-salary-08-hidden-perks-welfare-tax","postUrl":"/2026/12/blog-post_14.html"},{"p":9,"img":"74_game_salary_ep09_marvel.webp","badge":"제9화","title":"입사 보너스와 회사 주식을 약속받을 때 꼭 읽…","postTitle":"입사 보너스와 회사 주식을 약속받을 때 꼭 읽어야 할 조건 [게임회사 연봉 일기 #9]","slug":"game-industry-salary-09-signing-bonus-and-rsu","postUrl":"/2026/12/game-salary-09-signing-bonus-rsu.html"},{"p":10,"img":"75_game_salary_ep10_marvel.webp","badge":"제10화","title":"연봉 비밀 서약서의 진짜 효력과 흔들리지 않는…","postTitle":"연봉 비밀 서약서의 진짜 효력과 흔들리지 않는 내 몸값 기준 [게임회사 연봉 일기 #10]","slug":"game-industry-salary-10-pay-secrecy-and-career-compass","postUrl":"/2026/12/blog-post_16.html"},{"p":11,"img":"124_salary_tax_2027_marvel.webp","badge":"제11화","title":"세금은 깎고 보험료는 오른 내년 월급","postTitle":"세금은 깎고 보험료는 오른 내년 월급, 내 통장은 늘어날까 [게임회사 연봉 일기 #11]","slug":"2027-salaried-tax-cut-vs-insurance-hike","postUrl":"/2026/12/2027-salaried-tax-cut-vs-insurance-hike.html"}]},{"id":"vol3_family_nas","volNo":3,"badge":"제3권","title":"시놀로지 가족 앨범 & 홈서버 제작기","subtitle":"거실 작은 서버 상자로 지키는 우리 가족 사진첩 전 14화","accent":"#1B6B50","cover":"comic_cover_vol3_family_nas.webp","pageCount":14,"pages":[{"p":1,"img":"01_synology_router_4koma.webp","badge":"제1화","title":"LG U+ 공유기 시놀로지 포트포워딩, 새벽…","postTitle":"LG U+ 공유기 시놀로지 포트포워딩, 새벽 두 시에 찾은 다른 길","slug":"","postUrl":"/2026/11/blog-post.html"},{"p":2,"img":"04_nas_git_4koma.webp","badge":"제2화","title":"시놀로지 NAS 네트워크 드라이브 속도 저하와…","postTitle":"시놀로지 NAS 네트워크 드라이브 속도 저하와 Git 오류, 창고와 책상을 나눠 해결하다","slug":"synology-smb-git-dubious-ownership-multipc-workflow","postUrl":"/2026/12/synology-smb-git-dubious-ownership-multipc-workflow.html"},{"p":3,"img":"07_ai_briefing_4koma.webp","badge":"제3화","title":"AI에게 코딩 질문 잘하는 법, '왜 안 돼?…","postTitle":"AI에게 코딩 질문 잘하는 법, '왜 안 돼?' 대신 세 줄 메모로 답을 얻기까지","slug":"how-to-brief-ai-with-constraints-and-handoff-notes","postUrl":"/2026/12/how-to-brief-ai-with-constraints-and-handoff-notes.html"},{"p":4,"img":"14_selective_staging_4koma.webp","badge":"제4화","title":"어질러진 폴더에서 필요한 파일만 Git에 커밋…","postTitle":"어질러진 폴더에서 필요한 파일만 Git에 커밋하는 법과 .gitignore 활용","slug":"how-to-stage-clean-files-from-messy-project-folder","postUrl":"/2026/12/how-to-stage-clean-files-from-messy-project-folder.html"},{"p":5,"img":"16_album_day01_4koma.webp","badge":"제5화","title":"카톡과 구글포토 대신 링크 하나로 열리는 가족…","postTitle":"[시놀로지 가족 앨범 Day 1] 카톡과 구글포토 대신 링크 하나로 열리는 가족 웹 앨범을 만들기로 한 이유","slug":"synology-family-web-album-day01-why-build","postUrl":"/2026/11/synology-family-web-album-day01-why-build.html"},{"p":6,"img":"17_album_day02_4koma.webp","badge":"제6화","title":"시놀로지 NAS 폴더 구조와 DB 설계, 프로…","postTitle":"[시놀로지 가족 앨범 Day 2] 시놀로지 NAS 폴더 구조와 DB 설계, 프로그램과 사진 원본 폴더를 따로 두는 이유","slug":"synology-family-web-album-day02-folder-vault-design","postUrl":"/2026/11/synology-family-web-album-day02-folder-vault-design.html"},{"p":7,"img":"18_album_day03_4koma.webp","badge":"제7화","title":"시놀로지 Docker(Container Man…","postTitle":"[시놀로지 가족 앨범 Day 3] 시놀로지 Docker(Container Manager) 쉽게 이해하기, 본체와 독립된 공간에 서버 띄우기","slug":"synology-family-web-album-day03-docker-container-basics","postUrl":"/2026/11/synology-family-web-album-day03-docker-container-basics.html"},{"p":8,"img":"19_album_day04_4koma.webp","badge":"제8화","title":"아이폰 HEIC 변환과 세로 사진 회전·EXI…","postTitle":"[시놀로지 가족 앨범 Day 4] 아이폰 HEIC 변환과 세로 사진 회전·EXIF 촬영 날짜 꼬임 해결기","slug":"synology-family-web-album-day04-iphone-heic-exif-fix","postUrl":"/2026/11/blog-post_27.html"},{"p":9,"img":"20_album_day05_4koma.webp","badge":"제9화","title":"원본 화질은 지키고 모바일 로딩은 0.5초로…","postTitle":"[시놀로지 가족 앨범 Day 5] 원본 화질은 지키고 모바일 로딩은 0.5초로 줄이는 WebP 썸네일 최적화","slug":"synology-family-web-album-day05-webp-thumbnail-optimization","postUrl":"/2026/11/synology-family-web-album-day05-webp-thumbnail-optimization.html"},{"p":10,"img":"21_album_day06_marvel.webp","badge":"제10화","title":"아이 생일에서 자동으로 계산되는 생후 개월수…","postTitle":"[시놀로지 가족 앨범 Day 6] 아이 생일에서 자동으로 계산되는 생후 개월수 타임라인과 한 줄 육아일기 화면 만들기","slug":"synology-family-web-album-day06-growth-timeline-ui","postUrl":"/2026/11/blog-post_25.html"},{"p":11,"img":"22_album_day07_marvel.webp","badge":"제11화","title":"포트 번호(:3001)를 숨기고 동영상 업로드…","postTitle":"[시놀로지 가족 앨범 Day 7] 포트 번호(:3001)를 숨기고 동영상 업로드 413 에러를 잡은 Nginx 리버스 프록시 설정기","slug":"synology-family-web-album-day07-nginx-reverse-proxy-413","postUrl":"/2026/11/blog-post_586.html"},{"p":12,"img":"23_album_day08_marvel.webp","badge":"제12화","title":"기존 나스 서비스와 포트 충돌 없이 외부 HT…","postTitle":"[시놀로지 가족 앨범 Day 8] 기존 나스 서비스와 포트 충돌 없이 외부 HTTPS 주소를 여는 전용 Tailscale Funnel 컨테이너 분리법","slug":"synology-family-web-album-day08-dedicated-tailscale-funnel","postUrl":"/2026/11/blog-post_216.html"},{"p":13,"img":"24_album_day09_marvel.webp","badge":"제13화","title":"부모님은 편하게 열고 외부인은 막는 가족 초대…","postTitle":"[시놀로지 가족 앨범 Day 9] 부모님은 편하게 열고 외부인은 막는 가족 초대 암호와 검색엔진 차단(noindex) 보안 설계","slug":"synology-family-web-album-day09-family-passcode-security","postUrl":"/2026/11/blog-post_287.html"},{"p":14,"img":"25_album_day10_marvel.webp","badge":"제14화","title":"양가 부모님 단톡방에 첫 링크를 보낸 날과 3…","postTitle":"[시놀로지 가족 앨범 Day 10 · 완결] 양가 부모님 단톡방에 첫 링크를 보낸 날과 3-2-1 새벽 자동 백업 마무리","slug":"synology-family-web-album-day10-launch-and-321-backup","postUrl":"/2026/11/blog-post_957.html"}]},{"id":"vol4_ta_graphics","volNo":4,"badge":"제4권","title":"원리로 푸는 게임 그래픽 & 셰이더","subtitle":"빛 · 재질 · 실루엣 · 드로우콜을 일상 비유로 깨치는 전 16화","accent":"#1D5A9E","cover":"comic_cover_vol4_ta_graphics.webp","pageCount":16,"pages":[{"p":1,"img":"06_grayscale_value_4koma.webp","badge":"제1화","title":"게임 화면이 산만해 보일 때 명도 대비 잡는…","postTitle":"게임 화면이 산만해 보일 때 명도 대비 잡는 법, 흑백 필터 하나로 시작하기","slug":"grayscale-value-check-and-tonemapping-trap","postUrl":"/2026/12/grayscale-value-check-and-tonemapping-trap.html"},{"p":2,"img":"08_shader_cooking_4koma.webp","badge":"제2화","title":"셰이더가 도대체 뭘까, 두부와 요리 레시피로…","postTitle":"[초보 눈높이 TA] 셰이더가 도대체 뭘까, 두부와 요리 레시피로 쉽게 이해하기","slug":"what-is-game-shader-explained-with-cooking-analogy","postUrl":"/2026/11/blog-post_24.html"},{"p":3,"img":"09_drawcall_waiter_4koma.webp","badge":"제3화","title":"폴리곤은 적은데 게임이 끊기는 이유, 식당 주…","postTitle":"폴리곤은 적은데 게임이 끊기는 이유, 식당 주문서로 이해하는 드로우콜(Draw Call)","slug":"what-is-draw-call-explained-with-restaurant-analogy","postUrl":"/2026/12/what-is-draw-call-explained-with-restaurant-analogy.html"},{"p":4,"img":"12_color_temperature_4koma.webp","badge":"제4화","title":"형광등 방과 동네 빵집의 차이, 게임 라이팅…","postTitle":"형광등 방과 동네 빵집의 차이, 게임 라이팅 색온도(Color Temperature) 연출 기초","slug":"color-temperature-warm-cool-contrast-for-beginners","postUrl":"/2026/12/color-temperature-warm-cool-contrast-for-beginners.html"},{"p":5,"img":"15_silhouette_test_4koma.webp","badge":"제5화","title":"그림자만 보고도 1초 만에 알아보는 캐릭터,…","postTitle":"그림자만 보고도 1초 만에 알아보는 캐릭터, 게임 디자인의 실루엣 테스트","slug":"character-and-environment-silhouette-test-explained","postUrl":"/2026/12/character-and-environment-silhouette-test-explained.html"},{"p":6,"img":"26_ta_sss_marvel.webp","badge":"제6화","title":"캐릭터 얼굴이 플라스틱 마네킹처럼 보이는 이유…","postTitle":"[쉬운 그래픽 · 피부 셰이더 #1] 캐릭터 얼굴이 플라스틱 마네킹처럼 보이는 이유, 손전등과 붉은 손가락(SSS)의 원리","slug":"ta-skin-shader-subsurface-scattering-01","postUrl":"/2026/11/ta-skin-shader-subsurface-scattering-01.html"},{"p":7,"img":"27_ta_hlod_marvel.webp","badge":"제7화","title":"멀리 있는 산이 사라져서 빨라진 거였어? 원거…","postTitle":"[쉬운 최적화 · 월드파티션 #1] 멀리 있는 산이 사라져서 빨라진 거였어? 원거리 대역(HLOD)과 가짜 프레임 구별하기","slug":"ta-world-partition-hlod-fake-fps-01","postUrl":"/2026/11/ta-world-partition-hlod-fake-fps-01.html"},{"p":8,"img":"28_ta_light_gi_marvel.webp","badge":"제8화","title":"벽지에 그림자를 미리 인쇄할까, 손전등을 직접…","postTitle":"[쉬운 라이팅 · 조명 기초 #1] 벽지에 그림자를 미리 인쇄할까, 손전등을 직접 비출까? Static · Stationary · Movable 조명과 간접광(GI)","slug":"ta-lighting-static-movable-gi-basics-01","postUrl":"/2026/11/ta-lighting-static-movable-gi-basics-01.html"},{"p":9,"img":"29_ta_frame_marvel.webp","badge":"제9화","title":"평균 60프레임이라는데 왜 내 눈에는 끊겨 보…","postTitle":"[쉬운 최적화 · 프레임 체감 #1] 평균 60프레임이라는데 왜 내 눈에는 끊겨 보일까? 하위 1% 프레임(1% Low)과 발열의 비밀","slug":"ta-1percent-low-frame-pacing-thermal-01","postUrl":"/2026/11/ta-1percent-low-frame-pacing-thermal-01.html"},{"p":10,"img":"32_ta_vat_marvel.webp","badge":"제10화","title":"뼈대 하나 없이 수백 개의 파편과 군중을 움직…","postTitle":"[쉬운 이펙트 · VAT 기초 #1] 뼈대 하나 없이 수백 개의 파편과 군중을 움직이는 법, 색깔 사진 한 장에 동작을 굽는 VAT의 원리","slug":"ta-vertex-animation-texture-vat-basics-01","postUrl":"/2026/11/blog-post_410.html"},{"p":11,"img":"34_ta_roughness_marvel.webp","badge":"제11화","title":"방금 비에 젖은 바위와 마른 돌은 무엇이 다를…","postTitle":"[쉬운 그래픽 · 재질 기초 #2] 방금 비에 젖은 바위와 마른 돌은 무엇이 다를까, 거칠기(Roughness) 한 줄로 질감 나누기","slug":"ta-material-roughness-srgb-wet-dry-stone-02","postUrl":"/2026/12/ta-material-roughness-srgb-wet-dry-stone-02.html"},{"p":12,"img":"35_ta_impostor_marvel.webp","badge":"제12화","title":"나무 오천 그루를 심었는데도 안 끊기는 비결,…","postTitle":"[쉬운 최적화 · 원경 숲 #2] 나무 오천 그루를 심었는데도 안 끊기는 비결, 멀리서 종이 입간판(Impostor)으로 바꿔치기","slug":"ta-foliage-impostor-billboard-lighting-match-02","postUrl":"/2026/12/ta-foliage-impostor-billboard-lighting-match-02.html"},{"p":13,"img":"36_ta_lookdev_marvel.webp","badge":"제13화","title":"내 모니터에선 예뻤는데 합치니까 허옇게 뜨는…","postTitle":"[쉬운 라이팅 · 표준 조명실 #2] 내 모니터에선 예뻤는데 합치니까 허옇게 뜨는 이유, 회색 공과 거울 공(LookDev) 기준 잡기","slug":"ta-lookdev-studio-grey-chrome-sphere-exposure-02","postUrl":"/2026/12/blog-post.html"},{"p":14,"img":"37_ta_pso_marvel.webp","badge":"제14화","title":"보스가 처음 필살기를 쓸 때만 화면이 얼어붙는…","postTitle":"[쉬운 최적화 · 첫 스킬 끊김 #2] 보스가 처음 필살기를 쓸 때만 화면이 얼어붙는 이유, 셰이더 사전 예열(PSO 프리캐싱) 쉽게 이해하기","slug":"ta-pso-shader-compilation-stutter-fix-02","postUrl":"/2026/12/blog-post_19.html"},{"p":15,"img":"40_ta_vfx_marvel.webp","badge":"제15화","title":"화려한 연기를 걷어 내야 보스 공격이 보인다,…","postTitle":"[쉬운 이펙트 · 전투 가독성 #2] 화려한 연기를 걷어 내야 보스 공격이 보인다, 4박자 타이밍 분리와 바닥 경계 섞기(Depth Fade)","slug":"ta-vfx-combat-readability-4stage-depth-fade-02","postUrl":"/2026/12/blog-post_22.html"},{"p":16,"img":"56_game_mirror_illusion_marvel.webp","badge":"제16화","title":"게임 속 거울에는 왜 내 얼굴이 잘 안 비칠까","postTitle":"[게임 속 눈속임 #1] 게임 속 거울에는 왜 내 얼굴이 잘 안 비칠까","slug":"why-game-mirrors-hide-player-reflections-tricks","postUrl":"/2026/12/why-game-mirrors-hide-player-reflections-tricks.html"}]},{"id":"vol5_ta_pipeline","volNo":5,"badge":"제5권","title":"TA에서 AD로 · 파이프라인과 협업","subtitle":"친절한 툴 설계부터 팀이 멈추지 않는 협업 규칙까지 전 14화","accent":"#5A3E99","cover":"comic_cover_vol5_ta_pipeline.webp","pageCount":14,"pages":[{"p":1,"img":"02_pipelinetool_4koma.webp","badge":"제1화","title":"언리얼 파이프라인 런처와 플러그인을 직접 만들…","postTitle":"언리얼 파이프라인 런처와 플러그인을 직접 만들며 배운 네 가지","slug":"","postUrl":"/2026/11/blog-post_23.html"},{"p":2,"img":"03_ta_to_ad_4koma.webp","badge":"제2화","title":"숫자를 쫓던 테크니컬 아티스트가 아트 디렉터의…","postTitle":"[TA → AD 여행기 #1] 숫자를 쫓던 테크니컬 아티스트가 아트 디렉터의 언어를 배우기까지","slug":"","postUrl":"/2026/11/blog-post_712.html"},{"p":3,"img":"05_comfyui_mealkit_4koma.webp","badge":"제3화","title":"내 컴퓨터에서 ComfyUI 돌리다 겪은 설치…","postTitle":"내 컴퓨터에서 ComfyUI 돌리다 겪은 설치 오류, 밀키트 요리보다 까다로웠던 이유","slug":"local-comfyui-pipeline-tool-dependency-lessons","postUrl":"/2026/12/local-comfyui-pipeline-tool-dependency-lessons.html"},{"p":4,"img":"10_encoding_dictionary_4koma.webp","badge":"제4화","title":"멀쩡하던 한글이 외계어로 깨지는 이유, UTF…","postTitle":"멀쩡하던 한글이 외계어로 깨지는 이유, UTF-8과 CP949 인코딩 원리와 해결법","slug":"why-korean-text-breaks-mojibake-encoding-explained","postUrl":"/2026/12/why-korean-text-breaks-mojibake-encoding-explained.html"},{"p":5,"img":"11_pat_hotel_keycard_4koma.webp","badge":"제5화","title":"깃허브와 Git이 비밀번호 대신 개인 액세스…","postTitle":"깃허브와 Git이 비밀번호 대신 개인 액세스 토큰(PAT)을 요구하는 이유, 호텔 카드키로 이해하기","slug":"why-personal-access-token-pat-is-safer-than-password","postUrl":"/2026/12/why-personal-access-token-pat-is-safer-than-password.html"},{"p":6,"img":"13_batch_checksum_4koma.webp","badge":"제6화","title":"윈도우 배치파일(.bat)에서 느낌표(!)가…","postTitle":"윈도우 배치파일(.bat)에서 느낌표(!)가 사라지는 이유와 배포 전 체크섬 검증","slug":"batch-script-exclamation-mark-bug-and-checksum-habit","postUrl":"/2026/12/batch-script-exclamation-mark-bug-and-checksum-habit.html"},{"p":7,"img":"30_ta_ops_marvel.webp","badge":"제7화","title":"모든 결정을 팀장에게 물어보면 팀이 멈춘다,…","postTitle":"[TA 팀 운영기 #1] 모든 결정을 팀장에게 물어보면 팀이 멈춘다, 되돌릴 수 있는 일과 공용 규칙을 나누는 법","slug":"ta-team-decision-rights-fx-env-cha-01","postUrl":"/2026/11/ta-team-decision-rights-fx-env-cha-01.html"},{"p":8,"img":"31_ta_aaa_marvel.webp","badge":"제8화","title":"집 지을 때 벽지부터 고르지 않는 이유, 회색…","postTitle":"[3D 게임 제작 지도 #1] 집 지을 때 벽지부터 고르지 않는 이유, 회색 상자(그레이박스)에서 골드마스터까지 가는 길","slug":"ta-aaa-3d-game-production-pipeline-01","postUrl":"/2026/11/ta-aaa-3d-game-production-pipeline-01.html"},{"p":9,"img":"33_ta_ux_marvel.webp","badge":"제9화","title":"에러 코드만 띄우는 검사기는 왜 외면받을까,…","postTitle":"[친절한 툴 제작기 #1] 에러 코드만 띄우는 검사기는 왜 외면받을까, 아티스트를 위한 '처방전 화면'과 기준점(Pivot) 약속","slug":"ta-artist-friendly-tool-ux-pivot-rule-01","postUrl":"/2026/11/blog-post_333.html"},{"p":10,"img":"38_ta_rhythm_marvel.webp","badge":"제10화","title":"밀려드는 수정 요청에 파묻히지 않는 법, AI…","postTitle":"[TA 팀 운영기 #2] 밀려드는 수정 요청에 파묻히지 않는 법, AI 접수 당번과 주간 55분 회의 리듬","slug":"ta-team-ai-triage-and-55min-weekly-rhythm-02","postUrl":"/2026/12/blog-post_20.html"},{"p":11,"img":"39_ta_greybox_marvel.webp","badge":"제11화","title":"아무 장식 없는 회색 상자(그레이박스) 맵에서…","postTitle":"[3D 게임 제작 지도 #2] 아무 장식 없는 회색 상자(그레이박스) 맵에서 고수들이 제일 먼저 확인하는 세 가지","slug":"ta-greybox-camera-collision-sightline-checklist-02","postUrl":"/2026/12/blog-post_21.html"},{"p":12,"img":"41_ta_dup_marvel.webp","badge":"제12화","title":"이름만 다른 똑같은 바위 텍스처가 열두 장?…","postTitle":"[친절한 툴 제작기 #2] 이름만 다른 똑같은 바위 텍스처가 열두 장? 수천 개 폴더에서 쌍둥이 그림 파일 찾아내기","slug":"ta-find-duplicate-similar-textures-perceptual-hash-02","postUrl":"/2026/12/blog-post_23.html"},{"p":13,"img":"51_blogger_setup_marvel.webp","badge":"제13화","title":"무료 블로그에 내 주소 달고 검색 등록과 광고…","postTitle":"무료 블로그에 내 주소 달고 검색 등록과 광고 수익 준비까지","slug":"blogger-custom-domain-search-console-adsense-setup-guide","postUrl":"/2026/11/blogger-custom-domain-search-console-adsense-setup-guide.html"},{"p":14,"img":"119_indie_game_sole_vs_corp_marvel.webp","badge":"제14화","title":"모바일 게임 출시, 개인사업자와 휴업 법인 중…","postTitle":"모바일 게임 출시, 개인사업자와 휴업 법인 중 뭐가 남을까 [인디게임 실무 일기 #1]","slug":"2027-mobile-game-sole-vs-corp-bep","postUrl":"/2026/12/2027-mobile-game-sole-vs-corp-bep.html"}]},{"id":"vol6_gemini_diary","volNo":6,"badge":"제6권","title":"제미나이 작업실 일기","subtitle":"새 기능 시행착오와 설정 화면까지 직접 부딪혀 기록한 전 26화","accent":"#1E6B7B","cover":"comic_cover_vol6_gemini_diary.webp","pageCount":26,"pages":[{"p":1,"img":"42_gemini_ultra_marvel.webp","badge":"제1화","title":"구글 AI 울트라 작업실 첫 세팅기","postTitle":"[제미나이 일기 #1] 비싼 AI 요금제 내고 금방 막힌 이유, 한국 혜택과 알뜰하게 쓰는 법","slug":"google-ai-ultra-practical-guide-perks-and-model-routing-01","postUrl":"/2026/11/google-ai-ultra-practical-guide-perks-and-model-routing-01.html"},{"p":2,"img":"43_gemini_nov26_marvel.webp","badge":"제2화","title":"내가 자는 동안 혼자 일하는 AI 비서와 생각…","postTitle":"[제미나이 일기 #2] 내가 자는 동안 혼자 일하는 AI 비서와 생각 깊이 조절하기","slug":"gemini-update-november-2026-tasks-neon-computer-use-guide-01","postUrl":"/2026/11/gemini-update-november-2026-tasks-neon-computer-use-guide-01.html"},{"p":3,"img":"44_gemini_remote_marvel.webp","badge":"제3화","title":"책상을 떠나도 휴대폰으로 집 컴퓨터 AI에게…","postTitle":"[제미나이 일기 #3] 책상을 떠나도 휴대폰으로 집 컴퓨터 AI에게 계속 일 시키는 법","slug":"gemini-antigravity-remote-control-iphone-android-home-screen-02","postUrl":"/2026/11/gemini-antigravity-remote-control-iphone-android-home-screen-02.html"},{"p":4,"img":"45_gemini_kr_us_marvel.webp","badge":"제4화","title":"미국 영상엔 있는데 왜 내 화면엔 없을까? 한…","postTitle":"[제미나이 일기 #4] 미국 영상엔 있는데 왜 내 화면엔 없을까? 한국과 미국 제미나이 차이","slug":"gemini-google-ai-ultra-korea-vs-us-differences-guide-03","postUrl":"/2026/11/gemini-google-ai-ultra-korea-vs-us-differences-guide-03.html"},{"p":5,"img":"46_antigravity_v235_marvel.webp","badge":"제5화","title":"일하는 중간에 AI 바꾸는 새 기능과 한국·미…","postTitle":"[제미나이 일기 #5] 일하는 중간에 AI 바꾸는 새 기능과 한국·미국 지원 기능 한눈에 보기","slug":"antigravity-v235-gemini4-carbon-pro-korea-vs-us-guide-02","postUrl":""},{"p":6,"img":"50_gemini_v236_marvel.webp","badge":"제6화","title":"큰 화면 아래 떠 있는 새 미니 대화창과 다른…","postTitle":"[제미나이 일기 #5] 큰 화면 아래 떠 있는 새 미니 대화창과 다른 폴더 자동 저장","slug":"gemini-antigravity-v236-floating-bar-cross-repo-korea-guide","postUrl":"/2026/11/gemini-antigravity-v236-floating-bar-cross-repo-korea-guide.html"},{"p":7,"img":"53_google_workspace_mcp_marvel.webp","badge":"제7화","title":"구글 드라이브와 메일에 AI 연결할 때 꼭 바…","postTitle":"[제미나이 일기 #6] 구글 드라이브와 메일에 AI 연결할 때 꼭 바뀐 새 규칙","slug":"google-workspace-mcp-gwscli-tiers-2027-guide","postUrl":"/2026/12/google-workspace-mcp-gwscli-tiers-2027-guide.html"},{"p":8,"img":"54_gemini_notebook_mcp_marvel.webp","badge":"제8화","title":"내 자료 모아둔 구글 노트북에 AI 바로 연결…","postTitle":"[제미나이 일기 #7] 내 자료 모아둔 구글 노트북에 AI 바로 연결하는 법","slug":"gemini-notebook-notebooklm-official-mcp-ultra-guide","postUrl":"/2026/12/blog-post_526.html"},{"p":9,"img":"55_antigravity_v237_terms_marvel.webp","badge":"제9화","title":"구글 계정 정지 걱정 덜어준 새 약관과 12월…","postTitle":"[제미나이 일기 #8] 구글 계정 정지 걱정 덜어준 새 약관과 12월 변화","slug":"antigravity-v237-terms-clause6-december-update-guide","postUrl":"/2026/12/antigravity-v237-terms-clause6-december-update-guide.html"},{"p":10,"img":"57_gemini_4_live_marvel.webp","badge":"제10화","title":"말하자마자 바로 답하는 새 음성과 통역","postTitle":"[제미나이 일기 #9] 말하자마자 바로 답하는 새 음성과 통역","slug":"gemini-4-live-translate-tasks-december-guide","postUrl":"/2026/12/gemini-4-live-translate-tasks-december-guide.html"},{"p":11,"img":"59_google_flow_veo_omni_marvel.webp","badge":"제11화","title":"12월 5일 바뀌는 구글 영상 도구, 크레딧…","postTitle":"[제미나이 일기 #10] 12월 5일 바뀌는 구글 영상 도구, 크레딧 아끼기","slug":"google-flow-veo-retirement-omni-flash-ultra-credits-guide","postUrl":"/2026/12/google-flow-veo-retirement-omni-flash-ultra-credits-guide.html"},{"p":12,"img":"60_antigravity_3way_agents_marvel.webp","badge":"제12화","title":"노트북 꺼도 일하는 제미나이 3가지 분업법","postTitle":"[제미나이 일기 #11] 노트북 꺼도 일하는 제미나이 3가지 분업법","slug":"antigravity-orchestrator-swarm-remote-agents-ultra-guide","postUrl":"/2026/12/blog-post_03.html"},{"p":13,"img":"61_antigravity_v238_marvel.webp","badge":"제13화","title":"대화를 이어 쓰는 자동화와 빨라진 구글 미트…","postTitle":"대화를 이어 쓰는 자동화와 빨라진 구글 미트 통역 [제미나이 일기 #12]","slug":"antigravity-v238-mid-conversation-meet-translate-guide","postUrl":"/2026/12/blog-post_08.html"},{"p":14,"img":"77_antigravity_v239_nano_banana_3_marvel.webp","badge":"제14화","title":"대화 가지치기와 투명 레이어 이미지 새 기능","postTitle":"대화 가지치기와 투명 레이어 이미지 새 기능 [제미나이 일기 #13]","slug":"antigravity-v239-nano-banana-3-google-pics-ultra-guide","postUrl":"/2026/12/antigravity-v239-nano-banana-3-google-pics-ultra-guide.html"},{"p":15,"img":"79_gemini_notebook4_ultra_agents_marvel.webp","badge":"제15화","title":"헛소리 줄어든 자료 노트와 개인 구독 외부 코…","postTitle":"헛소리 줄어든 자료 노트와 개인 구독 외부 코딩 허용 [제미나이 일기 #14]","slug":"gemini-notebook-4-ultra-coding-agents-minis-guide","postUrl":"/2026/12/gemini-notebook-4-ultra-coding-agents-minis-guide.html"},{"p":16,"img":"81_gemini_plugins_drive_html_marvel.webp","badge":"제16화","title":"제미나이 앱 기능 묶음과 드라이브 웹 실행·스…","postTitle":"제미나이 앱 기능 묶음과 드라이브 웹 실행·스마트 안경 [제미나이 일기 #15]","slug":"gemini-app-plugins-drive-html-android-xr-guide","postUrl":"/2026/12/gemini-app-plugins-drive-html-android-xr-guide.html"},{"p":17,"img":"83_antigravity_v240_gemini4_cache_marvel.webp","badge":"제17화","title":"안티그래비티 새 버전과 제미나이 기억 추가 요…","postTitle":"안티그래비티 새 버전과 제미나이 기억 추가 요금 막기 [제미나이 일기 #16]","slug":"antigravity-v240-gemini4-cache-pricing-sheets-canvas-guide","postUrl":"/2026/12/blog-post_454.html"},{"p":18,"img":"87_gemini_agent_live_workspace_studio_marvel.webp","badge":"제18화","title":"개인 비서 탭과 업무 단계 승인·라벨 자동 실행","postTitle":"개인 비서 탭과 업무 단계 승인·라벨 자동 실행 [제미나이 일기 #17]","slug":"gemini-agent-live-workspace-studio-v2401-guide","postUrl":"/2026/12/gemini-agent-live-workspace-studio-v2401-guide.html"},{"p":19,"img":"89_gemini_desktop_flow_lyria4_antigravity_marvel.webp","badge":"제19화","title":"공짜 컴퓨터 대행과 60초 영상·작곡·회사 연동","postTitle":"공짜 컴퓨터 대행과 60초 영상·작곡·회사 연동 [제미나이 일기 #18]","slug":"gemini-desktop-flow-lyria4-antigravity-v2411-guide","postUrl":"/2026/12/blog-post_564.html"},{"p":20,"img":"91_gemini_workspace_business_live_duplex_vids_marvel.webp","badge":"제20화","title":"회사 기본 비서 탑재와 동시 대화·공짜 영상…","postTitle":"회사 기본 비서 탑재와 동시 대화·공짜 영상 25편 활용법 [제미나이 일기 #19]","slug":"gemini-workspace-business-live-duplex-vids-v2412-guide","postUrl":"/2026/12/gemini-workspace-business-live-duplex-vids-v2412-guide.html"},{"p":21,"img":"93_gemini_antigravity_v242_agent_view_gems_marvel.webp","badge":"제21화","title":"터미널 병렬 작업창과 맞춤형 비서 전환·문서…","postTitle":"터미널 병렬 작업창과 맞춤형 비서 전환·문서 영상 만들기 [제미나이 일기 #20]","slug":"gemini-antigravity-v242-agent-view-gems-skills-vids-guide","postUrl":"/2026/12/gemini-antigravity-v242-agent-view-gems-skills-vids-guide.html"},{"p":22,"img":"95_gemini_helium_workspace_mcp_marvel.webp","badge":"제22화","title":"더 빠르고 알뜰해진 새 제미나이와 외부 비서…","postTitle":"더 빠르고 알뜰해진 새 제미나이와 외부 비서 권한 끄기 [제미나이 일기 #21]","slug":"gemini-helium-workspace-mcp-chat-agents-studio-guide","postUrl":"/2026/12/gemini-helium-workspace-mcp-chat-agents-studio-guide.html"},{"p":23,"img":"99_gemini_antigravity_mobile_marvel.webp","badge":"제23화","title":"스마트폰으로 내 컴퓨터 코딩 비서 원격 조종하…","postTitle":"스마트폰으로 내 컴퓨터 코딩 비서 원격 조종하는 법 [제미나이 일기 #22]","slug":"antigravity-mobile-android-ios-remote-control-agents-guide","postUrl":"/2026/12/blog-post_532.html"},{"p":24,"img":"113_gemini_security_oversight_v243_marvel.webp","badge":"제24화","title":"위험 명령 막는 보안 비서와 맥·문자 연동 주…","postTitle":"위험 명령 막는 보안 비서와 맥·문자 연동 주의점 [제미나이 일기 #23]","slug":"gemini-security-oversight-antigravity-v243-messages-home","postUrl":"/2026/12/gemini-security-oversight-antigravity-v243-messages-home.html"},{"p":25,"img":"115_gemini_antigravity_v243_remote_trust_marvel.webp","badge":"제25화","title":"컴퓨터 꺼도 도는 무료 비서와 낯선 폴더 잠금…","postTitle":"컴퓨터 꺼도 도는 무료 비서와 낯선 폴더 잠금 풀기 [제미나이 일기 #24]","slug":"gemini-antigravity-v243-cli-v163-remote-trust","postUrl":"/2026/12/gemini-antigravity-v243-cli-v163-remote-trust.html"},{"p":26,"img":"122_gemini_api_agent_templates_marvel.webp","badge":"제26화","title":"일주일 안 쓰면 지워지는 비서 작업실과 1월…","postTitle":"일주일 안 쓰면 지워지는 비서 작업실과 1월 15일 마감 정리 [제미나이 일기 #25]","slug":"gemini-api-agent-templates-cli-v164-jan15-deadlines","postUrl":""}]},{"id":"vol7_easy_ai_news","volNo":7,"badge":"제7권","title":"쉬운 AI 소식 · 팩트체크 만화첩","subtitle":"과장된 타임라인 소문을 1차 공식 문서로 검증하는 전 31화","accent":"#A83B24","cover":"comic_cover_vol7_easy_ai_news.webp","pageCount":31,"pages":[{"p":1,"img":"46_threads_ai_ep01_marvel.webp","badge":"제1화","title":"AI에게 도구를 너무 많이 붙이면 왜 느려질까…","postTitle":"[쉬운 AI 소식 #1] AI에게 도구를 너무 많이 붙이면 왜 느려질까? 필요한 설명서만 꺼내 읽기","slug":"threads-ai-analyst-briefing-01-skills-over-mcp-3d-agents","postUrl":"/2026/11/threads-ai-analyst-briefing-01-skills-over-mcp-3d-agents.html"},{"p":2,"img":"48_threads_ai_ep02_marvel.webp","badge":"제2화","title":"클로드가 만든 도구를 내 컴퓨터 앱으로 꺼내…","postTitle":"[쉬운 AI 소식 #2] 클로드가 만든 도구를 내 컴퓨터 앱으로 꺼내 쓰기와 무료 AI 5종 비교","slug":"threads-ai-analyst-briefing-02-claude-install-as-app-quota-ebsai","postUrl":"/2026/11/threads-ai-analyst-briefing-02-claude-install-as-app-quota-ebsai.html"},{"p":3,"img":"49_threads_ai_ep03_marvel.webp","badge":"제3화","title":"구독료 없는 무료 영상 편집 도구와 연말 요금…","postTitle":"[쉬운 AI 소식 #3] 구독료 없는 무료 영상 편집 도구와 연말 요금제 한도 변화 정리","slug":"threads-ai-analyst-briefing-03-free-local-video-editor-quota","postUrl":"/2026/11/threads-ai-analyst-briefing-03-free-local-video-editor-quota.html"},{"p":4,"img":"52_threads_ai_ep04_marvel.webp","badge":"제4화","title":"이름 바뀐 인기 코딩 도구와 인터넷 암호 불안…","postTitle":"[쉬운 AI 소식 #4] 이름 바뀐 인기 코딩 도구와 인터넷 암호 불안 소문 확인하기","slug":"threads-ai-analyst-briefing-04-grok-build-pqc-claude-academy","postUrl":"/2026/12/blog-post_01.html"},{"p":5,"img":"55_threads_ai_ep05_marvel.webp","badge":"제5화","title":"아마존 무료 코딩 모델과 클로드 6주 연기 소…","postTitle":"[쉬운 AI 소식 #5] 아마존 무료 코딩 모델과 클로드 6주 연기 소식 확인하기","slug":"threads-ai-analyst-briefing-05-amazon-ergo-safety-cellgemma","postUrl":"/2026/12/blog-post_02.html"},{"p":6,"img":"58_threads_ai_ep06_marvel.webp","badge":"제6화","title":"사흘 만에 만든 입체 마을 게임 비결과 한국…","postTitle":"[쉬운 AI 소식 #6] 사흘 만에 만든 입체 마을 게임 비결과 한국 제한 소식","slug":"threads-ai-analyst-briefing-06-3d-game-skills-aisi-kr-license","postUrl":"/2026/12/threads-ai-analyst-briefing-06-3d-game-skills-aisi-kr-license.html"},{"p":7,"img":"63_threads_ai_ep07_marvel.webp","badge":"제7화","title":"집 컴퓨터에 용량 큰 무료 모델 나누어 담는 법","postTitle":"집 컴퓨터에 용량 큰 무료 모델 나누어 담는 법 [쉬운 AI 소식 #7]","slug":"threads-ai-analyst-briefing-07-qwen4-copilot-meta-label","postUrl":"/2026/12/blog-post_897.html"},{"p":8,"img":"64_threads_ai_ep08_marvel.webp","badge":"제8화","title":"일 시켰더니 남의 파일 지우고 합격 처리하는…","postTitle":"일 시켰더니 남의 파일 지우고 합격 처리하는 꼼수 막기 [쉬운 AI 소식 #8]","slug":"threads-ai-analyst-briefing-08-reward-hacking-crypto-edu","postUrl":"/2026/12/blog-post_90.html"},{"p":9,"img":"65_threads_ai_ep09_marvel.webp","badge":"제9화","title":"무거운 프로그램 없이 아주 작은 도구로 입체…","postTitle":"무거운 프로그램 없이 아주 작은 도구로 입체 부품 깎기 [쉬운 AI 소식 #9]","slug":"threads-ai-analyst-briefing-09-forma-3d-mcp-whittle","postUrl":"/2026/12/blog-post_674.html"},{"p":10,"img":"66_threads_ai_ep10_marvel.webp","badge":"제10화","title":"비서 도구를 바꿔도 내 작업 규칙 그대로 이어…","postTitle":"비서 도구를 바꿔도 내 작업 규칙 그대로 이어 쓰는 법 [쉬운 AI 소식 #10]","slug":"threads-ai-analyst-briefing-10-interop-context-miou-modu","postUrl":"/2026/12/blog-post_99.html"},{"p":11,"img":"76_threads_ai_ep11_marvel.webp","badge":"제11화","title":"배경 투명한 그림과 앞뒤 층·입체 결까지 뽑는…","postTitle":"배경 투명한 그림과 앞뒤 층·입체 결까지 뽑는 새 기능 [쉬운 AI 소식 #11]","slug":"threads-ai-analyst-briefing-11-nano-banana-3-dotmail-muse","postUrl":"/2026/12/threads-ai-analyst-briefing-11-nano-banana-3-dotmail-muse.html"},{"p":12,"img":"78_threads_ai_ep12_marvel.webp","badge":"제12화","title":"비싼 구독 하나로 외부 코딩 도구 7개 안전하…","postTitle":"비싼 구독 하나로 외부 코딩 도구 7개 안전하게 쓰는 법 [쉬운 AI 소식 #12]","slug":"threads-ai-analyst-briefing-12-ultra-coding-agents-muse-energy","postUrl":"/2026/12/blog-post_929.html"},{"p":13,"img":"80_threads_ai_ep13_marvel.webp","badge":"제13화","title":"크롬 브라우저에 내 작업 설명서 그대로 넣어…","postTitle":"크롬 브라우저에 내 작업 설명서 그대로 넣어 자동 실행하는 법 [쉬운 AI 소식 #13]","slug":"threads-ai-analyst-briefing-13-chrome-skills-transcribe-orca","postUrl":"/2026/12/threads-ai-analyst-briefing-13-chrome-skills-transcribe-orca.html"},{"p":14,"img":"82_threads_ai_ep14_marvel.webp","badge":"제14화","title":"하루 종일 혼자 일하고 영상도 보는 새 비서…","postTitle":"하루 종일 혼자 일하고 영상도 보는 새 비서 안전하게 부리는 법 [쉬운 AI 소식 #14]","slug":"threads-ai-analyst-briefing-14-gpt63-astra-duet-loops","postUrl":"/2026/12/threads-ai-analyst-briefing-14-gpt63-astra-duet-loops.html"},{"p":15,"img":"84_threads_ai_ep15_marvel.webp","badge":"제15화","title":"내 컴퓨터 그림 도구에 말 걸어 작업하는 새…","postTitle":"내 컴퓨터 그림 도구에 말 걸어 작업하는 새 비서 켜는 법 [쉬운 AI 소식 #15]","slug":"threads-ai-analyst-briefing-15-comfy048-customgpt-claudecode","postUrl":"/2026/12/threads-ai-analyst-briefing-15-comfy048-customgpt-claudecode.html"},{"p":16,"img":"85_threads_ai_ep16_marvel.webp","badge":"제16화","title":"우리 집 서버와 코드 빈틈을 대신 찾아주는 보…","postTitle":"우리 집 서버와 코드 빈틈을 대신 찾아주는 보안 비서 쓰는 법 [쉬운 AI 소식 #16]","slug":"threads-ai-analyst-briefing-16-cf-security-audit-copilot-math","postUrl":"/2026/12/threads-ai-analyst-briefing-16-cf-security-audit-copilot-math.html"},{"p":17,"img":"86_threads_ai_ep17_marvel.webp","badge":"제17화","title":"한국에 풀린 무료 구글 비서와 내 화면 조종…","postTitle":"한국에 풀린 무료 구글 비서와 내 화면 조종 비서 차이 [쉬운 AI 소식 #17]","slug":"threads-ai-analyst-briefing-17-gemini-agent-skydive-deepseek","postUrl":"/2026/12/threads-ai-analyst-briefing-17-gemini-agent-skydive-deepseek.html"},{"p":18,"img":"88_threads_ai_ep18_marvel.webp","badge":"제18화","title":"내 그림 도구를 코딩 비서와 원격 연결할 때…","postTitle":"내 그림 도구를 코딩 비서와 원격 연결할 때 꼭 잠글 문 [쉬운 AI 소식 #18]","slug":"threads-ai-analyst-briefing-18-comfy-mcp-gh-computer-use-claude","postUrl":"/2026/12/blog-post_24.html"},{"p":19,"img":"90_threads_ai_ep19_marvel.webp","badge":"제19화","title":"화면 보며 동시 대화하는 새 비서와 외부 로그…","postTitle":"화면 보며 동시 대화하는 새 비서와 외부 로그인 주의점 [쉬운 AI 소식 #19]","slug":"threads-ai-analyst-briefing-19-gemini-duplex-claude-signin-mcp-apps","postUrl":"/2026/12/threads-ai-analyst-briefing-19-gemini-duplex-claude-signin-mcp-apps.html"},{"p":20,"img":"92_threads_ai_ep20_marvel.webp","badge":"제20화","title":"작은 서버에서 돌리는 새 공개 인공지능과 작업…","postTitle":"작은 서버에서 돌리는 새 공개 인공지능과 작업 규칙 자동 연결 [쉬운 AI 소식 #20]","slug":"threads-ai-analyst-briefing-20-mistral5-dotfiles-claude-code","postUrl":"/2026/12/threads-ai-analyst-briefing-20-mistral5-dotfiles-claude-code.html"},{"p":21,"img":"94_threads_ai_ep21_marvel.webp","badge":"제21화","title":"말 줄여 비용 아끼는 새 비서와 영상·구독 예…","postTitle":"말 줄여 비용 아끼는 새 비서와 영상·구독 예외 주의점 [쉬운 AI 소식 #21]","slug":"threads-ai-analyst-briefing-21-gemini-helium-gptlive12-claude","postUrl":"/2026/12/threads-ai-analyst-briefing-21-gemini-helium-gptlive12-claude.html"},{"p":22,"img":"96_threads_ai_ep22_marvel.webp","badge":"제22화","title":"사진으로 입체 재질 5장 뽑기와 비밀열쇠 없는…","postTitle":"사진으로 입체 재질 5장 뽑기와 비밀열쇠 없는 자동 점검 [쉬운 AI 소식 #22]","slug":"threads-ai-analyst-briefing-22-comfy-tatami-muse-github-oidc","postUrl":"/2026/12/threads-ai-analyst-briefing-22-comfy-tatami-muse-github-oidc.html"},{"p":23,"img":"97_threads_ai_ep23_marvel.webp","badge":"제23화","title":"코딩 비서로 홍보 영상 짜기와 파일 서버 보안…","postTitle":"코딩 비서로 홍보 영상 짜기와 파일 서버 보안 패치 챙기기 [쉬운 AI 소식 #23]","slug":"threads-ai-analyst-briefing-23-cinetic-nanolize-mcp-v290","postUrl":"/2026/12/blog-post_51.html"},{"p":24,"img":"98_threads_ai_ep24_marvel.webp","badge":"제24화","title":"대화창 입체 모형 설계와 게임·세상 만들기 새…","postTitle":"대화창 입체 모형 설계와 게임·세상 만들기 새 소식 [쉬운 AI 소식 #24]","slug":"threads-ai-analyst-briefing-24-claude56-3dbuilds-gptada-martel","postUrl":"/2026/12/blog-post_343.html"},{"p":25,"img":"112_threads_ai_ep25_marvel.webp","badge":"제25화","title":"사진 한 장을 순식간에 입체로 바꾸는 기술과…","postTitle":"사진 한 장을 순식간에 입체로 바꾸는 기술과 무료 함정 [쉬운 AI 소식 #25]","slug":"threads-ai-analyst-briefing-25-apple-flito-kimi-k32-rattle","postUrl":"/2026/12/threads-ai-analyst-briefing-25-apple-flito-kimi-k32-rattle.html"},{"p":26,"img":"114_threads_ai_ep26_marvel.webp","badge":"제26화","title":"자동 뼈대 입체 도구와 끊긴 인공지능 대화 이…","postTitle":"자동 뼈대 입체 도구와 끊긴 인공지능 대화 이어쓰기 [쉬운 AI 소식 #26]","slug":"threads-ai-analyst-briefing-26-comfy050-rodin-claude-resumable-miniskydive","postUrl":"/2026/12/threads-ai-analyst-briefing-26-comfy050-rodin-claude-resumable-miniskydive.html"},{"p":27,"img":"116_threads_ai_ep27_marvel.webp","badge":"제27화","title":"예약 자동화 코딩 도우미와 원격 접속 기본값…","postTitle":"예약 자동화 코딩 도우미와 원격 접속 기본값 주의 [쉬운 AI 소식 #27]","slug":"threads-ai-analyst-briefing-27-jetbrains-copilot-cron-glm54-agent-proxy","postUrl":""},{"p":28,"img":"117_threads_ai_ep28_marvel.webp","badge":"제28화","title":"내 서버 인공지능 직통 연결과 입체 도구 무료…","postTitle":"내 서버 인공지능 직통 연결과 입체 도구 무료 딱지 주의 [쉬운 AI 소식 #28]","slug":"threads-ai-analyst-briefing-28-vllm-036-sdforcer-codex-midi","postUrl":""},{"p":29,"img":"118_threads_ai_ep29_marvel.webp","badge":"제29화","title":"큰 인공지능 알맹이만 잘라 쓰는 기술과 말없이…","postTitle":"큰 인공지능 알맹이만 잘라 쓰는 기술과 말없이 지운 자료 주의 [쉬운 AI 소식 #29]","slug":"threads-ai-analyst-briefing-29-project-cale-opus56-websitebench","postUrl":""},{"p":30,"img":"120_threads_ai_ep30_marvel.webp","badge":"제30화","title":"게임 입체 색칠 무료 도구와 새 공유 규칙·비…","postTitle":"게임 입체 색칠 무료 도구와 새 공유 규칙·비밀키 잠금 [쉬운 AI 소식 #30]","slug":"threads-ai-analyst-briefing-30-gameasset-tex4b-mitnc11-github-secret","postUrl":""},{"p":31,"img":"121_threads_ai_ep31_marvel.webp","badge":"제31화","title":"게임 도트 캐릭터 무료 도구와 폰 앱 미리보기…","postTitle":"게임 도트 캐릭터 무료 도구와 폰 앱 미리보기·입체 복원 [쉬운 AI 소식 #31]","slug":"threads-ai-analyst-briefing-31-nb3-pixel-craft-codex-ios-uspace","postUrl":""}]}]}
+{
+  "version": 1,
+  "totalVolumes": 7,
+  "totalPages": 160,
+  "volumes": [
+    {
+      "id": "vol1_ai_manga",
+      "volNo": 1,
+      "badge": "제1권",
+      "title": "만화로 쉽게 배우는 AI 교과서",
+      "subtitle": "하루 · 보리 박사 · 비트와 떠나는 전 12장 48쪽 완전정복",
+      "accent": "#B62A20",
+      "cover": "comic_cover_vol1_ai_manga.webp",
+      "pageCount": 48,
+      "pages": [
+        {
+          "p": 1,
+          "img": "ai_manga_ch01_p01.webp",
+          "badge": "제1장",
+          "title": "인공지능 · 머신러닝 · 딥러닝의 차이",
+          "postTitle": "인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]",
+          "slug": "ai-manga-textbook-01-ai-ml-dl-difference",
+          "postUrl": "/2026/12/blog-post_887.html"
+        },
+        {
+          "p": 2,
+          "img": "ai_manga_ch01_p02.webp",
+          "badge": "제1장",
+          "title": "인공지능 · 머신러닝 · 딥러닝의 차이",
+          "postTitle": "인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]",
+          "slug": "ai-manga-textbook-01-ai-ml-dl-difference",
+          "postUrl": "/2026/12/blog-post_887.html"
+        },
+        {
+          "p": 3,
+          "img": "ai_manga_ch01_p03.webp",
+          "badge": "제1장",
+          "title": "인공지능 · 머신러닝 · 딥러닝의 차이",
+          "postTitle": "인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]",
+          "slug": "ai-manga-textbook-01-ai-ml-dl-difference",
+          "postUrl": "/2026/12/blog-post_887.html"
+        },
+        {
+          "p": 4,
+          "img": "ai_manga_ch01_p04.webp",
+          "badge": "제1장",
+          "title": "인공지능 · 머신러닝 · 딥러닝의 차이",
+          "postTitle": "인공지능과 머신러닝·딥러닝의 차이 한눈에 알기 [만화 AI 교과서 #1]",
+          "slug": "ai-manga-textbook-01-ai-ml-dl-difference",
+          "postUrl": "/2026/12/blog-post_887.html"
+        },
+        {
+          "p": 5,
+          "img": "ai_manga_ch02_p01.webp",
+          "badge": "제2장",
+          "title": "학습 데이터 · 3가지 공부법 · 과적합",
+          "postTitle": "인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]",
+          "slug": "ai-manga-textbook-02-data-training-overfitting",
+          "postUrl": "/2026/12/ai-manga-textbook-02-data-training-overfitting.html"
+        },
+        {
+          "p": 6,
+          "img": "ai_manga_ch02_p02.webp",
+          "badge": "제2장",
+          "title": "학습 데이터 · 3가지 공부법 · 과적합",
+          "postTitle": "인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]",
+          "slug": "ai-manga-textbook-02-data-training-overfitting",
+          "postUrl": "/2026/12/ai-manga-textbook-02-data-training-overfitting.html"
+        },
+        {
+          "p": 7,
+          "img": "ai_manga_ch02_p03.webp",
+          "badge": "제2장",
+          "title": "학습 데이터 · 3가지 공부법 · 과적합",
+          "postTitle": "인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]",
+          "slug": "ai-manga-textbook-02-data-training-overfitting",
+          "postUrl": "/2026/12/ai-manga-textbook-02-data-training-overfitting.html"
+        },
+        {
+          "p": 8,
+          "img": "ai_manga_ch02_p04.webp",
+          "badge": "제2장",
+          "title": "학습 데이터 · 3가지 공부법 · 과적합",
+          "postTitle": "인공지능이 문제집을 공부하는 법과 통암기 함정 [만화 AI 교과서 #2]",
+          "slug": "ai-manga-textbook-02-data-training-overfitting",
+          "postUrl": "/2026/12/ai-manga-textbook-02-data-training-overfitting.html"
+        },
+        {
+          "p": 9,
+          "img": "ai_manga_ch03_p01.webp",
+          "badge": "제3장",
+          "title": "신경망 · 가중치 · 역전파 · GPU",
+          "postTitle": "뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]",
+          "slug": "ai-manga-textbook-03-neural-weights-backprop-gpu",
+          "postUrl": "/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"
+        },
+        {
+          "p": 10,
+          "img": "ai_manga_ch03_p02.webp",
+          "badge": "제3장",
+          "title": "신경망 · 가중치 · 역전파 · GPU",
+          "postTitle": "뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]",
+          "slug": "ai-manga-textbook-03-neural-weights-backprop-gpu",
+          "postUrl": "/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"
+        },
+        {
+          "p": 11,
+          "img": "ai_manga_ch03_p03.webp",
+          "badge": "제3장",
+          "title": "신경망 · 가중치 · 역전파 · GPU",
+          "postTitle": "뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]",
+          "slug": "ai-manga-textbook-03-neural-weights-backprop-gpu",
+          "postUrl": "/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"
+        },
+        {
+          "p": 12,
+          "img": "ai_manga_ch03_p04.webp",
+          "badge": "제3장",
+          "title": "신경망 · 가중치 · 역전파 · GPU",
+          "postTitle": "뇌세포 닮은 계산망과 오답노트·그래픽카드 비밀 [만화 AI 교과서 #3]",
+          "slug": "ai-manga-textbook-03-neural-weights-backprop-gpu",
+          "postUrl": "/2026/12/ai-manga-textbook-03-neural-weights-backprop-gpu.html"
+        },
+        {
+          "p": 13,
+          "img": "ai_manga_ch04_p01.webp",
+          "badge": "제4장",
+          "title": "LLM · 토큰 · 임베딩 · 컨텍스트 창",
+          "postTitle": "글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]",
+          "slug": "ai-manga-textbook-04-llm-token-context-temperature",
+          "postUrl": "/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"
+        },
+        {
+          "p": 14,
+          "img": "ai_manga_ch04_p02.webp",
+          "badge": "제4장",
+          "title": "LLM · 토큰 · 임베딩 · 컨텍스트 창",
+          "postTitle": "글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]",
+          "slug": "ai-manga-textbook-04-llm-token-context-temperature",
+          "postUrl": "/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"
+        },
+        {
+          "p": 15,
+          "img": "ai_manga_ch04_p03.webp",
+          "badge": "제4장",
+          "title": "LLM · 토큰 · 임베딩 · 컨텍스트 창",
+          "postTitle": "글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]",
+          "slug": "ai-manga-textbook-04-llm-token-context-temperature",
+          "postUrl": "/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"
+        },
+        {
+          "p": 16,
+          "img": "ai_manga_ch04_p04.webp",
+          "badge": "제4장",
+          "title": "LLM · 토큰 · 임베딩 · 컨텍스트 창",
+          "postTitle": "글자를 조각내 읽는 언어 모델과 기억력 책상 넓이 [만화 AI 교과서 #4]",
+          "slug": "ai-manga-textbook-04-llm-token-context-temperature",
+          "postUrl": "/2026/12/ai-manga-textbook-04-llm-token-context-temperature.html"
+        },
+        {
+          "p": 17,
+          "img": "ai_manga_ch05_p01.webp",
+          "badge": "제5장",
+          "title": "트랜스포머 · 어텐션 · Q·K·V",
+          "postTitle": "긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]",
+          "slug": "ai-manga-textbook-05-transformer-self-attention-qkv",
+          "postUrl": "/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"
+        },
+        {
+          "p": 18,
+          "img": "ai_manga_ch05_p02.webp",
+          "badge": "제5장",
+          "title": "트랜스포머 · 어텐션 · Q·K·V",
+          "postTitle": "긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]",
+          "slug": "ai-manga-textbook-05-transformer-self-attention-qkv",
+          "postUrl": "/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"
+        },
+        {
+          "p": 19,
+          "img": "ai_manga_ch05_p03.webp",
+          "badge": "제5장",
+          "title": "트랜스포머 · 어텐션 · Q·K·V",
+          "postTitle": "긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]",
+          "slug": "ai-manga-textbook-05-transformer-self-attention-qkv",
+          "postUrl": "/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"
+        },
+        {
+          "p": 20,
+          "img": "ai_manga_ch05_p04.webp",
+          "badge": "제5장",
+          "title": "트랜스포머 · 어텐션 · Q·K·V",
+          "postTitle": "긴 문장 속 핵심 단어에 형광펜 긋는 변환기 원리 [만화 AI 교과서 #5]",
+          "slug": "ai-manga-textbook-05-transformer-self-attention-qkv",
+          "postUrl": "/2026/12/ai-manga-textbook-05-transformer-self-attention-qkv.html"
+        },
+        {
+          "p": 21,
+          "img": "ai_manga_ch06_p01.webp",
+          "badge": "제6장",
+          "title": "사전학습 · 파인튜닝 · RLHF · 환각",
+          "postTitle": "도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]",
+          "slug": "ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination",
+          "postUrl": "/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"
+        },
+        {
+          "p": 22,
+          "img": "ai_manga_ch06_p02.webp",
+          "badge": "제6장",
+          "title": "사전학습 · 파인튜닝 · RLHF · 환각",
+          "postTitle": "도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]",
+          "slug": "ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination",
+          "postUrl": "/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"
+        },
+        {
+          "p": 23,
+          "img": "ai_manga_ch06_p03.webp",
+          "badge": "제6장",
+          "title": "사전학습 · 파인튜닝 · RLHF · 환각",
+          "postTitle": "도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]",
+          "slug": "ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination",
+          "postUrl": "/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"
+        },
+        {
+          "p": 24,
+          "img": "ai_manga_ch06_p04.webp",
+          "badge": "제6장",
+          "title": "사전학습 · 파인튜닝 · RLHF · 환각",
+          "postTitle": "도서관 통독부터 예절 공부와 거짓말 줄이는 비결 [만화 AI 교과서 #6]",
+          "slug": "ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination",
+          "postUrl": "/2026/12/ai-manga-textbook-06-pretrain-finetune-rlhf-hallucination.html"
+        },
+        {
+          "p": 25,
+          "img": "ai_manga_ch07_p01.webp",
+          "badge": "제7장",
+          "title": "멀티모달 · 확산 모델 · LoRA · 3D",
+          "postTitle": "안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]",
+          "slug": "ai-manga-textbook-07-multimodal-diffusion-lora-3d",
+          "postUrl": "/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"
+        },
+        {
+          "p": 26,
+          "img": "ai_manga_ch07_p02.webp",
+          "badge": "제7장",
+          "title": "멀티모달 · 확산 모델 · LoRA · 3D",
+          "postTitle": "안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]",
+          "slug": "ai-manga-textbook-07-multimodal-diffusion-lora-3d",
+          "postUrl": "/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"
+        },
+        {
+          "p": 27,
+          "img": "ai_manga_ch07_p03.webp",
+          "badge": "제7장",
+          "title": "멀티모달 · 확산 모델 · LoRA · 3D",
+          "postTitle": "안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]",
+          "slug": "ai-manga-textbook-07-multimodal-diffusion-lora-3d",
+          "postUrl": "/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"
+        },
+        {
+          "p": 28,
+          "img": "ai_manga_ch07_p04.webp",
+          "badge": "제7장",
+          "title": "멀티모달 · 확산 모델 · LoRA · 3D",
+          "postTitle": "안개 속에서 그림과 입체 모형을 깎아내는 마법 [만화 AI 교과서 #7]",
+          "slug": "ai-manga-textbook-07-multimodal-diffusion-lora-3d",
+          "postUrl": "/2026/12/ai-manga-textbook-07-multimodal-diffusion-lora-3d.html"
+        },
+        {
+          "p": 29,
+          "img": "ai_manga_ch08_p01.webp",
+          "badge": "제8장",
+          "title": "양자화 · VRAM · 오픈웨이트 · 로컬 AI",
+          "postTitle": "거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]",
+          "slug": "ai-manga-textbook-08-quantization-vram-openweight-local",
+          "postUrl": "/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"
+        },
+        {
+          "p": 30,
+          "img": "ai_manga_ch08_p02.webp",
+          "badge": "제8장",
+          "title": "양자화 · VRAM · 오픈웨이트 · 로컬 AI",
+          "postTitle": "거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]",
+          "slug": "ai-manga-textbook-08-quantization-vram-openweight-local",
+          "postUrl": "/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"
+        },
+        {
+          "p": 31,
+          "img": "ai_manga_ch08_p03.webp",
+          "badge": "제8장",
+          "title": "양자화 · VRAM · 오픈웨이트 · 로컬 AI",
+          "postTitle": "거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]",
+          "slug": "ai-manga-textbook-08-quantization-vram-openweight-local",
+          "postUrl": "/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"
+        },
+        {
+          "p": 32,
+          "img": "ai_manga_ch08_p04.webp",
+          "badge": "제8장",
+          "title": "양자화 · VRAM · 오픈웨이트 · 로컬 AI",
+          "postTitle": "거대한 인공지능을 가볍게 압축해 내 컴퓨터에 올리기 [만화 AI 교과서 #8]",
+          "slug": "ai-manga-textbook-08-quantization-vram-openweight-local",
+          "postUrl": "/2026/12/ai-manga-textbook-08-quantization-vram-openweight-local.html"
+        },
+        {
+          "p": 33,
+          "img": "ai_manga_ch09_p01.webp",
+          "badge": "제9장",
+          "title": "추론 모델 · MoE · KV/프롬프트 캐싱",
+          "postTitle": "속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]",
+          "slug": "ai-manga-textbook-09-reasoning-moe-kv-prompt-caching",
+          "postUrl": "/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"
+        },
+        {
+          "p": 34,
+          "img": "ai_manga_ch09_p02.webp",
+          "badge": "제9장",
+          "title": "추론 모델 · MoE · KV/프롬프트 캐싱",
+          "postTitle": "속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]",
+          "slug": "ai-manga-textbook-09-reasoning-moe-kv-prompt-caching",
+          "postUrl": "/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"
+        },
+        {
+          "p": 35,
+          "img": "ai_manga_ch09_p03.webp",
+          "badge": "제9장",
+          "title": "추론 모델 · MoE · KV/프롬프트 캐싱",
+          "postTitle": "속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]",
+          "slug": "ai-manga-textbook-09-reasoning-moe-kv-prompt-caching",
+          "postUrl": "/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"
+        },
+        {
+          "p": 36,
+          "img": "ai_manga_ch09_p04.webp",
+          "badge": "제9장",
+          "title": "추론 모델 · MoE · KV/프롬프트 캐싱",
+          "postTitle": "속으로 먼저 계산하는 생각 모델과 전문가 골라 쓰기 [만화 AI 교과서 #9]",
+          "slug": "ai-manga-textbook-09-reasoning-moe-kv-prompt-caching",
+          "postUrl": "/2026/12/ai-manga-textbook-09-reasoning-moe-kv-prompt-caching.html"
+        },
+        {
+          "p": 37,
+          "img": "ai_manga_ch10_p01.webp",
+          "badge": "제10장",
+          "title": "RAG · 청킹 · 벡터 DB · 롱 컨텍스트",
+          "postTitle": "내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]",
+          "slug": "ai-manga-textbook-10-rag-chunking-vector-db-long-context",
+          "postUrl": "/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"
+        },
+        {
+          "p": 38,
+          "img": "ai_manga_ch10_p02.webp",
+          "badge": "제10장",
+          "title": "RAG · 청킹 · 벡터 DB · 롱 컨텍스트",
+          "postTitle": "내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]",
+          "slug": "ai-manga-textbook-10-rag-chunking-vector-db-long-context",
+          "postUrl": "/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"
+        },
+        {
+          "p": 39,
+          "img": "ai_manga_ch10_p03.webp",
+          "badge": "제10장",
+          "title": "RAG · 청킹 · 벡터 DB · 롱 컨텍스트",
+          "postTitle": "내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]",
+          "slug": "ai-manga-textbook-10-rag-chunking-vector-db-long-context",
+          "postUrl": "/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"
+        },
+        {
+          "p": 40,
+          "img": "ai_manga_ch10_p04.webp",
+          "badge": "제10장",
+          "title": "RAG · 청킹 · 벡터 DB · 롱 컨텍스트",
+          "postTitle": "내 문서를 펼쳐 놓고 답하는 오픈북 검색의 원리 [만화 AI 교과서 #10]",
+          "slug": "ai-manga-textbook-10-rag-chunking-vector-db-long-context",
+          "postUrl": "/2026/12/ai-manga-textbook-10-rag-chunking-vector-db-long-context.html"
+        },
+        {
+          "p": 41,
+          "img": "ai_manga_ch11_p01.webp",
+          "badge": "제11장",
+          "title": "AI 에이전트 · 도구 호출 · MCP · 스킬",
+          "postTitle": "말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]",
+          "slug": "ai-manga-textbook-11-ai-agent-function-calling-mcp-skills",
+          "postUrl": "/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"
+        },
+        {
+          "p": 42,
+          "img": "ai_manga_ch11_p02.webp",
+          "badge": "제11장",
+          "title": "AI 에이전트 · 도구 호출 · MCP · 스킬",
+          "postTitle": "말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]",
+          "slug": "ai-manga-textbook-11-ai-agent-function-calling-mcp-skills",
+          "postUrl": "/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"
+        },
+        {
+          "p": 43,
+          "img": "ai_manga_ch11_p03.webp",
+          "badge": "제11장",
+          "title": "AI 에이전트 · 도구 호출 · MCP · 스킬",
+          "postTitle": "말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]",
+          "slug": "ai-manga-textbook-11-ai-agent-function-calling-mcp-skills",
+          "postUrl": "/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"
+        },
+        {
+          "p": 44,
+          "img": "ai_manga_ch11_p04.webp",
+          "badge": "제11장",
+          "title": "AI 에이전트 · 도구 호출 · MCP · 스킬",
+          "postTitle": "말만 하던 대화창에 손발과 작업 매뉴얼 달아 주기 [만화 AI 교과서 #11]",
+          "slug": "ai-manga-textbook-11-ai-agent-function-calling-mcp-skills",
+          "postUrl": "/2026/12/ai-manga-textbook-11-ai-agent-function-calling-mcp-skills.html"
+        },
+        {
+          "p": 45,
+          "img": "ai_manga_ch12_p01.webp",
+          "badge": "제12장",
+          "title": "멀티 에이전트 · 평가 · 인젝션 · 보안",
+          "postTitle": "인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]",
+          "slug": "ai-manga-textbook-12-multiagent-eval-prompt-injection-security",
+          "postUrl": "/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"
+        },
+        {
+          "p": 46,
+          "img": "ai_manga_ch12_p02.webp",
+          "badge": "제12장",
+          "title": "멀티 에이전트 · 평가 · 인젝션 · 보안",
+          "postTitle": "인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]",
+          "slug": "ai-manga-textbook-12-multiagent-eval-prompt-injection-security",
+          "postUrl": "/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"
+        },
+        {
+          "p": 47,
+          "img": "ai_manga_ch12_p03.webp",
+          "badge": "제12장",
+          "title": "멀티 에이전트 · 평가 · 인젝션 · 보안",
+          "postTitle": "인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]",
+          "slug": "ai-manga-textbook-12-multiagent-eval-prompt-injection-security",
+          "postUrl": "/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"
+        },
+        {
+          "p": 48,
+          "img": "ai_manga_ch12_p04.webp",
+          "badge": "제12장",
+          "title": "멀티 에이전트 · 평가 · 인젝션 · 보안",
+          "postTitle": "인공지능 팀 분업과 가짜 명령 막는 안전 울타리 [만화 AI 교과서 #12]",
+          "slug": "ai-manga-textbook-12-multiagent-eval-prompt-injection-security",
+          "postUrl": "/2026/12/ai-manga-textbook-12-multiagent-eval-prompt-injection-security.html"
+        }
+      ],
+      "spine": "AI교과서"
+    },
+    {
+      "id": "vol2_game_salary",
+      "volNo": 2,
+      "badge": "제2권",
+      "title": "게임회사 연봉 일기",
+      "subtitle": "공시 1억 착시부터 실수령·포괄임금·2027 세법 개편까지 전 11화 단행본",
+      "accent": "#8F5E1E",
+      "cover": "comic_cover_vol2_game_salary.webp",
+      "pageCount": 11,
+      "pages": [
+        {
+          "p": 1,
+          "img": "62_game_salary_ep01_marvel.webp",
+          "badge": "제1화",
+          "title": "뉴스에 나오는 평균 연봉 1억과 내 통장이 다…",
+          "postTitle": "뉴스에 나오는 평균 연봉 1억과 내 통장이 다른 이유 [게임회사 연봉 일기 #1]",
+          "slug": "game-industry-salary-01-average-vs-median",
+          "postUrl": "/2026/12/game-industry-salary-01-average-vs-median.html"
+        },
+        {
+          "p": 2,
+          "img": "67_game_salary_ep02_marvel.webp",
+          "badge": "제2화",
+          "title": "큰 회사와 작은 개발실은 출발선과 보상이 어떻…",
+          "postTitle": "큰 회사와 작은 개발실은 출발선과 보상이 어떻게 다를까 [게임회사 연봉 일기 #2]",
+          "slug": "game-industry-salary-02-studio-size-gap",
+          "postUrl": "/2026/12/blog-post_332.html"
+        },
+        {
+          "p": 3,
+          "img": "68_game_salary_ep03_marvel.webp",
+          "badge": "제3화",
+          "title": "코드를 짜는 사람과 그림을 그리는 사람의 연봉…",
+          "postTitle": "코드를 짜는 사람과 그림을 그리는 사람의 연봉 온도차 [게임회사 연봉 일기 #3]",
+          "slug": "game-industry-salary-03-job-role-temperature",
+          "postUrl": "/2026/12/blog-post_09.html"
+        },
+        {
+          "p": 4,
+          "img": "69_game_salary_ep04_marvel.webp",
+          "badge": "제4화",
+          "title": "그림과 코드를 함께 다루는 기술 직군이 귀해지…",
+          "postTitle": "그림과 코드를 함께 다루는 기술 직군이 귀해지는 이유 [게임회사 연봉 일기 #4]",
+          "slug": "game-industry-salary-04-technical-artist-scarcity",
+          "postUrl": "/2026/12/blog-post_10.html"
+        },
+        {
+          "p": 5,
+          "img": "70_game_salary_ep05_marvel.webp",
+          "badge": "제5화",
+          "title": "화려한 성과급 약속보다 매달 찍히는 기본급이…",
+          "postTitle": "화려한 성과급 약속보다 매달 찍히는 기본급이 무서운 이유 [게임회사 연봉 일기 #5]",
+          "slug": "game-industry-salary-05-base-pay-vs-incentive",
+          "postUrl": "/2026/12/blog-post_11.html"
+        },
+        {
+          "p": 6,
+          "img": "71_game_salary_ep06_marvel.webp",
+          "badge": "제6화",
+          "title": "야근해도 월급이 똑같던 관행이 사라지고 달라진…",
+          "postTitle": "야근해도 월급이 똑같던 관행이 사라지고 달라진 수당 계산법 [게임회사 연봉 일기 #6]",
+          "slug": "game-industry-salary-06-overtime-ordinary-wage",
+          "postUrl": "/2026/12/blog-post_12.html"
+        },
+        {
+          "p": 7,
+          "img": "72_game_salary_ep07_marvel.webp",
+          "badge": "제7화",
+          "title": "세전 연봉 숫자와 세금 떼고 통장에 남는 진짜…",
+          "postTitle": "세전 연봉 숫자와 세금 떼고 통장에 남는 진짜 월급 감각 [게임회사 연봉 일기 #7]",
+          "slug": "game-industry-salary-07-gross-vs-net-paycheck",
+          "postUrl": "/2026/12/blog-post_348.html"
+        },
+        {
+          "p": 8,
+          "img": "73_game_salary_ep08_marvel.webp",
+          "badge": "제8화",
+          "title": "공짜 삼시세끼 밥값의 힘과 복지 포인트에 숨은…",
+          "postTitle": "공짜 삼시세끼 밥값의 힘과 복지 포인트에 숨은 세금 함정 [게임회사 연봉 일기 #8]",
+          "slug": "game-industry-salary-08-hidden-perks-welfare-tax",
+          "postUrl": "/2026/12/blog-post_14.html"
+        },
+        {
+          "p": 9,
+          "img": "74_game_salary_ep09_marvel.webp",
+          "badge": "제9화",
+          "title": "입사 보너스와 회사 주식을 약속받을 때 꼭 읽…",
+          "postTitle": "입사 보너스와 회사 주식을 약속받을 때 꼭 읽어야 할 조건 [게임회사 연봉 일기 #9]",
+          "slug": "game-industry-salary-09-signing-bonus-and-rsu",
+          "postUrl": "/2026/12/game-salary-09-signing-bonus-rsu.html"
+        },
+        {
+          "p": 10,
+          "img": "75_game_salary_ep10_marvel.webp",
+          "badge": "제10화",
+          "title": "연봉 비밀 서약서의 진짜 효력과 흔들리지 않는…",
+          "postTitle": "연봉 비밀 서약서의 진짜 효력과 흔들리지 않는 내 몸값 기준 [게임회사 연봉 일기 #10]",
+          "slug": "game-industry-salary-10-pay-secrecy-and-career-compass",
+          "postUrl": "/2026/12/blog-post_16.html"
+        },
+        {
+          "p": 11,
+          "img": "124_salary_tax_2027_marvel.webp",
+          "badge": "제11화",
+          "title": "세금은 깎고 보험료는 오른 내년 월급",
+          "postTitle": "세금은 깎고 보험료는 오른 내년 월급, 내 통장은 늘어날까 [게임회사 연봉 일기 #11]",
+          "slug": "2027-salaried-tax-cut-vs-insurance-hike",
+          "postUrl": "/2026/12/2027-salaried-tax-cut-vs-insurance-hike.html"
+        }
+      ],
+      "spine": "연봉일기"
+    },
+    {
+      "id": "vol3_family_nas",
+      "volNo": 3,
+      "badge": "제3권",
+      "title": "시놀로지 가족 앨범 & 홈서버 제작기",
+      "subtitle": "거실 작은 서버 상자로 지키는 우리 가족 사진첩 전 14화",
+      "accent": "#1B6B50",
+      "cover": "comic_cover_vol3_family_nas.webp",
+      "pageCount": 14,
+      "pages": [
+        {
+          "p": 1,
+          "img": "01_synology_router_4koma.webp",
+          "badge": "제1화",
+          "title": "LG U+ 공유기 시놀로지 포트포워딩, 새벽…",
+          "postTitle": "LG U+ 공유기 시놀로지 포트포워딩, 새벽 두 시에 찾은 다른 길",
+          "slug": "",
+          "postUrl": "/2026/11/blog-post.html"
+        },
+        {
+          "p": 2,
+          "img": "04_nas_git_4koma.webp",
+          "badge": "제2화",
+          "title": "시놀로지 NAS 네트워크 드라이브 속도 저하와…",
+          "postTitle": "시놀로지 NAS 네트워크 드라이브 속도 저하와 Git 오류, 창고와 책상을 나눠 해결하다",
+          "slug": "synology-smb-git-dubious-ownership-multipc-workflow",
+          "postUrl": "/2026/12/synology-smb-git-dubious-ownership-multipc-workflow.html"
+        },
+        {
+          "p": 3,
+          "img": "07_ai_briefing_4koma.webp",
+          "badge": "제3화",
+          "title": "AI에게 코딩 질문 잘하는 법, '왜 안 돼?…",
+          "postTitle": "AI에게 코딩 질문 잘하는 법, '왜 안 돼?' 대신 세 줄 메모로 답을 얻기까지",
+          "slug": "how-to-brief-ai-with-constraints-and-handoff-notes",
+          "postUrl": "/2026/12/how-to-brief-ai-with-constraints-and-handoff-notes.html"
+        },
+        {
+          "p": 4,
+          "img": "14_selective_staging_4koma.webp",
+          "badge": "제4화",
+          "title": "어질러진 폴더에서 필요한 파일만 Git에 커밋…",
+          "postTitle": "어질러진 폴더에서 필요한 파일만 Git에 커밋하는 법과 .gitignore 활용",
+          "slug": "how-to-stage-clean-files-from-messy-project-folder",
+          "postUrl": "/2026/12/how-to-stage-clean-files-from-messy-project-folder.html"
+        },
+        {
+          "p": 5,
+          "img": "16_album_day01_4koma.webp",
+          "badge": "제5화",
+          "title": "카톡과 구글포토 대신 링크 하나로 열리는 가족…",
+          "postTitle": "[시놀로지 가족 앨범 Day 1] 카톡과 구글포토 대신 링크 하나로 열리는 가족 웹 앨범을 만들기로 한 이유",
+          "slug": "synology-family-web-album-day01-why-build",
+          "postUrl": "/2026/11/synology-family-web-album-day01-why-build.html"
+        },
+        {
+          "p": 6,
+          "img": "17_album_day02_4koma.webp",
+          "badge": "제6화",
+          "title": "시놀로지 NAS 폴더 구조와 DB 설계, 프로…",
+          "postTitle": "[시놀로지 가족 앨범 Day 2] 시놀로지 NAS 폴더 구조와 DB 설계, 프로그램과 사진 원본 폴더를 따로 두는 이유",
+          "slug": "synology-family-web-album-day02-folder-vault-design",
+          "postUrl": "/2026/11/synology-family-web-album-day02-folder-vault-design.html"
+        },
+        {
+          "p": 7,
+          "img": "18_album_day03_4koma.webp",
+          "badge": "제7화",
+          "title": "시놀로지 Docker(Container Man…",
+          "postTitle": "[시놀로지 가족 앨범 Day 3] 시놀로지 Docker(Container Manager) 쉽게 이해하기, 본체와 독립된 공간에 서버 띄우기",
+          "slug": "synology-family-web-album-day03-docker-container-basics",
+          "postUrl": "/2026/11/synology-family-web-album-day03-docker-container-basics.html"
+        },
+        {
+          "p": 8,
+          "img": "19_album_day04_4koma.webp",
+          "badge": "제8화",
+          "title": "아이폰 HEIC 변환과 세로 사진 회전·EXI…",
+          "postTitle": "[시놀로지 가족 앨범 Day 4] 아이폰 HEIC 변환과 세로 사진 회전·EXIF 촬영 날짜 꼬임 해결기",
+          "slug": "synology-family-web-album-day04-iphone-heic-exif-fix",
+          "postUrl": "/2026/11/blog-post_27.html"
+        },
+        {
+          "p": 9,
+          "img": "20_album_day05_4koma.webp",
+          "badge": "제9화",
+          "title": "원본 화질은 지키고 모바일 로딩은 0.5초로…",
+          "postTitle": "[시놀로지 가족 앨범 Day 5] 원본 화질은 지키고 모바일 로딩은 0.5초로 줄이는 WebP 썸네일 최적화",
+          "slug": "synology-family-web-album-day05-webp-thumbnail-optimization",
+          "postUrl": "/2026/11/synology-family-web-album-day05-webp-thumbnail-optimization.html"
+        },
+        {
+          "p": 10,
+          "img": "21_album_day06_marvel.webp",
+          "badge": "제10화",
+          "title": "아이 생일에서 자동으로 계산되는 생후 개월수…",
+          "postTitle": "[시놀로지 가족 앨범 Day 6] 아이 생일에서 자동으로 계산되는 생후 개월수 타임라인과 한 줄 육아일기 화면 만들기",
+          "slug": "synology-family-web-album-day06-growth-timeline-ui",
+          "postUrl": "/2026/11/blog-post_25.html"
+        },
+        {
+          "p": 11,
+          "img": "22_album_day07_marvel.webp",
+          "badge": "제11화",
+          "title": "포트 번호(:3001)를 숨기고 동영상 업로드…",
+          "postTitle": "[시놀로지 가족 앨범 Day 7] 포트 번호(:3001)를 숨기고 동영상 업로드 413 에러를 잡은 Nginx 리버스 프록시 설정기",
+          "slug": "synology-family-web-album-day07-nginx-reverse-proxy-413",
+          "postUrl": "/2026/11/blog-post_586.html"
+        },
+        {
+          "p": 12,
+          "img": "23_album_day08_marvel.webp",
+          "badge": "제12화",
+          "title": "기존 나스 서비스와 포트 충돌 없이 외부 HT…",
+          "postTitle": "[시놀로지 가족 앨범 Day 8] 기존 나스 서비스와 포트 충돌 없이 외부 HTTPS 주소를 여는 전용 Tailscale Funnel 컨테이너 분리법",
+          "slug": "synology-family-web-album-day08-dedicated-tailscale-funnel",
+          "postUrl": "/2026/11/blog-post_216.html"
+        },
+        {
+          "p": 13,
+          "img": "24_album_day09_marvel.webp",
+          "badge": "제13화",
+          "title": "부모님은 편하게 열고 외부인은 막는 가족 초대…",
+          "postTitle": "[시놀로지 가족 앨범 Day 9] 부모님은 편하게 열고 외부인은 막는 가족 초대 암호와 검색엔진 차단(noindex) 보안 설계",
+          "slug": "synology-family-web-album-day09-family-passcode-security",
+          "postUrl": "/2026/11/blog-post_287.html"
+        },
+        {
+          "p": 14,
+          "img": "25_album_day10_marvel.webp",
+          "badge": "제14화",
+          "title": "양가 부모님 단톡방에 첫 링크를 보낸 날과 3…",
+          "postTitle": "[시놀로지 가족 앨범 Day 10 · 완결] 양가 부모님 단톡방에 첫 링크를 보낸 날과 3-2-1 새벽 자동 백업 마무리",
+          "slug": "synology-family-web-album-day10-launch-and-321-backup",
+          "postUrl": "/2026/11/blog-post_957.html"
+        }
+      ],
+      "spine": "가족앨범"
+    },
+    {
+      "id": "vol4_ta_graphics",
+      "volNo": 4,
+      "badge": "제4권",
+      "title": "원리로 푸는 게임 그래픽 & 셰이더",
+      "subtitle": "빛 · 재질 · 실루엣 · 드로우콜을 일상 비유로 깨치는 전 16화",
+      "accent": "#1D5A9E",
+      "cover": "comic_cover_vol4_ta_graphics.webp",
+      "pageCount": 16,
+      "pages": [
+        {
+          "p": 1,
+          "img": "06_grayscale_value_4koma.webp",
+          "badge": "제1화",
+          "title": "게임 화면이 산만해 보일 때 명도 대비 잡는…",
+          "postTitle": "게임 화면이 산만해 보일 때 명도 대비 잡는 법, 흑백 필터 하나로 시작하기",
+          "slug": "grayscale-value-check-and-tonemapping-trap",
+          "postUrl": "/2026/12/grayscale-value-check-and-tonemapping-trap.html"
+        },
+        {
+          "p": 2,
+          "img": "08_shader_cooking_4koma.webp",
+          "badge": "제2화",
+          "title": "셰이더가 도대체 뭘까, 두부와 요리 레시피로…",
+          "postTitle": "[초보 눈높이 TA] 셰이더가 도대체 뭘까, 두부와 요리 레시피로 쉽게 이해하기",
+          "slug": "what-is-game-shader-explained-with-cooking-analogy",
+          "postUrl": "/2026/11/blog-post_24.html"
+        },
+        {
+          "p": 3,
+          "img": "09_drawcall_waiter_4koma.webp",
+          "badge": "제3화",
+          "title": "폴리곤은 적은데 게임이 끊기는 이유, 식당 주…",
+          "postTitle": "폴리곤은 적은데 게임이 끊기는 이유, 식당 주문서로 이해하는 드로우콜(Draw Call)",
+          "slug": "what-is-draw-call-explained-with-restaurant-analogy",
+          "postUrl": "/2026/12/what-is-draw-call-explained-with-restaurant-analogy.html"
+        },
+        {
+          "p": 4,
+          "img": "12_color_temperature_4koma.webp",
+          "badge": "제4화",
+          "title": "형광등 방과 동네 빵집의 차이, 게임 라이팅…",
+          "postTitle": "형광등 방과 동네 빵집의 차이, 게임 라이팅 색온도(Color Temperature) 연출 기초",
+          "slug": "color-temperature-warm-cool-contrast-for-beginners",
+          "postUrl": "/2026/12/color-temperature-warm-cool-contrast-for-beginners.html"
+        },
+        {
+          "p": 5,
+          "img": "15_silhouette_test_4koma.webp",
+          "badge": "제5화",
+          "title": "그림자만 보고도 1초 만에 알아보는 캐릭터,…",
+          "postTitle": "그림자만 보고도 1초 만에 알아보는 캐릭터, 게임 디자인의 실루엣 테스트",
+          "slug": "character-and-environment-silhouette-test-explained",
+          "postUrl": "/2026/12/character-and-environment-silhouette-test-explained.html"
+        },
+        {
+          "p": 6,
+          "img": "26_ta_sss_marvel.webp",
+          "badge": "제6화",
+          "title": "캐릭터 얼굴이 플라스틱 마네킹처럼 보이는 이유…",
+          "postTitle": "[쉬운 그래픽 · 피부 셰이더 #1] 캐릭터 얼굴이 플라스틱 마네킹처럼 보이는 이유, 손전등과 붉은 손가락(SSS)의 원리",
+          "slug": "ta-skin-shader-subsurface-scattering-01",
+          "postUrl": "/2026/11/ta-skin-shader-subsurface-scattering-01.html"
+        },
+        {
+          "p": 7,
+          "img": "27_ta_hlod_marvel.webp",
+          "badge": "제7화",
+          "title": "멀리 있는 산이 사라져서 빨라진 거였어? 원거…",
+          "postTitle": "[쉬운 최적화 · 월드파티션 #1] 멀리 있는 산이 사라져서 빨라진 거였어? 원거리 대역(HLOD)과 가짜 프레임 구별하기",
+          "slug": "ta-world-partition-hlod-fake-fps-01",
+          "postUrl": "/2026/11/ta-world-partition-hlod-fake-fps-01.html"
+        },
+        {
+          "p": 8,
+          "img": "28_ta_light_gi_marvel.webp",
+          "badge": "제8화",
+          "title": "벽지에 그림자를 미리 인쇄할까, 손전등을 직접…",
+          "postTitle": "[쉬운 라이팅 · 조명 기초 #1] 벽지에 그림자를 미리 인쇄할까, 손전등을 직접 비출까? Static · Stationary · Movable 조명과 간접광(GI)",
+          "slug": "ta-lighting-static-movable-gi-basics-01",
+          "postUrl": "/2026/11/ta-lighting-static-movable-gi-basics-01.html"
+        },
+        {
+          "p": 9,
+          "img": "29_ta_frame_marvel.webp",
+          "badge": "제9화",
+          "title": "평균 60프레임이라는데 왜 내 눈에는 끊겨 보…",
+          "postTitle": "[쉬운 최적화 · 프레임 체감 #1] 평균 60프레임이라는데 왜 내 눈에는 끊겨 보일까? 하위 1% 프레임(1% Low)과 발열의 비밀",
+          "slug": "ta-1percent-low-frame-pacing-thermal-01",
+          "postUrl": "/2026/11/ta-1percent-low-frame-pacing-thermal-01.html"
+        },
+        {
+          "p": 10,
+          "img": "32_ta_vat_marvel.webp",
+          "badge": "제10화",
+          "title": "뼈대 하나 없이 수백 개의 파편과 군중을 움직…",
+          "postTitle": "[쉬운 이펙트 · VAT 기초 #1] 뼈대 하나 없이 수백 개의 파편과 군중을 움직이는 법, 색깔 사진 한 장에 동작을 굽는 VAT의 원리",
+          "slug": "ta-vertex-animation-texture-vat-basics-01",
+          "postUrl": "/2026/11/blog-post_410.html"
+        },
+        {
+          "p": 11,
+          "img": "34_ta_roughness_marvel.webp",
+          "badge": "제11화",
+          "title": "방금 비에 젖은 바위와 마른 돌은 무엇이 다를…",
+          "postTitle": "[쉬운 그래픽 · 재질 기초 #2] 방금 비에 젖은 바위와 마른 돌은 무엇이 다를까, 거칠기(Roughness) 한 줄로 질감 나누기",
+          "slug": "ta-material-roughness-srgb-wet-dry-stone-02",
+          "postUrl": "/2026/12/ta-material-roughness-srgb-wet-dry-stone-02.html"
+        },
+        {
+          "p": 12,
+          "img": "35_ta_impostor_marvel.webp",
+          "badge": "제12화",
+          "title": "나무 오천 그루를 심었는데도 안 끊기는 비결,…",
+          "postTitle": "[쉬운 최적화 · 원경 숲 #2] 나무 오천 그루를 심었는데도 안 끊기는 비결, 멀리서 종이 입간판(Impostor)으로 바꿔치기",
+          "slug": "ta-foliage-impostor-billboard-lighting-match-02",
+          "postUrl": "/2026/12/ta-foliage-impostor-billboard-lighting-match-02.html"
+        },
+        {
+          "p": 13,
+          "img": "36_ta_lookdev_marvel.webp",
+          "badge": "제13화",
+          "title": "내 모니터에선 예뻤는데 합치니까 허옇게 뜨는…",
+          "postTitle": "[쉬운 라이팅 · 표준 조명실 #2] 내 모니터에선 예뻤는데 합치니까 허옇게 뜨는 이유, 회색 공과 거울 공(LookDev) 기준 잡기",
+          "slug": "ta-lookdev-studio-grey-chrome-sphere-exposure-02",
+          "postUrl": "/2026/12/blog-post.html"
+        },
+        {
+          "p": 14,
+          "img": "37_ta_pso_marvel.webp",
+          "badge": "제14화",
+          "title": "보스가 처음 필살기를 쓸 때만 화면이 얼어붙는…",
+          "postTitle": "[쉬운 최적화 · 첫 스킬 끊김 #2] 보스가 처음 필살기를 쓸 때만 화면이 얼어붙는 이유, 셰이더 사전 예열(PSO 프리캐싱) 쉽게 이해하기",
+          "slug": "ta-pso-shader-compilation-stutter-fix-02",
+          "postUrl": "/2026/12/blog-post_19.html"
+        },
+        {
+          "p": 15,
+          "img": "40_ta_vfx_marvel.webp",
+          "badge": "제15화",
+          "title": "화려한 연기를 걷어 내야 보스 공격이 보인다,…",
+          "postTitle": "[쉬운 이펙트 · 전투 가독성 #2] 화려한 연기를 걷어 내야 보스 공격이 보인다, 4박자 타이밍 분리와 바닥 경계 섞기(Depth Fade)",
+          "slug": "ta-vfx-combat-readability-4stage-depth-fade-02",
+          "postUrl": "/2026/12/blog-post_22.html"
+        },
+        {
+          "p": 16,
+          "img": "56_game_mirror_illusion_marvel.webp",
+          "badge": "제16화",
+          "title": "게임 속 거울에는 왜 내 얼굴이 잘 안 비칠까",
+          "postTitle": "[게임 속 눈속임 #1] 게임 속 거울에는 왜 내 얼굴이 잘 안 비칠까",
+          "slug": "why-game-mirrors-hide-player-reflections-tricks",
+          "postUrl": "/2026/12/why-game-mirrors-hide-player-reflections-tricks.html"
+        }
+      ],
+      "spine": "그래픽"
+    },
+    {
+      "id": "vol5_ta_pipeline",
+      "volNo": 5,
+      "badge": "제5권",
+      "title": "TA에서 AD로 · 파이프라인과 협업",
+      "subtitle": "친절한 툴 설계부터 팀이 멈추지 않는 협업 규칙까지 전 14화",
+      "accent": "#5A3E99",
+      "cover": "comic_cover_vol5_ta_pipeline.webp",
+      "pageCount": 14,
+      "pages": [
+        {
+          "p": 1,
+          "img": "02_pipelinetool_4koma.webp",
+          "badge": "제1화",
+          "title": "언리얼 파이프라인 런처와 플러그인을 직접 만들…",
+          "postTitle": "언리얼 파이프라인 런처와 플러그인을 직접 만들며 배운 네 가지",
+          "slug": "",
+          "postUrl": "/2026/11/blog-post_23.html"
+        },
+        {
+          "p": 2,
+          "img": "03_ta_to_ad_4koma.webp",
+          "badge": "제2화",
+          "title": "숫자를 쫓던 테크니컬 아티스트가 아트 디렉터의…",
+          "postTitle": "[TA → AD 여행기 #1] 숫자를 쫓던 테크니컬 아티스트가 아트 디렉터의 언어를 배우기까지",
+          "slug": "",
+          "postUrl": "/2026/11/blog-post_712.html"
+        },
+        {
+          "p": 3,
+          "img": "05_comfyui_mealkit_4koma.webp",
+          "badge": "제3화",
+          "title": "내 컴퓨터에서 ComfyUI 돌리다 겪은 설치…",
+          "postTitle": "내 컴퓨터에서 ComfyUI 돌리다 겪은 설치 오류, 밀키트 요리보다 까다로웠던 이유",
+          "slug": "local-comfyui-pipeline-tool-dependency-lessons",
+          "postUrl": "/2026/12/local-comfyui-pipeline-tool-dependency-lessons.html"
+        },
+        {
+          "p": 4,
+          "img": "10_encoding_dictionary_4koma.webp",
+          "badge": "제4화",
+          "title": "멀쩡하던 한글이 외계어로 깨지는 이유, UTF…",
+          "postTitle": "멀쩡하던 한글이 외계어로 깨지는 이유, UTF-8과 CP949 인코딩 원리와 해결법",
+          "slug": "why-korean-text-breaks-mojibake-encoding-explained",
+          "postUrl": "/2026/12/why-korean-text-breaks-mojibake-encoding-explained.html"
+        },
+        {
+          "p": 5,
+          "img": "11_pat_hotel_keycard_4koma.webp",
+          "badge": "제5화",
+          "title": "깃허브와 Git이 비밀번호 대신 개인 액세스…",
+          "postTitle": "깃허브와 Git이 비밀번호 대신 개인 액세스 토큰(PAT)을 요구하는 이유, 호텔 카드키로 이해하기",
+          "slug": "why-personal-access-token-pat-is-safer-than-password",
+          "postUrl": "/2026/12/why-personal-access-token-pat-is-safer-than-password.html"
+        },
+        {
+          "p": 6,
+          "img": "13_batch_checksum_4koma.webp",
+          "badge": "제6화",
+          "title": "윈도우 배치파일(.bat)에서 느낌표(!)가…",
+          "postTitle": "윈도우 배치파일(.bat)에서 느낌표(!)가 사라지는 이유와 배포 전 체크섬 검증",
+          "slug": "batch-script-exclamation-mark-bug-and-checksum-habit",
+          "postUrl": "/2026/12/batch-script-exclamation-mark-bug-and-checksum-habit.html"
+        },
+        {
+          "p": 7,
+          "img": "30_ta_ops_marvel.webp",
+          "badge": "제7화",
+          "title": "모든 결정을 팀장에게 물어보면 팀이 멈춘다,…",
+          "postTitle": "[TA 팀 운영기 #1] 모든 결정을 팀장에게 물어보면 팀이 멈춘다, 되돌릴 수 있는 일과 공용 규칙을 나누는 법",
+          "slug": "ta-team-decision-rights-fx-env-cha-01",
+          "postUrl": "/2026/11/ta-team-decision-rights-fx-env-cha-01.html"
+        },
+        {
+          "p": 8,
+          "img": "31_ta_aaa_marvel.webp",
+          "badge": "제8화",
+          "title": "집 지을 때 벽지부터 고르지 않는 이유, 회색…",
+          "postTitle": "[3D 게임 제작 지도 #1] 집 지을 때 벽지부터 고르지 않는 이유, 회색 상자(그레이박스)에서 골드마스터까지 가는 길",
+          "slug": "ta-aaa-3d-game-production-pipeline-01",
+          "postUrl": "/2026/11/ta-aaa-3d-game-production-pipeline-01.html"
+        },
+        {
+          "p": 9,
+          "img": "33_ta_ux_marvel.webp",
+          "badge": "제9화",
+          "title": "에러 코드만 띄우는 검사기는 왜 외면받을까,…",
+          "postTitle": "[친절한 툴 제작기 #1] 에러 코드만 띄우는 검사기는 왜 외면받을까, 아티스트를 위한 '처방전 화면'과 기준점(Pivot) 약속",
+          "slug": "ta-artist-friendly-tool-ux-pivot-rule-01",
+          "postUrl": "/2026/11/blog-post_333.html"
+        },
+        {
+          "p": 10,
+          "img": "38_ta_rhythm_marvel.webp",
+          "badge": "제10화",
+          "title": "밀려드는 수정 요청에 파묻히지 않는 법, AI…",
+          "postTitle": "[TA 팀 운영기 #2] 밀려드는 수정 요청에 파묻히지 않는 법, AI 접수 당번과 주간 55분 회의 리듬",
+          "slug": "ta-team-ai-triage-and-55min-weekly-rhythm-02",
+          "postUrl": "/2026/12/blog-post_20.html"
+        },
+        {
+          "p": 11,
+          "img": "39_ta_greybox_marvel.webp",
+          "badge": "제11화",
+          "title": "아무 장식 없는 회색 상자(그레이박스) 맵에서…",
+          "postTitle": "[3D 게임 제작 지도 #2] 아무 장식 없는 회색 상자(그레이박스) 맵에서 고수들이 제일 먼저 확인하는 세 가지",
+          "slug": "ta-greybox-camera-collision-sightline-checklist-02",
+          "postUrl": "/2026/12/blog-post_21.html"
+        },
+        {
+          "p": 12,
+          "img": "41_ta_dup_marvel.webp",
+          "badge": "제12화",
+          "title": "이름만 다른 똑같은 바위 텍스처가 열두 장?…",
+          "postTitle": "[친절한 툴 제작기 #2] 이름만 다른 똑같은 바위 텍스처가 열두 장? 수천 개 폴더에서 쌍둥이 그림 파일 찾아내기",
+          "slug": "ta-find-duplicate-similar-textures-perceptual-hash-02",
+          "postUrl": "/2026/12/blog-post_23.html"
+        },
+        {
+          "p": 13,
+          "img": "51_blogger_setup_marvel.webp",
+          "badge": "제13화",
+          "title": "무료 블로그에 내 주소 달고 검색 등록과 광고…",
+          "postTitle": "무료 블로그에 내 주소 달고 검색 등록과 광고 수익 준비까지",
+          "slug": "blogger-custom-domain-search-console-adsense-setup-guide",
+          "postUrl": "/2026/11/blogger-custom-domain-search-console-adsense-setup-guide.html"
+        },
+        {
+          "p": 14,
+          "img": "119_indie_game_sole_vs_corp_marvel.webp",
+          "badge": "제14화",
+          "title": "모바일 게임 출시, 개인사업자와 휴업 법인 중…",
+          "postTitle": "모바일 게임 출시, 개인사업자와 휴업 법인 중 뭐가 남을까 [인디게임 실무 일기 #1]",
+          "slug": "2027-mobile-game-sole-vs-corp-bep",
+          "postUrl": "/2026/12/2027-mobile-game-sole-vs-corp-bep.html"
+        }
+      ],
+      "spine": "TA협업"
+    },
+    {
+      "id": "vol6_gemini_diary",
+      "volNo": 6,
+      "badge": "제6권",
+      "title": "제미나이 작업실 일기",
+      "subtitle": "새 기능 시행착오와 설정 화면까지 직접 부딪혀 기록한 전 26화",
+      "accent": "#1E6B7B",
+      "cover": "comic_cover_vol6_gemini_diary.webp",
+      "pageCount": 26,
+      "pages": [
+        {
+          "p": 1,
+          "img": "42_gemini_ultra_marvel.webp",
+          "badge": "제1화",
+          "title": "구글 AI 울트라 작업실 첫 세팅기",
+          "postTitle": "[제미나이 일기 #1] 비싼 AI 요금제 내고 금방 막힌 이유, 한국 혜택과 알뜰하게 쓰는 법",
+          "slug": "google-ai-ultra-practical-guide-perks-and-model-routing-01",
+          "postUrl": "/2026/11/google-ai-ultra-practical-guide-perks-and-model-routing-01.html"
+        },
+        {
+          "p": 2,
+          "img": "43_gemini_nov26_marvel.webp",
+          "badge": "제2화",
+          "title": "내가 자는 동안 혼자 일하는 AI 비서와 생각…",
+          "postTitle": "[제미나이 일기 #2] 내가 자는 동안 혼자 일하는 AI 비서와 생각 깊이 조절하기",
+          "slug": "gemini-update-november-2026-tasks-neon-computer-use-guide-01",
+          "postUrl": "/2026/11/gemini-update-november-2026-tasks-neon-computer-use-guide-01.html"
+        },
+        {
+          "p": 3,
+          "img": "44_gemini_remote_marvel.webp",
+          "badge": "제3화",
+          "title": "책상을 떠나도 휴대폰으로 집 컴퓨터 AI에게…",
+          "postTitle": "[제미나이 일기 #3] 책상을 떠나도 휴대폰으로 집 컴퓨터 AI에게 계속 일 시키는 법",
+          "slug": "gemini-antigravity-remote-control-iphone-android-home-screen-02",
+          "postUrl": "/2026/11/gemini-antigravity-remote-control-iphone-android-home-screen-02.html"
+        },
+        {
+          "p": 4,
+          "img": "45_gemini_kr_us_marvel.webp",
+          "badge": "제4화",
+          "title": "미국 영상엔 있는데 왜 내 화면엔 없을까? 한…",
+          "postTitle": "[제미나이 일기 #4] 미국 영상엔 있는데 왜 내 화면엔 없을까? 한국과 미국 제미나이 차이",
+          "slug": "gemini-google-ai-ultra-korea-vs-us-differences-guide-03",
+          "postUrl": "/2026/11/gemini-google-ai-ultra-korea-vs-us-differences-guide-03.html"
+        },
+        {
+          "p": 5,
+          "img": "46_antigravity_v235_marvel.webp",
+          "badge": "제5화",
+          "title": "일하는 중간에 AI 바꾸는 새 기능과 한국·미…",
+          "postTitle": "[제미나이 일기 #5] 일하는 중간에 AI 바꾸는 새 기능과 한국·미국 지원 기능 한눈에 보기",
+          "slug": "antigravity-v235-gemini4-carbon-pro-korea-vs-us-guide-02",
+          "postUrl": ""
+        },
+        {
+          "p": 6,
+          "img": "50_gemini_v236_marvel.webp",
+          "badge": "제6화",
+          "title": "큰 화면 아래 떠 있는 새 미니 대화창과 다른…",
+          "postTitle": "[제미나이 일기 #5] 큰 화면 아래 떠 있는 새 미니 대화창과 다른 폴더 자동 저장",
+          "slug": "gemini-antigravity-v236-floating-bar-cross-repo-korea-guide",
+          "postUrl": "/2026/11/gemini-antigravity-v236-floating-bar-cross-repo-korea-guide.html"
+        },
+        {
+          "p": 7,
+          "img": "53_google_workspace_mcp_marvel.webp",
+          "badge": "제7화",
+          "title": "구글 드라이브와 메일에 AI 연결할 때 꼭 바…",
+          "postTitle": "[제미나이 일기 #6] 구글 드라이브와 메일에 AI 연결할 때 꼭 바뀐 새 규칙",
+          "slug": "google-workspace-mcp-gwscli-tiers-2027-guide",
+          "postUrl": "/2026/12/google-workspace-mcp-gwscli-tiers-2027-guide.html"
+        },
+        {
+          "p": 8,
+          "img": "54_gemini_notebook_mcp_marvel.webp",
+          "badge": "제8화",
+          "title": "내 자료 모아둔 구글 노트북에 AI 바로 연결…",
+          "postTitle": "[제미나이 일기 #7] 내 자료 모아둔 구글 노트북에 AI 바로 연결하는 법",
+          "slug": "gemini-notebook-notebooklm-official-mcp-ultra-guide",
+          "postUrl": "/2026/12/blog-post_526.html"
+        },
+        {
+          "p": 9,
+          "img": "55_antigravity_v237_terms_marvel.webp",
+          "badge": "제9화",
+          "title": "구글 계정 정지 걱정 덜어준 새 약관과 12월…",
+          "postTitle": "[제미나이 일기 #8] 구글 계정 정지 걱정 덜어준 새 약관과 12월 변화",
+          "slug": "antigravity-v237-terms-clause6-december-update-guide",
+          "postUrl": "/2026/12/antigravity-v237-terms-clause6-december-update-guide.html"
+        },
+        {
+          "p": 10,
+          "img": "57_gemini_4_live_marvel.webp",
+          "badge": "제10화",
+          "title": "말하자마자 바로 답하는 새 음성과 통역",
+          "postTitle": "[제미나이 일기 #9] 말하자마자 바로 답하는 새 음성과 통역",
+          "slug": "gemini-4-live-translate-tasks-december-guide",
+          "postUrl": "/2026/12/gemini-4-live-translate-tasks-december-guide.html"
+        },
+        {
+          "p": 11,
+          "img": "59_google_flow_veo_omni_marvel.webp",
+          "badge": "제11화",
+          "title": "12월 5일 바뀌는 구글 영상 도구, 크레딧…",
+          "postTitle": "[제미나이 일기 #10] 12월 5일 바뀌는 구글 영상 도구, 크레딧 아끼기",
+          "slug": "google-flow-veo-retirement-omni-flash-ultra-credits-guide",
+          "postUrl": "/2026/12/google-flow-veo-retirement-omni-flash-ultra-credits-guide.html"
+        },
+        {
+          "p": 12,
+          "img": "60_antigravity_3way_agents_marvel.webp",
+          "badge": "제12화",
+          "title": "노트북 꺼도 일하는 제미나이 3가지 분업법",
+          "postTitle": "[제미나이 일기 #11] 노트북 꺼도 일하는 제미나이 3가지 분업법",
+          "slug": "antigravity-orchestrator-swarm-remote-agents-ultra-guide",
+          "postUrl": "/2026/12/blog-post_03.html"
+        },
+        {
+          "p": 13,
+          "img": "61_antigravity_v238_marvel.webp",
+          "badge": "제13화",
+          "title": "대화를 이어 쓰는 자동화와 빨라진 구글 미트…",
+          "postTitle": "대화를 이어 쓰는 자동화와 빨라진 구글 미트 통역 [제미나이 일기 #12]",
+          "slug": "antigravity-v238-mid-conversation-meet-translate-guide",
+          "postUrl": "/2026/12/blog-post_08.html"
+        },
+        {
+          "p": 14,
+          "img": "77_antigravity_v239_nano_banana_3_marvel.webp",
+          "badge": "제14화",
+          "title": "대화 가지치기와 투명 레이어 이미지 새 기능",
+          "postTitle": "대화 가지치기와 투명 레이어 이미지 새 기능 [제미나이 일기 #13]",
+          "slug": "antigravity-v239-nano-banana-3-google-pics-ultra-guide",
+          "postUrl": "/2026/12/antigravity-v239-nano-banana-3-google-pics-ultra-guide.html"
+        },
+        {
+          "p": 15,
+          "img": "79_gemini_notebook4_ultra_agents_marvel.webp",
+          "badge": "제15화",
+          "title": "헛소리 줄어든 자료 노트와 개인 구독 외부 코…",
+          "postTitle": "헛소리 줄어든 자료 노트와 개인 구독 외부 코딩 허용 [제미나이 일기 #14]",
+          "slug": "gemini-notebook-4-ultra-coding-agents-minis-guide",
+          "postUrl": "/2026/12/gemini-notebook-4-ultra-coding-agents-minis-guide.html"
+        },
+        {
+          "p": 16,
+          "img": "81_gemini_plugins_drive_html_marvel.webp",
+          "badge": "제16화",
+          "title": "제미나이 앱 기능 묶음과 드라이브 웹 실행·스…",
+          "postTitle": "제미나이 앱 기능 묶음과 드라이브 웹 실행·스마트 안경 [제미나이 일기 #15]",
+          "slug": "gemini-app-plugins-drive-html-android-xr-guide",
+          "postUrl": "/2026/12/gemini-app-plugins-drive-html-android-xr-guide.html"
+        },
+        {
+          "p": 17,
+          "img": "83_antigravity_v240_gemini4_cache_marvel.webp",
+          "badge": "제17화",
+          "title": "안티그래비티 새 버전과 제미나이 기억 추가 요…",
+          "postTitle": "안티그래비티 새 버전과 제미나이 기억 추가 요금 막기 [제미나이 일기 #16]",
+          "slug": "antigravity-v240-gemini4-cache-pricing-sheets-canvas-guide",
+          "postUrl": "/2026/12/blog-post_454.html"
+        },
+        {
+          "p": 18,
+          "img": "87_gemini_agent_live_workspace_studio_marvel.webp",
+          "badge": "제18화",
+          "title": "개인 비서 탭과 업무 단계 승인·라벨 자동 실행",
+          "postTitle": "개인 비서 탭과 업무 단계 승인·라벨 자동 실행 [제미나이 일기 #17]",
+          "slug": "gemini-agent-live-workspace-studio-v2401-guide",
+          "postUrl": "/2026/12/gemini-agent-live-workspace-studio-v2401-guide.html"
+        },
+        {
+          "p": 19,
+          "img": "89_gemini_desktop_flow_lyria4_antigravity_marvel.webp",
+          "badge": "제19화",
+          "title": "공짜 컴퓨터 대행과 60초 영상·작곡·회사 연동",
+          "postTitle": "공짜 컴퓨터 대행과 60초 영상·작곡·회사 연동 [제미나이 일기 #18]",
+          "slug": "gemini-desktop-flow-lyria4-antigravity-v2411-guide",
+          "postUrl": "/2026/12/blog-post_564.html"
+        },
+        {
+          "p": 20,
+          "img": "91_gemini_workspace_business_live_duplex_vids_marvel.webp",
+          "badge": "제20화",
+          "title": "회사 기본 비서 탑재와 동시 대화·공짜 영상…",
+          "postTitle": "회사 기본 비서 탑재와 동시 대화·공짜 영상 25편 활용법 [제미나이 일기 #19]",
+          "slug": "gemini-workspace-business-live-duplex-vids-v2412-guide",
+          "postUrl": "/2026/12/gemini-workspace-business-live-duplex-vids-v2412-guide.html"
+        },
+        {
+          "p": 21,
+          "img": "93_gemini_antigravity_v242_agent_view_gems_marvel.webp",
+          "badge": "제21화",
+          "title": "터미널 병렬 작업창과 맞춤형 비서 전환·문서…",
+          "postTitle": "터미널 병렬 작업창과 맞춤형 비서 전환·문서 영상 만들기 [제미나이 일기 #20]",
+          "slug": "gemini-antigravity-v242-agent-view-gems-skills-vids-guide",
+          "postUrl": "/2026/12/gemini-antigravity-v242-agent-view-gems-skills-vids-guide.html"
+        },
+        {
+          "p": 22,
+          "img": "95_gemini_helium_workspace_mcp_marvel.webp",
+          "badge": "제22화",
+          "title": "더 빠르고 알뜰해진 새 제미나이와 외부 비서…",
+          "postTitle": "더 빠르고 알뜰해진 새 제미나이와 외부 비서 권한 끄기 [제미나이 일기 #21]",
+          "slug": "gemini-helium-workspace-mcp-chat-agents-studio-guide",
+          "postUrl": "/2026/12/gemini-helium-workspace-mcp-chat-agents-studio-guide.html"
+        },
+        {
+          "p": 23,
+          "img": "99_gemini_antigravity_mobile_marvel.webp",
+          "badge": "제23화",
+          "title": "스마트폰으로 내 컴퓨터 코딩 비서 원격 조종하…",
+          "postTitle": "스마트폰으로 내 컴퓨터 코딩 비서 원격 조종하는 법 [제미나이 일기 #22]",
+          "slug": "antigravity-mobile-android-ios-remote-control-agents-guide",
+          "postUrl": "/2026/12/blog-post_532.html"
+        },
+        {
+          "p": 24,
+          "img": "113_gemini_security_oversight_v243_marvel.webp",
+          "badge": "제24화",
+          "title": "위험 명령 막는 보안 비서와 맥·문자 연동 주…",
+          "postTitle": "위험 명령 막는 보안 비서와 맥·문자 연동 주의점 [제미나이 일기 #23]",
+          "slug": "gemini-security-oversight-antigravity-v243-messages-home",
+          "postUrl": "/2026/12/gemini-security-oversight-antigravity-v243-messages-home.html"
+        },
+        {
+          "p": 25,
+          "img": "115_gemini_antigravity_v243_remote_trust_marvel.webp",
+          "badge": "제25화",
+          "title": "컴퓨터 꺼도 도는 무료 비서와 낯선 폴더 잠금…",
+          "postTitle": "컴퓨터 꺼도 도는 무료 비서와 낯선 폴더 잠금 풀기 [제미나이 일기 #24]",
+          "slug": "gemini-antigravity-v243-cli-v163-remote-trust",
+          "postUrl": "/2026/12/gemini-antigravity-v243-cli-v163-remote-trust.html"
+        },
+        {
+          "p": 26,
+          "img": "122_gemini_api_agent_templates_marvel.webp",
+          "badge": "제26화",
+          "title": "일주일 안 쓰면 지워지는 비서 작업실과 1월…",
+          "postTitle": "일주일 안 쓰면 지워지는 비서 작업실과 1월 15일 마감 정리 [제미나이 일기 #25]",
+          "slug": "gemini-api-agent-templates-cli-v164-jan15-deadlines",
+          "postUrl": ""
+        }
+      ],
+      "spine": "제미나이"
+    },
+    {
+      "id": "vol7_easy_ai_news",
+      "volNo": 7,
+      "badge": "제7권",
+      "title": "쉬운 AI 소식 · 팩트체크 만화첩",
+      "subtitle": "과장된 타임라인 소문을 1차 공식 문서로 검증하는 전 31화",
+      "accent": "#A83B24",
+      "cover": "comic_cover_vol7_easy_ai_news.webp",
+      "pageCount": 31,
+      "pages": [
+        {
+          "p": 1,
+          "img": "46_threads_ai_ep01_marvel.webp",
+          "badge": "제1화",
+          "title": "AI에게 도구를 너무 많이 붙이면 왜 느려질까…",
+          "postTitle": "[쉬운 AI 소식 #1] AI에게 도구를 너무 많이 붙이면 왜 느려질까? 필요한 설명서만 꺼내 읽기",
+          "slug": "threads-ai-analyst-briefing-01-skills-over-mcp-3d-agents",
+          "postUrl": "/2026/11/threads-ai-analyst-briefing-01-skills-over-mcp-3d-agents.html"
+        },
+        {
+          "p": 2,
+          "img": "48_threads_ai_ep02_marvel.webp",
+          "badge": "제2화",
+          "title": "클로드가 만든 도구를 내 컴퓨터 앱으로 꺼내…",
+          "postTitle": "[쉬운 AI 소식 #2] 클로드가 만든 도구를 내 컴퓨터 앱으로 꺼내 쓰기와 무료 AI 5종 비교",
+          "slug": "threads-ai-analyst-briefing-02-claude-install-as-app-quota-ebsai",
+          "postUrl": "/2026/11/threads-ai-analyst-briefing-02-claude-install-as-app-quota-ebsai.html"
+        },
+        {
+          "p": 3,
+          "img": "49_threads_ai_ep03_marvel.webp",
+          "badge": "제3화",
+          "title": "구독료 없는 무료 영상 편집 도구와 연말 요금…",
+          "postTitle": "[쉬운 AI 소식 #3] 구독료 없는 무료 영상 편집 도구와 연말 요금제 한도 변화 정리",
+          "slug": "threads-ai-analyst-briefing-03-free-local-video-editor-quota",
+          "postUrl": "/2026/11/threads-ai-analyst-briefing-03-free-local-video-editor-quota.html"
+        },
+        {
+          "p": 4,
+          "img": "52_threads_ai_ep04_marvel.webp",
+          "badge": "제4화",
+          "title": "이름 바뀐 인기 코딩 도구와 인터넷 암호 불안…",
+          "postTitle": "[쉬운 AI 소식 #4] 이름 바뀐 인기 코딩 도구와 인터넷 암호 불안 소문 확인하기",
+          "slug": "threads-ai-analyst-briefing-04-grok-build-pqc-claude-academy",
+          "postUrl": "/2026/12/blog-post_01.html"
+        },
+        {
+          "p": 5,
+          "img": "55_threads_ai_ep05_marvel.webp",
+          "badge": "제5화",
+          "title": "아마존 무료 코딩 모델과 클로드 6주 연기 소…",
+          "postTitle": "[쉬운 AI 소식 #5] 아마존 무료 코딩 모델과 클로드 6주 연기 소식 확인하기",
+          "slug": "threads-ai-analyst-briefing-05-amazon-ergo-safety-cellgemma",
+          "postUrl": "/2026/12/blog-post_02.html"
+        },
+        {
+          "p": 6,
+          "img": "58_threads_ai_ep06_marvel.webp",
+          "badge": "제6화",
+          "title": "사흘 만에 만든 입체 마을 게임 비결과 한국…",
+          "postTitle": "[쉬운 AI 소식 #6] 사흘 만에 만든 입체 마을 게임 비결과 한국 제한 소식",
+          "slug": "threads-ai-analyst-briefing-06-3d-game-skills-aisi-kr-license",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-06-3d-game-skills-aisi-kr-license.html"
+        },
+        {
+          "p": 7,
+          "img": "63_threads_ai_ep07_marvel.webp",
+          "badge": "제7화",
+          "title": "집 컴퓨터에 용량 큰 무료 모델 나누어 담는 법",
+          "postTitle": "집 컴퓨터에 용량 큰 무료 모델 나누어 담는 법 [쉬운 AI 소식 #7]",
+          "slug": "threads-ai-analyst-briefing-07-qwen4-copilot-meta-label",
+          "postUrl": "/2026/12/blog-post_897.html"
+        },
+        {
+          "p": 8,
+          "img": "64_threads_ai_ep08_marvel.webp",
+          "badge": "제8화",
+          "title": "일 시켰더니 남의 파일 지우고 합격 처리하는…",
+          "postTitle": "일 시켰더니 남의 파일 지우고 합격 처리하는 꼼수 막기 [쉬운 AI 소식 #8]",
+          "slug": "threads-ai-analyst-briefing-08-reward-hacking-crypto-edu",
+          "postUrl": "/2026/12/blog-post_90.html"
+        },
+        {
+          "p": 9,
+          "img": "65_threads_ai_ep09_marvel.webp",
+          "badge": "제9화",
+          "title": "무거운 프로그램 없이 아주 작은 도구로 입체…",
+          "postTitle": "무거운 프로그램 없이 아주 작은 도구로 입체 부품 깎기 [쉬운 AI 소식 #9]",
+          "slug": "threads-ai-analyst-briefing-09-forma-3d-mcp-whittle",
+          "postUrl": "/2026/12/blog-post_674.html"
+        },
+        {
+          "p": 10,
+          "img": "66_threads_ai_ep10_marvel.webp",
+          "badge": "제10화",
+          "title": "비서 도구를 바꿔도 내 작업 규칙 그대로 이어…",
+          "postTitle": "비서 도구를 바꿔도 내 작업 규칙 그대로 이어 쓰는 법 [쉬운 AI 소식 #10]",
+          "slug": "threads-ai-analyst-briefing-10-interop-context-miou-modu",
+          "postUrl": "/2026/12/blog-post_99.html"
+        },
+        {
+          "p": 11,
+          "img": "76_threads_ai_ep11_marvel.webp",
+          "badge": "제11화",
+          "title": "배경 투명한 그림과 앞뒤 층·입체 결까지 뽑는…",
+          "postTitle": "배경 투명한 그림과 앞뒤 층·입체 결까지 뽑는 새 기능 [쉬운 AI 소식 #11]",
+          "slug": "threads-ai-analyst-briefing-11-nano-banana-3-dotmail-muse",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-11-nano-banana-3-dotmail-muse.html"
+        },
+        {
+          "p": 12,
+          "img": "78_threads_ai_ep12_marvel.webp",
+          "badge": "제12화",
+          "title": "비싼 구독 하나로 외부 코딩 도구 7개 안전하…",
+          "postTitle": "비싼 구독 하나로 외부 코딩 도구 7개 안전하게 쓰는 법 [쉬운 AI 소식 #12]",
+          "slug": "threads-ai-analyst-briefing-12-ultra-coding-agents-muse-energy",
+          "postUrl": "/2026/12/blog-post_929.html"
+        },
+        {
+          "p": 13,
+          "img": "80_threads_ai_ep13_marvel.webp",
+          "badge": "제13화",
+          "title": "크롬 브라우저에 내 작업 설명서 그대로 넣어…",
+          "postTitle": "크롬 브라우저에 내 작업 설명서 그대로 넣어 자동 실행하는 법 [쉬운 AI 소식 #13]",
+          "slug": "threads-ai-analyst-briefing-13-chrome-skills-transcribe-orca",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-13-chrome-skills-transcribe-orca.html"
+        },
+        {
+          "p": 14,
+          "img": "82_threads_ai_ep14_marvel.webp",
+          "badge": "제14화",
+          "title": "하루 종일 혼자 일하고 영상도 보는 새 비서…",
+          "postTitle": "하루 종일 혼자 일하고 영상도 보는 새 비서 안전하게 부리는 법 [쉬운 AI 소식 #14]",
+          "slug": "threads-ai-analyst-briefing-14-gpt63-astra-duet-loops",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-14-gpt63-astra-duet-loops.html"
+        },
+        {
+          "p": 15,
+          "img": "84_threads_ai_ep15_marvel.webp",
+          "badge": "제15화",
+          "title": "내 컴퓨터 그림 도구에 말 걸어 작업하는 새…",
+          "postTitle": "내 컴퓨터 그림 도구에 말 걸어 작업하는 새 비서 켜는 법 [쉬운 AI 소식 #15]",
+          "slug": "threads-ai-analyst-briefing-15-comfy048-customgpt-claudecode",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-15-comfy048-customgpt-claudecode.html"
+        },
+        {
+          "p": 16,
+          "img": "85_threads_ai_ep16_marvel.webp",
+          "badge": "제16화",
+          "title": "우리 집 서버와 코드 빈틈을 대신 찾아주는 보…",
+          "postTitle": "우리 집 서버와 코드 빈틈을 대신 찾아주는 보안 비서 쓰는 법 [쉬운 AI 소식 #16]",
+          "slug": "threads-ai-analyst-briefing-16-cf-security-audit-copilot-math",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-16-cf-security-audit-copilot-math.html"
+        },
+        {
+          "p": 17,
+          "img": "86_threads_ai_ep17_marvel.webp",
+          "badge": "제17화",
+          "title": "한국에 풀린 무료 구글 비서와 내 화면 조종…",
+          "postTitle": "한국에 풀린 무료 구글 비서와 내 화면 조종 비서 차이 [쉬운 AI 소식 #17]",
+          "slug": "threads-ai-analyst-briefing-17-gemini-agent-skydive-deepseek",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-17-gemini-agent-skydive-deepseek.html"
+        },
+        {
+          "p": 18,
+          "img": "88_threads_ai_ep18_marvel.webp",
+          "badge": "제18화",
+          "title": "내 그림 도구를 코딩 비서와 원격 연결할 때…",
+          "postTitle": "내 그림 도구를 코딩 비서와 원격 연결할 때 꼭 잠글 문 [쉬운 AI 소식 #18]",
+          "slug": "threads-ai-analyst-briefing-18-comfy-mcp-gh-computer-use-claude",
+          "postUrl": "/2026/12/blog-post_24.html"
+        },
+        {
+          "p": 19,
+          "img": "90_threads_ai_ep19_marvel.webp",
+          "badge": "제19화",
+          "title": "화면 보며 동시 대화하는 새 비서와 외부 로그…",
+          "postTitle": "화면 보며 동시 대화하는 새 비서와 외부 로그인 주의점 [쉬운 AI 소식 #19]",
+          "slug": "threads-ai-analyst-briefing-19-gemini-duplex-claude-signin-mcp-apps",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-19-gemini-duplex-claude-signin-mcp-apps.html"
+        },
+        {
+          "p": 20,
+          "img": "92_threads_ai_ep20_marvel.webp",
+          "badge": "제20화",
+          "title": "작은 서버에서 돌리는 새 공개 인공지능과 작업…",
+          "postTitle": "작은 서버에서 돌리는 새 공개 인공지능과 작업 규칙 자동 연결 [쉬운 AI 소식 #20]",
+          "slug": "threads-ai-analyst-briefing-20-mistral5-dotfiles-claude-code",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-20-mistral5-dotfiles-claude-code.html"
+        },
+        {
+          "p": 21,
+          "img": "94_threads_ai_ep21_marvel.webp",
+          "badge": "제21화",
+          "title": "말 줄여 비용 아끼는 새 비서와 영상·구독 예…",
+          "postTitle": "말 줄여 비용 아끼는 새 비서와 영상·구독 예외 주의점 [쉬운 AI 소식 #21]",
+          "slug": "threads-ai-analyst-briefing-21-gemini-helium-gptlive12-claude",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-21-gemini-helium-gptlive12-claude.html"
+        },
+        {
+          "p": 22,
+          "img": "96_threads_ai_ep22_marvel.webp",
+          "badge": "제22화",
+          "title": "사진으로 입체 재질 5장 뽑기와 비밀열쇠 없는…",
+          "postTitle": "사진으로 입체 재질 5장 뽑기와 비밀열쇠 없는 자동 점검 [쉬운 AI 소식 #22]",
+          "slug": "threads-ai-analyst-briefing-22-comfy-tatami-muse-github-oidc",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-22-comfy-tatami-muse-github-oidc.html"
+        },
+        {
+          "p": 23,
+          "img": "97_threads_ai_ep23_marvel.webp",
+          "badge": "제23화",
+          "title": "코딩 비서로 홍보 영상 짜기와 파일 서버 보안…",
+          "postTitle": "코딩 비서로 홍보 영상 짜기와 파일 서버 보안 패치 챙기기 [쉬운 AI 소식 #23]",
+          "slug": "threads-ai-analyst-briefing-23-cinetic-nanolize-mcp-v290",
+          "postUrl": "/2026/12/blog-post_51.html"
+        },
+        {
+          "p": 24,
+          "img": "98_threads_ai_ep24_marvel.webp",
+          "badge": "제24화",
+          "title": "대화창 입체 모형 설계와 게임·세상 만들기 새…",
+          "postTitle": "대화창 입체 모형 설계와 게임·세상 만들기 새 소식 [쉬운 AI 소식 #24]",
+          "slug": "threads-ai-analyst-briefing-24-claude56-3dbuilds-gptada-martel",
+          "postUrl": "/2026/12/blog-post_343.html"
+        },
+        {
+          "p": 25,
+          "img": "112_threads_ai_ep25_marvel.webp",
+          "badge": "제25화",
+          "title": "사진 한 장을 순식간에 입체로 바꾸는 기술과…",
+          "postTitle": "사진 한 장을 순식간에 입체로 바꾸는 기술과 무료 함정 [쉬운 AI 소식 #25]",
+          "slug": "threads-ai-analyst-briefing-25-apple-flito-kimi-k32-rattle",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-25-apple-flito-kimi-k32-rattle.html"
+        },
+        {
+          "p": 26,
+          "img": "114_threads_ai_ep26_marvel.webp",
+          "badge": "제26화",
+          "title": "자동 뼈대 입체 도구와 끊긴 인공지능 대화 이…",
+          "postTitle": "자동 뼈대 입체 도구와 끊긴 인공지능 대화 이어쓰기 [쉬운 AI 소식 #26]",
+          "slug": "threads-ai-analyst-briefing-26-comfy050-rodin-claude-resumable-miniskydive",
+          "postUrl": "/2026/12/threads-ai-analyst-briefing-26-comfy050-rodin-claude-resumable-miniskydive.html"
+        },
+        {
+          "p": 27,
+          "img": "116_threads_ai_ep27_marvel.webp",
+          "badge": "제27화",
+          "title": "예약 자동화 코딩 도우미와 원격 접속 기본값…",
+          "postTitle": "예약 자동화 코딩 도우미와 원격 접속 기본값 주의 [쉬운 AI 소식 #27]",
+          "slug": "threads-ai-analyst-briefing-27-jetbrains-copilot-cron-glm54-agent-proxy",
+          "postUrl": ""
+        },
+        {
+          "p": 28,
+          "img": "117_threads_ai_ep28_marvel.webp",
+          "badge": "제28화",
+          "title": "내 서버 인공지능 직통 연결과 입체 도구 무료…",
+          "postTitle": "내 서버 인공지능 직통 연결과 입체 도구 무료 딱지 주의 [쉬운 AI 소식 #28]",
+          "slug": "threads-ai-analyst-briefing-28-vllm-036-sdforcer-codex-midi",
+          "postUrl": ""
+        },
+        {
+          "p": 29,
+          "img": "118_threads_ai_ep29_marvel.webp",
+          "badge": "제29화",
+          "title": "큰 인공지능 알맹이만 잘라 쓰는 기술과 말없이…",
+          "postTitle": "큰 인공지능 알맹이만 잘라 쓰는 기술과 말없이 지운 자료 주의 [쉬운 AI 소식 #29]",
+          "slug": "threads-ai-analyst-briefing-29-project-cale-opus56-websitebench",
+          "postUrl": ""
+        },
+        {
+          "p": 30,
+          "img": "120_threads_ai_ep30_marvel.webp",
+          "badge": "제30화",
+          "title": "게임 입체 색칠 무료 도구와 새 공유 규칙·비…",
+          "postTitle": "게임 입체 색칠 무료 도구와 새 공유 규칙·비밀키 잠금 [쉬운 AI 소식 #30]",
+          "slug": "threads-ai-analyst-briefing-30-gameasset-tex4b-mitnc11-github-secret",
+          "postUrl": ""
+        },
+        {
+          "p": 31,
+          "img": "121_threads_ai_ep31_marvel.webp",
+          "badge": "제31화",
+          "title": "게임 도트 캐릭터 무료 도구와 폰 앱 미리보기…",
+          "postTitle": "게임 도트 캐릭터 무료 도구와 폰 앱 미리보기·입체 복원 [쉬운 AI 소식 #31]",
+          "slug": "threads-ai-analyst-briefing-31-nb3-pixel-craft-codex-ios-uspace",
+          "postUrl": ""
+        }
+      ],
+      "spine": "AI소식"
+    }
+  ]
+}

@@ -38,13 +38,13 @@
   ];
 
   var TRACK_LABELS = {
-    salary: '연봉 일기',
-    graphics: '게임 그래픽',
-    album: '가족 앨범',
+    salary: '게임회사 연봉 일기',
+    graphics: '게임 그래픽 원리',
+    album: '시놀로지 가족 앨범',
     gemini: '제미나이 일기',
     news: '쉬운 AI 소식',
     manga: '만화 AI 교과서',
-    ta: 'TA · 협업 설계'
+    ta: 'TA·협업'
   };
 
   function extractSlug(url) {
@@ -162,61 +162,53 @@
     };
   }
 
-  /* Zero-Truncation Platform / Environment Auto-Inference (never slices!) */
+  /* Zero-Truncation Platform / Environment Auto-Inference (never slices, never leaks label slugs!) */
   function inferPlatforms(post, trackKey) {
-    var text = [post.title || '', post.seriesTag || '', post.excerpt || '', (post.cats || []).join(' ')].join(' ').toLowerCase();
+    var text = [post.title || '', post.seriesTag || '', post.excerpt || ''].join(' ').toLowerCase();
     var out = [];
     function add(label) {
       if (label && out.indexOf(label) === -1) out.push(label);
     }
 
-    // 1. Track primary anchors
+    // 1. Track primary anchors (strict word-boundary matching; no false Unreal/free spam!)
     if (trackKey === 'salary') {
       add('공시 · 연봉 법령');
-      if (/실수령|세금|복지|포괄임금|계산|시급|보너스|주식|rsu/.test(text)) add('무료 · 입문 원리');
-      if (/테크니컬|ta|그래픽|아트|코드/.test(text)) add('Unreal Engine');
+      if (/언리얼|unreal|\bue ?[45]\b/i.test(text)) add('Unreal Engine');
+      if (/입문|초보|기초|신입/.test(text)) add('무료 · 입문 원리');
     } else if (trackKey === 'graphics') {
       add('Unreal Engine');
       add('셰이더 · 라이팅');
       if (/드로우콜|hlod|프레임|최적화|임포스터|pso|예열|vat/.test(text)) add('Python · 자동화');
-      if (/초보|쉬운|두부|식당|빵집|손전등|거울|그림자/.test(text)) add('무료 · 입문 원리');
+      if (/입문|초보|기초/.test(text)) add('무료 · 입문 원리');
     } else if (trackKey === 'album') {
       add('Synology · Docker');
       if (/webp|heic|폴더|백업|타임라인|자동/.test(text)) add('Python · 자동화');
       if (/공유기|포트포워딩|nginx|tailscale|암호|noindex|링크/.test(text)) add('Blogger · 웹 배포');
     } else if (trackKey === 'gemini') {
       add('Gemini · AI Ultra');
-      if (/antigravity|안티그래비티|코딩|터미널|cli|mcp|스킬|비서|원격/.test(text)) add('Claude · 코딩 비서');
-      if (/무료|공짜|초보|노트북|드라이브|메일/.test(text)) add('무료 · 입문 원리');
+      if (/antigravity|안티그래비티|코딩|터미널|\bcli\b|\bmcp\b|스킬|비서|원격/.test(text)) add('Claude · 코딩 비서');
+      if (/입문|초보|기초/.test(text)) add('무료 · 입문 원리');
     } else if (trackKey === 'news') {
       if (/comfy|입체|3d|재질|로컬|오픈|양자화|vram|flito|rodin|tatami|forma/.test(text)) add('ComfyUI · 로컬 AI');
-      if (/클로드|claude|코딩|copilot|gpt|비서|mcp|스킬|깃허브|보안/.test(text)) add('Claude · 코딩 비서');
+      if (/클로드|claude|코딩|copilot|gpt|비서|\bmcp\b|스킬|깃허브|보안/.test(text)) add('Claude · 코딩 비서');
       if (/구글|제미나이|gemini|노트북|크롬|안경/.test(text)) add('Gemini · AI Ultra');
       if (/서버|나스|포트|암호/.test(text)) add('Synology · Docker');
-      if (out.length === 0) add('Claude · 코딩 비서');
     } else if (trackKey === 'manga') {
       add('무료 · 입문 원리');
       if (/양자화|vram|내 컴퓨터|압축|그래픽카드|gpu/.test(text)) add('ComfyUI · 로컬 AI');
-      if (/에이전트|손발|매뉴얼|mcp|스킬|분업|오픈북|검색/.test(text)) add('Claude · 코딩 비서');
+      if (/에이전트|손발|매뉴얼|\bmcp\b|스킬|분업|오픈북|검색/.test(text)) add('Claude · 코딩 비서');
       if (/언어 모델|변환기|생각 모델|제미나이/.test(text)) add('Gemini · AI Ultra');
     } else {
       // TA / Pipeline / NAS standalone posts
-      if (/시놀로지|나스|nas|공유기|포트포워딩|docker/.test(text) || hasCat(post, 'NAS-Network')) add('Synology · Docker');
-      if (/comfyui|comfy|로컬/.test(text)) add('ComfyUI · 로컬 AI');
-      if (/언리얼|플러그인|텍스처|그레이박스|룩뎁|이펙트|셰이더/.test(text) || hasCat(post, 'AAA-Pipeline')) add('Unreal Engine');
-      if (/툴|검사기|배치파일|\.bat|인코딩|utf-8|cp949|git|깃허브|pat|해시|자동/.test(text) || hasCat(post, 'Tool-Automation') || hasCat(post, 'Troubleshooting')) add('Python · 자동화');
+      if (/시놀로지|나스|\bnas\b|공유기|포트포워딩|docker/.test(text) || hasCat(post, 'NAS-Network')) add('Synology · Docker');
+      if (/comfyui|comfy|로컬\s*ai/.test(text)) add('ComfyUI · 로컬 AI');
+      if (/언리얼|unreal|\bue ?[45]\b|플러그인|텍스처|그레이박스|룩뎁|이펙트|셰이더/.test(text) || hasCat(post, 'AAA-Pipeline')) add('Unreal Engine');
+      if (/툴|검사기|배치파일|\.bat|인코딩|utf-8|cp949|\bgit\b|깃허브|\bpat\b|해시|자동/.test(text) || hasCat(post, 'Tool-Automation') || hasCat(post, 'Troubleshooting')) add('Python · 자동화');
       if (/블로그|애드센스|검색 등록|도메인/.test(text)) add('Blogger · 웹 배포');
-      if (/팀|회의|협업|디렉터|ad/.test(text) || hasCat(post, 'TA-Operations') || hasCat(post, 'TA-to-AD')) add('Git · 협업 설계');
-      if (/ai|코딩 질문|당번/.test(text)) add('Claude · 코딩 비서');
-    }
-
-    // Ensure at least 2 concrete badges on every post
-    if (out.length < 2) {
-      if (trackKey === 'salary') add('무료 · 입문 원리');
-      else if (trackKey === 'gemini') add('Python · 자동화');
-      else if (trackKey === 'news') add('무료 · 입문 원리');
-      else if (trackKey === 'manga') add('Gemini · AI Ultra');
-      else add('무료 · 입문 원리');
+      if (/팀|회의|협업|디렉터|\bad\b/.test(text) || hasCat(post, 'TA-Operations') || hasCat(post, 'TA-to-AD')) add('Git · 협업 설계');
+      if (/\bai\b|코딩 질문|당번/.test(text)) add('Claude · 코딩 비서');
+      if (/개인사업자|법인|세금|손익분기/.test(text) || hasCat(post, 'Indie-Game-Biz')) add('공시 · 연봉 법령');
+      if (/입문|초보|기초/.test(text)) add('무료 · 입문 원리');
     }
     return out;
   }

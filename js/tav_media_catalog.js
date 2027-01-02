@@ -920,13 +920,15 @@
     return genres;
   }
 
+  var TPL_PITCH_RE = /선입견 없이 몰입하게 만드는 작품입니다\.$/;
+
   function renderMediaWorkCard(work, opts) {
     opts = opts || {};
     var acts = getVerifiedActions(work, opts.myPlats);
     var primaryLink = acts[0] || resolvePlatformLink(work, '');
     var headLeft = opts.roleLabel
-      ? '<span class="disc-role-pill"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(opts.roleLabel + ' · ' + work.typeLabel) + '</span>'
-      : '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(work.typeLabel + ' · ' + work.fameLabel) + '</span>';
+      ? '<span class="disc-role-pill"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(opts.roleLabel + ' \u00b7 ' + work.typeLabel) + '</span>'
+      : '<span class="kn-card__badge"><i class="kn-card__dot" aria-hidden="true"></i>' + esc(work.typeLabel + ' \u00b7 ' + work.fameLabel) + '</span>';
 
     var subLine = formatCleanMediaSub(work);
     var vecInline = '<div class="mvec-inline" aria-label="3축 작품 결">' +
@@ -936,17 +938,18 @@
     '</div>';
 
     var secPlatsHtml = renderSecondaryPlatforms(acts, opts.myPlats);
+    var pitchText = (work.pitch && !TPL_PITCH_RE.test(work.pitch.trim())) ? work.pitch.trim() : '';
 
     return '<article class="kn-card kn-card--disc kn-card--media" data-band="' + esc(work.band) + '" data-slug="' + esc(work.id) + '">' +
       '<div class="kn-card__top">' +
         headLeft +
-        '<span class="kn-card__meta">' + esc(work.year + '년' + (work.meta ? (' · ' + work.meta) : '')) + '</span>' +
+        '<span class="kn-card__meta">' + esc(work.year + '년' + (work.meta ? (' \u00b7 ' + work.meta) : '')) + '</span>' +
       '</div>' +
       '<div class="kn-card__maskable">' +
         '<div class="kn-card__foot kn-card__foot--main">' +
           '<h3 class="kn-card__title kn-card__title--work"><a class="kn-card__link" href="' + esc(primaryLink.url) + '" target="_blank" rel="noopener noreferrer" data-seed-work="' + esc(work.id) + '">' + esc(work.title) + '</a></h3>' +
           '<div class="mwork-sub">' + esc(subLine) + '</div>' +
-          '<p class="kn-card__takeaway">' + esc(work.pitch) + '</p>' +
+          (pitchText ? ('<p class="kn-card__takeaway">' + esc(pitchText) + '</p>') : '') +
           vecInline +
         '</div>' +
       '</div>' +

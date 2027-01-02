@@ -7,11 +7,12 @@
   function extractSlug(url) { return String(url || '').split(/[?#]/)[0].split('/').pop().replace(/\.html?$/i, ''); }
 
   var TAG_KO = {
-    'TA-Graphics': '그래픽·TA', 'Shader-Material': '셰이더·재질', 'Lighting-LookDev': '라이팅·색감',
-    'Perf-Optimization': '최적화·성능', 'VFX-VAT': '이펙트·VAT', 'Pipeline-Dev': '파이프라인',
+    'TA-Graphics': '게임 그래픽 원리', 'Shader-Material': '셰이더·재질', 'Lighting-LookDev': '라이팅·색감',
+    'Perf-Optimization': '최적화·성능', 'VFX-VAT': '이펙트·VAT', 'Pipeline-Dev': 'TA·AI 작업실 노트',
     'AAA-Pipeline': 'AAA 공정', 'Tool-Automation': '툴·자동화', 'TA-Operations': 'TA팀·협업',
-    'TA-to-AD': 'TA→AD 시선', 'Game-Salary': '연봉 일기', 'Troubleshooting': '트러블슈팅',
-    'Synology-NAS': '홈서버·AI', 'Family-Album': '가족 앨범', 'NAS-Network': '나스·네트워크',
+    'TA-to-AD': 'TA→AD 시선', 'Game-Salary': '게임회사 연봉 일기', 'Indie-Game-Biz': '인디게임 세금',
+    'Troubleshooting': '트러블슈팅', 'Synology-NAS': 'TA·AI 작업실 노트',
+    'Family-Album': '시놀로지 가족 앨범', 'NAS-Network': '나스·네트워크',
     'Gemini-Ultra': '제미나이 일기', 'AI-Analyst': '쉬운 AI 소식', 'AI-Workflow': 'AI 작업실',
     'AI-Manga-Book': '만화 AI 교과서'
   };

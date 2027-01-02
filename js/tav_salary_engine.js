@@ -76,12 +76,12 @@
     return Math.max(spec.highIncomeCreditFloor, 500000 - (g - 120000000) * 0.5);
   }
 
-  function calcIncomeTax(taxableAnnualWon, annualInsDedWon, regime) {
+  function calcIncomeTax(taxableAnnualWon, annualInsDedWon, regime, pensionOnlyWon) {
     var spec = getRegimeSpec(regime);
     var g = Math.max(0, taxableAnnualWon);
     var ded = calcEarnedDeduction(g);
-    var insDed = annualInsDedWon != null ? Math.max(0, annualInsDedWon) : Math.min(g * 0.093, 9500000);
-    var base = Math.max(0, g - ded - 1500000 - insDed);
+    var fullIns = annualInsDedWon != null ? Math.max(0, annualInsDedWon) : Math.min(g * 0.093, 9500000);
+    var pensionOnly = pensionOnlyWon != null ? Math.max(0, Math.min(fullIns, pensionOnlyWon)) : Math.round(fullIns * 0.5);
 
     var b1 = spec.b1; // 14,000,000 (2026) or 15,000,000 (2027)
     var b2 = spec.b2; // 50,000,000 (2026) or 53,000,000 (2027)
@@ -89,25 +89,35 @@
     var p24 = p15 + b2 * 0.09;         // 5,760,000 or 6,120,000
     var shift = p24 - 5760000;         // 0 (2026) or +360,000 (2027)
 
-    var tax = 0, rateLabel = '6%';
-    if (base <= b1) { tax = base * 0.06; rateLabel = '6%'; }
-    else if (base <= b2) { tax = base * 0.15 - p15; rateLabel = '15%'; }
-    else if (base <= 88000000) { tax = base * 0.24 - p24; rateLabel = '24%'; }
-    else if (base <= 150000000) { tax = base * 0.35 - (15440000 + shift); rateLabel = '35%'; }
-    else if (base <= 300000000) { tax = base * 0.38 - (19940000 + shift); rateLabel = '38%'; }
-    else if (base <= 500000000) { tax = base * 0.40 - (25940000 + shift); rateLabel = '40%'; }
-    else if (base <= 1000000000) { tax = base * 0.42 - (35940000 + shift); rateLabel = '42%'; }
-    else { tax = base * 0.45 - (65940000 + shift); rateLabel = '45%'; }
+    function evalOption(insDeduction, stdTaxCredit) {
+      var base = Math.max(0, g - ded - 1500000 - insDeduction);
+      var tax = 0, rateLabel = '6%';
+      if (base <= b1) { tax = base * 0.06; rateLabel = '6%'; }
+      else if (base <= b2) { tax = base * 0.15 - p15; rateLabel = '15%'; }
+      else if (base <= 88000000) { tax = base * 0.24 - p24; rateLabel = '24%'; }
+      else if (base <= 150000000) { tax = base * 0.35 - (15440000 + shift); rateLabel = '35%'; }
+      else if (base <= 300000000) { tax = base * 0.38 - (19940000 + shift); rateLabel = '38%'; }
+      else if (base <= 500000000) { tax = base * 0.40 - (25940000 + shift); rateLabel = '40%'; }
+      else if (base <= 1000000000) { tax = base * 0.42 - (35940000 + shift); rateLabel = '42%'; }
+      else { tax = base * 0.45 - (65940000 + shift); rateLabel = '45%'; }
 
-    var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
-    var creditCap = calcTaxCreditCap(g, spec.key);
-    var incomeTax = Math.max(0, tax - Math.min(credit, creditCap) - 130000);
+      var credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+      var creditCap = calcTaxCreditCap(g, spec.key);
+      var incomeTax = Math.max(0, tax - Math.min(credit, creditCap) - stdTaxCredit);
+      return { base: base, incomeTax: incomeTax, rateLabel: rateLabel };
+    }
+
+    // 소득세법 제59조의4 제9항: 건강·고용보험료 특별소득공제와 표준세액공제(13만 원)는 중복 불가 (유리한 쪽 자동 선택, 국민연금은 양쪽 모두 공제)
+    var optSpecial = evalOption(fullIns, 0);
+    var optStandard = evalOption(pensionOnly, 130000);
+    var best = optSpecial.incomeTax <= optStandard.incomeTax ? optSpecial : optStandard;
+
     return {
-      taxBase: Math.round(base),
-      annualIncomeTax: Math.round(incomeTax),
-      annualLocalTax: Math.round(incomeTax * 0.1),
-      annualTax: Math.round(incomeTax * 1.1),
-      rateLabel: rateLabel
+      taxBase: Math.round(best.base),
+      annualIncomeTax: Math.round(best.incomeTax),
+      annualLocalTax: Math.round(best.incomeTax * 0.1),
+      annualTax: Math.round(best.incomeTax * 1.1),
+      rateLabel: best.rateLabel
     };
   }
 
@@ -157,9 +167,11 @@
     var annualIns = baseInsAnnual + bonusIns;
 
     // 3단계 세금 분리: 기본급(t0) / 기본급+성과급(t1) / 기본급+성과급+복지(t2)
-    var t0 = calcIncomeTax(baseTaxableWon, baseInsAnnual, spec.key);
-    var t1 = calcIncomeTax(cashTaxableWon, annualIns, spec.key);
-    var t2 = calcIncomeTax(allTaxableWon, annualIns, spec.key);
+    var basePensionAnnual = mPension * 12;
+    var totalPensionAnnual = basePensionAnnual + bonusPension;
+    var t0 = calcIncomeTax(baseTaxableWon, baseInsAnnual, spec.key, basePensionAnnual);
+    var t1 = calcIncomeTax(cashTaxableWon, annualIns, spec.key, totalPensionAnnual);
+    var t2 = calcIncomeTax(allTaxableWon, annualIns, spec.key, totalPensionAnnual);
 
     var bonusTax = Math.max(0, t1.annualTax - t0.annualTax);
     var welfareTax = Math.max(0, t2.annualTax - t1.annualTax);
