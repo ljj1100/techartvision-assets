@@ -1,11 +1,11 @@
-/* TAV 7-Volume Separated Printed Tankobon & Mobile Fullscreen Comic Book Reader (V25)
- * - Strictly separates comics into 7 topic-specific physical comic book volumes (160+ pages)
- * - Zero-glitch timer/animation cancellation (rapid clicks, volume swaps, and mode toggles never freeze or corrupt page state)
- * - Full-featured Mobile Fullscreen Reader (100dvh edge-to-edge overlay, iOS/Android safe-area insets, Android Back popstate sync,
- *   3-zone instant tap, immersive HUD auto-hide, 2x zoom & drag pan, horizontal swipe, in-fullscreen 7-volume & full-TOC drawers, range scrubber)
- * - 2-Page spread dual-episode link support (left & right episodes both directly reachable — never hides right-page article links)
- * - Complete (untruncated) Endpaper TOC, horizontal auto-centering for page/volume strips, keyboard Arrow/Escape support
- * - SEO-safe article in-place upgrade (only hides comic-page figures; preserves _diagram and _real_site figures untouched)
+/* TAV 7-Volume Separated Printed Tankobon & Mobile One-Glance Fullscreen Comic Book Reader (V26)
+ * - Strictly separates comics into 7 topic-specific physical comic book volumes (160+ pages, exact 2:3 ratio)
+ * - True non-overlapping Flex Mobile Fullscreen Reader (100vw x visualViewport --cbk-vh): razor-slim 40px header +
+ *   50px single-row bottom bar guarantees ZERO overlap and 100% 1-page-at-a-glance fit even with Chrome/Safari URL bars
+ * - Native mobile touch physics: live 1:1 finger-tracking horizontal swipe, 2-finger pinch-to-zoom (1x-3x),
+ *   double-tap 2x zoom + drag pan, 3-zone tap (left/right instant turn, center pure-paper immersive mode), Android Back sync
+ * - Viewport-fitted 1-screen mobile inline reader on Home /#comics, /p/webtoon.html, and embedded Articles (no artwork overlap)
+ * - Desktop 2-page spread with dual-episode links, untruncated Endpaper TOC, rapid-click cancellation, keyboard navigation
  * - Zero Unicode emojis, zero external dependencies, $0 static CDN manifest
  */
 (function (global) {
@@ -30,12 +30,29 @@
   var CDN_ROOT = global.__TAV_COMIC_ASSET_BASE__ || SCRIPT_CDN_ROOT || 'https://cdn.jsdelivr.net/gh/ljj1100/techartvision-assets@main';
   var MANIFEST_URL = CDN_ROOT + '/data/comics/volumes_v1.json';
   var SOUND_STORAGE_KEY = 'tav_cbk_sound_v1';
+  var HINT_STORAGE_KEY = 'tav_cbk_fshint_v1';
 
   function loadSoundPref() {
     try { return global.localStorage && global.localStorage.getItem(SOUND_STORAGE_KEY) === '1'; } catch (e) { return false; }
   }
   function saveSoundPref(on) {
     try { if (global.localStorage) global.localStorage.setItem(SOUND_STORAGE_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  function hasSeenFsHint() {
+    try { return global.localStorage && global.localStorage.getItem(HINT_STORAGE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markFsHintSeen() {
+    try { if (global.localStorage) global.localStorage.setItem(HINT_STORAGE_KEY, '1'); } catch (e) {}
+  }
+
+  function syncViewportHeight() {
+    try {
+      var vv = global.visualViewport;
+      var h = (vv && vv.height) ? Math.round(vv.height) : (global.innerHeight || document.documentElement.clientHeight || 0);
+      if (h > 240) {
+        document.documentElement.style.setProperty('--cbk-vh', h + 'px');
+      }
+    } catch (e) {}
   }
 
   function imgUrl(fn) {
@@ -130,6 +147,13 @@
   function bindGlobalListenersOnce() {
     if (keyboardBound) return;
     keyboardBound = true;
+    syncViewportHeight();
+
+    global.addEventListener('resize', syncViewportHeight);
+    global.addEventListener('orientationchange', function () { setTimeout(syncViewportHeight, 120); });
+    if (global.visualViewport && global.visualViewport.addEventListener) {
+      global.visualViewport.addEventListener('resize', syncViewportHeight);
+    }
 
     global.addEventListener('popstate', function () {
       if (activeFullscreenApi && fsPushedHistory) {
@@ -277,9 +301,9 @@
       'html[data-tone="paper"] .cbk-pg-pill{background:#F3EFE6;border-color:rgba(29,29,31,.12)}',
       '.cbk-status-title{font-weight:600;min-width:0}',
       '.cbk-post-links{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}',
-      '.cbk-post-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(216,176,122,.12);border:1px solid rgba(216,176,122,.32);font-size:11.5px;font-weight:700;color:var(--brass-txt,#E6C594);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}',
-      '.cbk-post-link:hover{background:rgba(216,176,122,.22);border-color:var(--brass,#D8B07A)}',
-      'html[data-tone="paper"] .cbk-post-link{background:rgba(156,102,38,.08);border-color:rgba(156,102,38,.3);color:#8A5618}',
+      '.cbk-post-link{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(216,176,122,.12);border:1px solid rgba(216,176,122,.32);font-size:11.5px;font-weight:700;color:var(--brass-txt,#E6C594)!important;text-decoration:none!important;white-space:nowrap;transition:background .15s,border-color .15s}',
+      '.cbk-post-link:hover{background:rgba(216,176,122,.22);border-color:var(--brass,#D8B07A);text-decoration:none!important}',
+      'html[data-tone="paper"] .cbk-post-link{background:rgba(156,102,38,.08);border-color:rgba(156,102,38,.3);color:#8A5618!important}',
       '.cbk-pages-strip{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:10px;padding-bottom:2px;scrollbar-width:thin}',
       '.cbk-pchip{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--mute,#94959D);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
       '.cbk-pchip:hover{color:var(--ink,#F5F5F7);border-color:var(--cbk-accent)}',
@@ -300,78 +324,97 @@
       '.cbk-cov-ttl{font-family:var(--font-display,sans-serif);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink,#F5F5F7);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       'html[data-tone="paper"] .cbk-cov-ttl{color:#1D1D1F}',
 
-      /* True Fullscreen Edge-to-Edge Comic Reader Overlay (100vw x 100dvh, Safe-Area Aware) */
-      '.cbk-fs{--cbk-accent:#B62A20;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;background:#08080A;color:#F5F5F7;display:flex;flex-direction:column;overflow:hidden;user-select:none;font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);overscroll-behavior:none}',
-      '.cbk-fs-top{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 10px calc(10px + env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.76) 76%,rgba(8,8,10,0) 100%);transition:transform .24s ease,opacity .22s ease}',
-      '.cbk-fs.is-hud-hidden .cbk-fs-top{transform:translateY(-100%);opacity:0;pointer-events:none}',
-      '.cbk-fs-top-l{display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 auto}',
-      '.cbk-fs-top-r{display:flex;align-items:center;gap:6px;flex:none}',
-      '.cbk-fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(24,24,28,.86);backdrop-filter:blur(10px);color:#F5F5F7;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,opacity .15s}',
-      '.cbk-fs-btn:hover:not(:disabled){border-color:var(--cbk-accent);background:rgba(36,36,42,.95)}',
-      '.cbk-fs-btn:disabled{opacity:.35;cursor:default}',
+      /* True Non-Overlapping Fullscreen One-Glance Comic Reader (100vw x --cbk-vh / 100dvh) */
+      '.cbk-fs{--cbk-accent:#B62A20;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;height:var(--cbk-vh,100dvh);z-index:99999;background:#070709;color:#F5F5F7;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;font-family:var(--font-sans,"Pretendard Variable",Pretendard,sans-serif);overscroll-behavior:none}',
+      '.cbk-fs-top{flex:none;position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:40px;padding:calc(3px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) 3px calc(4px + env(safe-area-inset-left,0px));background:#0C0C10;border-bottom:1px solid rgba(255,255,255,.08)}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-top,.cbk-fs.is-hud-hidden .cbk-fs-bot{display:none}',
+      '.cbk-fs-top-l{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto}',
+      '.cbk-fs-top-r{display:flex;align-items:center;gap:2px;flex:none}',
+      '.cbk-fs-ibtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:34px;padding:0 8px;border-radius:10px;border:0;background:transparent;color:rgba(245,245,247,.92);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,opacity .15s}',
+      '.cbk-fs-ibtn:hover:not(:disabled){background:rgba(255,255,255,.1)}',
+      '.cbk-fs-ibtn:active:not(:disabled){background:rgba(255,255,255,.16)}',
+      '.cbk-fs-ibtn:disabled{opacity:.3;cursor:default}',
+      '.cbk-fs-ibtn.is-on{background:var(--cbk-accent);color:#FFF9EE}',
+      '.cbk-fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(28,28,34,.88);color:#F5F5F7;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,opacity .15s}',
+      '.cbk-fs-btn:hover:not(:disabled){border-color:var(--cbk-accent);background:rgba(40,40,48,.96)}',
+      '.cbk-fs-btn:disabled{opacity:.32;cursor:default}',
       '.cbk-fs-btn.is-on{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
-      '.cbk-fs-volbtn{min-width:0;max-width:100%;overflow:hidden;justify-content:flex-start}',
-      '.cbk-fs-volbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '.cbk-fs-dot{width:8px;height:8px;border-radius:2px;background:var(--cbk-accent);flex:none}',
+      '.cbk-fs-volbtn{min-width:0;max-width:100%;overflow:hidden;justify-content:flex-start;padding:0 6px;gap:6px}',
+      '.cbk-fs-volbtn .cbk-fs-voltxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:-.015em}',
+      '.cbk-fs-dot{width:7px;height:7px;border-radius:2px;background:var(--cbk-accent);flex:none}',
+      '.cbk-fs-chev{width:13px;height:13px;opacity:.65;flex:none;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}',
+      '.cbk-fs-desk-only{display:inline-flex}',
 
-      /* Center Edge-to-Edge Comic Canvas */
-      '.cbk-fs-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:calc(52px + env(safe-area-inset-top,0px)) 6px calc(104px + env(safe-area-inset-bottom,0px));box-sizing:border-box;touch-action:none;transition:padding .22s ease}',
-      '.cbk-fs.is-hud-hidden .cbk-fs-stage{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}',
+      /* Center Comic Stage — Pure Flex Child (Guaranteed ZERO Top/Bottom Bar Overlap!) */
+      '.cbk-fs-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px 4px;box-sizing:border-box;touch-action:none}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-stage{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}',
       '.cbk-fs-viewport{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center;transition:transform .2s cubic-bezier(.22,.8,.24,1);will-change:transform}',
       '.cbk-fs-viewport.is-dragging{transition:none}',
-      '.cbk-fs-book{position:relative;height:100%;max-width:100%;display:flex;align-items:center;justify-content:center}',
+      '.cbk-fs-book{position:relative;height:100%;max-width:100%;display:flex;align-items:center;justify-content:center;will-change:transform;transition:transform .22s cubic-bezier(.22,.8,.24,1)}',
+      '.cbk-fs-book.is-swiping{transition:none}',
       '.cbk-fs-book.is-single{width:100%;height:100%}',
       '.cbk-fs-book.is-spread{aspect-ratio:4/3;max-height:100%;max-width:100%;display:grid;grid-template-columns:1fr 1fr;background:#F4EDE0;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.78)}',
       '.cbk-fs-slot{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}',
       '.cbk-fs-book.is-spread .cbk-fs-slot{background:#F6F0E4}',
-      '.cbk-fs-slot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:4px;box-shadow:0 16px 46px rgba(0,0,0,.68);pointer-events:none}',
+      '.cbk-fs-slot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:3px;box-shadow:0 12px 34px rgba(0,0,0,.62);pointer-events:none}',
       '.cbk-fs-book.is-spread .cbk-fs-slot img{width:100%;height:100%;border-radius:0;box-shadow:none}',
-      '.cbk-fs-sidehint{position:absolute;top:50%;transform:translateY(-50%);z-index:15;width:36px;height:56px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(14,14,18,.52);backdrop-filter:blur(6px);color:#FFF9EE;display:grid;place-items:center;cursor:pointer;opacity:.76;transition:opacity .2s,background .15s}',
-      '.cbk-fs-sidehint:hover{opacity:1;background:rgba(24,24,30,.88)}',
-      '.cbk-fs-sidehint--l{left:10px}',
-      '.cbk-fs-sidehint--r{right:10px}',
+      '.cbk-fs-sidehint{position:absolute;top:50%;transform:translateY(-50%);z-index:15;width:38px;height:58px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(14,14,18,.58);backdrop-filter:blur(6px);color:#FFF9EE;display:grid;place-items:center;cursor:pointer;opacity:.78;transition:opacity .2s,background .15s}',
+      '.cbk-fs-sidehint:hover{opacity:1;background:rgba(24,24,30,.9)}',
+      '.cbk-fs-sidehint--l{left:12px}',
+      '.cbk-fs-sidehint--r{right:12px}',
       '.cbk-fs.is-hud-hidden .cbk-fs-sidehint{opacity:0;pointer-events:none}',
-      '.cbk-fs-hud-pill{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:28;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,14,18,.62);backdrop-filter:blur(8px);color:#FFF9EE;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .22s}',
-      '.cbk-fs.is-hud-hidden .cbk-fs-hud-pill{opacity:.82;pointer-events:auto}',
-      '@keyframes cbkFsSlideNext{0%{opacity:.45;transform:translateX(26px)}100%{opacity:1;transform:translateX(0)}}',
-      '@keyframes cbkFsSlidePrev{0%{opacity:.45;transform:translateX(-26px)}100%{opacity:1;transform:translateX(0)}}',
-      '.cbk-fs-book.anim-next{animation:cbkFsSlideNext .24s cubic-bezier(.22,.8,.24,1)}',
-      '.cbk-fs-book.anim-prev{animation:cbkFsSlidePrev .24s cubic-bezier(.22,.8,.24,1)}',
+      '.cbk-fs-hud-pill{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:28;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,14,18,.68);backdrop-filter:blur(8px);color:#FFF9EE;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .22s}',
+      '.cbk-fs.is-hud-hidden .cbk-fs-hud-pill{opacity:.78;pointer-events:auto}',
+      '.cbk-fs-hint-toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:26;padding:6px 14px;border-radius:999px;background:rgba(12,12,16,.84);border:1px solid rgba(255,255,255,.16);color:rgba(245,245,247,.92);font-size:11.5px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .45s ease}',
+      '.cbk-fs-hint-toast.is-gone{opacity:0}',
+      '@keyframes cbkFsSlideNext{0%{opacity:.55;transform:translateX(22px)}100%{opacity:1;transform:translateX(0)}}',
+      '@keyframes cbkFsSlidePrev{0%{opacity:.55;transform:translateX(-22px)}100%{opacity:1;transform:translateX(0)}}',
+      '.cbk-fs-book.anim-next{animation:cbkFsSlideNext .22s cubic-bezier(.22,.8,.24,1)}',
+      '.cbk-fs-book.anim-prev{animation:cbkFsSlidePrev .22s cubic-bezier(.22,.8,.24,1)}',
 
-      /* Bottom Floating Bar in Fullscreen */
-      '.cbk-fs-bot{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;gap:8px;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));background:linear-gradient(0deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.86) 76%,rgba(8,8,10,0) 100%);transition:transform .24s ease,opacity .22s ease}',
-      '.cbk-fs.is-hud-hidden .cbk-fs-bot{transform:translateY(100%);opacity:0;pointer-events:none}',
-      '.cbk-fs-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:rgba(245,245,247,.88)}',
-      '.cbk-fs-meta-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 160px;font-weight:700}',
-      '.cbk-fs-scrubber{display:flex;align-items:center;gap:10px}',
-      '.cbk-fs-range{flex:1 1 auto;accent-color:var(--cbk-accent);height:24px;cursor:pointer;margin:0}',
-      '.cbk-fs-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}',
-      '.cbk-fs-nav .cbk-fs-btn{width:100%;min-height:42px;font-size:13px}',
-      '.cbk-fs-pgbtn{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#FFF9EE;font-family:var(--font-mono,monospace);font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}',
+      /* Ultra-Slim Non-Overlapping Single-Row Bottom Bar (50px total on mobile!) */
+      '.cbk-fs-bot{flex:none;position:relative;z-index:30;display:flex;flex-direction:column;gap:2px;padding:0 calc(10px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));background:#0C0C10;border-top:1px solid rgba(255,255,255,.08)}',
+      '.cbk-fs-scrub-wrap{position:relative;height:14px;display:flex;align-items:center;margin:0}',
+      '.cbk-fs-range{-webkit-appearance:none;appearance:none;width:100%;height:14px;margin:0;cursor:pointer;background:transparent;outline:none}',
+      '.cbk-fs-range::-webkit-slider-runnable-track{height:3px;border-radius:999px;background:linear-gradient(90deg,var(--cbk-accent) 0%,var(--cbk-accent) var(--cbk-prog,0%),rgba(255,255,255,.2) var(--cbk-prog,0%),rgba(255,255,255,.2) 100%)}',
+      '.cbk-fs-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;border-radius:50%;background:#FFF9EE;border:2px solid var(--cbk-accent);margin-top:-4.5px;box-shadow:0 1px 4px rgba(0,0,0,.5)}',
+      '.cbk-fs-range::-moz-range-track{height:3px;border-radius:999px;background:rgba(255,255,255,.2)}',
+      '.cbk-fs-range::-moz-range-progress{height:3px;border-radius:999px;background:var(--cbk-accent)}',
+      '.cbk-fs-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#FFF9EE;border:2px solid var(--cbk-accent)}',
+      '.cbk-fs-bot-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:38px}',
+      '.cbk-fs-bot-mid{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;flex:1 1 auto;overflow:hidden}',
+      '.cbk-fs-meta-ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:700;color:rgba(245,245,247,.84);max-width:340px}',
+      '.cbk-fs-pgbtn{height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#FFF9EE;font-family:var(--font-mono,monospace);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex:none}',
+      '.cbk-fs-navbtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#F5F5F7;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex:none;transition:background .14s,opacity .14s}',
+      '.cbk-fs-navbtn:disabled{opacity:.28;cursor:default}',
+      '.cbk-fs-navbtn.is-primary{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE;padding:0 14px}',
+      '.cbk-fs-bot .cbk-post-link{padding:4px 9px;font-size:11.5px;height:28px;box-sizing:border-box}',
 
-      /* In-Fullscreen Slide-Up Drawer (7 Volumes or Full TOC) */
-      '.cbk-fs-drawer-bg{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.58);display:flex;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}',
-      '.cbk-fs-drawer{width:100%;max-width:680px;max-height:74dvh;display:flex;flex-direction:column;border-radius:22px;background:#16161A;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 64px rgba(0,0,0,.82);overflow:hidden}',
-      '.cbk-fs-drawer-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}',
-      '.cbk-fs-drawer-h strong{font-size:15px;font-weight:800}',
-      '.cbk-fs-drawer-body{overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;-webkit-overflow-scrolling:touch;box-sizing:border-box}',
-      '.cbk-fs-volitem{display:flex;align-items:center;gap:12px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:9px 11px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#F5F5F7;text-align:left;cursor:pointer;font:inherit}',
+      /* In-Fullscreen Slide-Up Drawer (7 Volumes or Full TOC + Sound Toggle) */
+      '.cbk-fs-drawer-bg{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box}',
+      '.cbk-fs-drawer{width:100%;max-width:680px;max-height:76%;display:flex;flex-direction:column;border-radius:20px;background:#16161A;border:1px solid rgba(255,255,255,.15);box-shadow:0 24px 64px rgba(0,0,0,.85);overflow:hidden}',
+      '.cbk-fs-drawer-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)}',
+      '.cbk-fs-drawer-h strong{font-size:14.5px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.cbk-fs-drawer-acts{display:flex;align-items:center;gap:6px;flex:none}',
+      '.cbk-fs-drawer-body{overflow-y:auto;overflow-x:hidden;padding:10px 12px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;-webkit-overflow-scrolling:touch;box-sizing:border-box}',
+      '.cbk-fs-volitem{display:flex;align-items:center;gap:11px;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#F5F5F7;text-align:left;cursor:pointer;font:inherit}',
       '.cbk-fs-volitem.is-active{border-color:var(--vc,#B62A20);background:rgba(255,255,255,.11)}',
-      '.cbk-fs-volitem img{width:40px;height:60px;object-fit:cover;border-radius:5px;flex:none;background:#F4EDE0}',
+      '.cbk-fs-volitem img{width:38px;height:57px;object-fit:cover;border-radius:5px;flex:none;background:#F4EDE0}',
       '.cbk-fs-volitem-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}',
       '.cbk-fs-volitem-txt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.cbk-fs-volitem-txt span{font-size:11.5px;color:rgba(245,245,247,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.cbk-fs-tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px}',
+      '.cbk-fs-tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:6px}',
       '.cbk-fs-tocitem{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);color:#F5F5F7;font:inherit;font-size:12px;font-weight:700;text-align:left;cursor:pointer}',
       '.cbk-fs-tocitem span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.cbk-fs-tocitem span:last-child{font-family:var(--font-mono,monospace);font-size:10.5px;opacity:.7;flex:none}',
       '.cbk-fs-tocitem.is-here{background:var(--cbk-accent);border-color:var(--cbk-accent);color:#FFF9EE}',
 
+      '@media (min-width:768px){.cbk-fs-stage{padding:10px 56px}.cbk-fs-top{padding:6px 14px}.cbk-fs-bot{padding:2px 16px 8px}}',
       '@media (max-width:1180px){.cbk-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}}',
-      '@media (max-width:820px){.cbk-shell{margin:6px 0 16px;padding:12px 10px 14px;border-radius:18px}.cbk-desk{padding:8px 6px 10px;border-radius:14px}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 144px;scroll-snap-align:start}}',
-      '@media (max-width:720px){.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}.cbk-fs-btn[data-fs-act="toggle-mode"]{display:none}}',
-      '@media (max-width:430px){.cbk-fs-snd-txt{display:none}}',
-      '@media (max-width:560px){.cbk-top{gap:8px;margin-bottom:8px}.cbk-vol-title{font-size:16.5px}.cbk-vol-sub{font-size:11.8px}.cbk-top .cbk-ctrls{width:100%}.cbk-top .cbk-btn{height:35px;padding:0 10px;font-size:11.8px}.cbk-bar{flex-direction:column;align-items:stretch;gap:9px;margin-top:10px}.cbk-bar .cbk-ctrls{width:100%;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}.cbk-bar .cbk-btn{height:40px;font-size:12.5px}.cbk-fs-stage{padding:calc(52px + env(safe-area-inset-top,0px)) 0 calc(108px + env(safe-area-inset-bottom,0px))}.cbk-fs-sidehint{display:none}.cbk-fs-btn{padding:0 9px;font-size:12px;min-height:36px}.comics-view__head{padding:11px 13px!important;border-radius:16px!important;gap:8px!important}.comics-view__head .sec-kicker{display:none!important}.comics-view__head .sec-title{font-size:17px!important}.comics-view__acts{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}.comics-view__acts .btn{min-height:38px!important;justify-content:center!important;padding:0 10px!important;font-size:12px!important}#comicsOpenFsBtn{grid-column:1/-1!important;min-height:42px!important;font-size:13px!important}}',
+      /* Mobile 1-Screen-Fit Inline Reader & Compact Fullscreen Chrome */
+      '@media (max-width:820px){.cbk-shell{margin:4px 0 14px;padding:10px 10px 12px;border-radius:16px}.cbk-desk{padding:6px;border-radius:12px}.cbk-book-wrap.is-single{max-width:100%;display:flex;justify-content:center}.cbk-book-wrap.is-single .cbk-spread{width:min(100%,calc((var(--cbk-vh,100dvh) - 270px) * 0.6667));max-width:100%}.cbk-single-fs-pill{display:none!important}.cbk-showcase{display:flex;width:100%;max-width:100%;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.cbk-cov-card{flex:0 0 136px;scroll-snap-align:start}}',
+      '@media (max-width:767px){.cbk-fs-desk-only,.cbk-fs-sidehint,.cbk-fs-meta-ttl{display:none!important}.cbk-top .cbk-btn[data-act="toggle-mode"]{display:none}}',
+      '@media (max-width:640px){.cbk-top{flex-direction:row;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:nowrap}.cbk-vol-meta{flex:1 1 auto;min-width:0;gap:2px}.cbk-kicker-row,.cbk-vol-sub{display:none!important}.cbk-vol-title{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbk-top .cbk-ctrls{flex:none;gap:5px}.cbk-top .cbk-btn{height:32px;padding:0 9px;font-size:11.5px}.cbk-top .cbk-btn[data-act="toggle-sound"]{display:none}.cbk-top .cbk-btn .cbk-mob-hide{display:none}.cbk-shelf{padding:2px 0 8px;margin-bottom:6px;gap:6px}.cbk-spine-chip{padding:5px 9px;font-size:11.5px;border-radius:10px}.cbk-bar{flex-direction:column;align-items:stretch;gap:6px;margin-top:7px}.cbk-status{justify-content:space-between;gap:6px}.cbk-status-title{display:none}.cbk-bar .cbk-ctrls{width:100%;display:flex;flex-wrap:nowrap;gap:6px}.cbk-bar .cbk-btn{flex:1 1 0;min-width:0;height:36px;padding:0 8px;font-size:11.8px}.cbk-pages-strip{padding-top:6px}.comics-view__head{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:8px 11px!important;border-radius:14px!important;gap:8px!important;flex-wrap:nowrap!important}.comics-view__head .sec-kicker{display:none!important}.comics-view__head .sec-title{font-size:14px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important}.comics-view__acts{width:auto!important;display:flex!important;align-items:center!important;gap:5px!important;flex:none!important}.comics-view__acts a.btn{display:none!important}.comics-view__acts .btn{min-height:32px!important;height:32px!important;padding:0 9px!important;font-size:11.5px!important;white-space:nowrap!important}}',
       /* Harmonize legacy /p/webtoon.html cards & modal with dark/paper theme tokens */
       'html:not([data-tone="paper"]) .wt-intro,html:not([data-tone="paper"]) .wt-toolbar,html:not([data-tone="paper"]) .wt-card,html:not([data-tone="paper"]) .wt-guide,html:not([data-tone="paper"]) .wt-arcade-cta,html:not([data-tone="paper"]) .wt-modal-inner{background:var(--bento,#161618)!important;border-color:var(--line-2,rgba(255,255,255,.14))!important;color:var(--ink-2,#D2D2D7)!important}',
       'html:not([data-tone="paper"]) .wt-intro strong,html:not([data-tone="paper"]) .wt-card-title,html:not([data-tone="paper"]) .wt-guide h2,html:not([data-tone="paper"]) .wt-guide-card strong,html:not([data-tone="paper"]) .wt-modal-title{color:var(--ink,#F5F5F7)!important}',
@@ -582,7 +625,13 @@
             : ('P.' + pad2(state.cursor) + (rightPg ? '–' + pad2(rightPg.p) : '') + ' / 전 ' + state.vol.pageCount + '쪽'));
 
       if (state.cursor === 0) {
-        return { rangeTxt: rangeTxt, titleText: state.vol.badge + ' · ' + state.vol.title, linksHtml: '' };
+        return {
+          rangeTxt: rangeTxt,
+          shortRangeTxt: '표지 / ' + state.vol.pageCount + '쪽',
+          titleText: state.vol.badge + ' · ' + state.vol.title,
+          linksHtml: '',
+          compactLinksHtml: ''
+        };
       }
 
       var sameEpisode = !rightPg || (curPg && rightPg && curPg.badge === rightPg.badge && curPg.postUrl === rightPg.postUrl);
@@ -603,13 +652,26 @@
       }
 
       var curPath = initOpts.currentSlug || '';
+      var isCompact = isNarrowFullscreen();
       var linksHtml = linkCandidates
         .filter(function (lk) { return lk.href && (!curPath || curPath !== lk.href); })
         .map(function (lk) {
           return '<a class="cbk-post-link" href="' + esc(lk.href) + '">' + esc(lk.label) + '</a>';
         }).join('');
+      var compactLinksHtml = linkCandidates
+        .filter(function (lk) { return lk.href && (!curPath || curPath !== lk.href); })
+        .map(function (lk) {
+          var lbl = isCompact && linkCandidates.length === 1 ? '본문 ↗' : lk.label;
+          return '<a class="cbk-post-link" href="' + esc(lk.href) + '" title="' + esc(lk.label) + '">' + esc(lbl) + '</a>';
+        }).join('');
 
-      return { rangeTxt: rangeTxt, titleText: titleText, linksHtml: linksHtml };
+      var shortRangeTxt = state.cursor === 0
+        ? ('표지 / ' + state.vol.pageCount + '쪽')
+        : (isSingle
+            ? ('P.' + pad2(state.cursor) + ' / ' + state.vol.pageCount)
+            : ('P.' + pad2(state.cursor) + (rightPg ? '–' + pad2(rightPg.p) : '') + ' / ' + state.vol.pageCount));
+
+      return { rangeTxt: rangeTxt, shortRangeTxt: shortRangeTxt, titleText: titleText, linksHtml: linksHtml, compactLinksHtml: compactLinksHtml };
     }
 
     function render() {
@@ -699,7 +761,7 @@
             '</button>' +
             '<button type="button" class="cbk-btn' + (state.showShelf ? ' is-on' : '') + '" data-act="toggle-shelf" aria-expanded="' + (state.showShelf ? 'true' : 'false') + '">' +
               '<svg class="cbk-ic" viewBox="0 0 20 20"><path d="M3 4h4v12H3zM8.5 4h4v12h-4zM14 5l3-.6v11.6l-3 .6z"/></svg>' +
-              '<span>다른 권 서가 (' + vols.length + '권)</span>' +
+              '<span><span class="cbk-mob-hide">다른 권 </span>서가 (' + vols.length + '권)</span>' +
             '</button>' +
             '<button type="button" class="cbk-btn" data-act="toggle-mode">' +
               '<span>' + (isSingle ? '양면 펼침 책 보기' : '한 쪽 크게 보기') + '</span>' +
@@ -836,63 +898,96 @@
         drawerHtml =
           '<div class="cbk-fs-drawer-bg" data-fs-act="close-drawer">' +
             '<div class="cbk-fs-drawer" role="region" aria-label="목차 이동">' +
-              '<div class="cbk-fs-drawer-h"><strong>' + esc(v.badge + ' · 전체 목차 (' + v.pageCount + '쪽)') + '</strong><button type="button" class="cbk-fs-btn" data-fs-act="close-drawer">닫기</button></div>' +
+              '<div class="cbk-fs-drawer-h">' +
+                '<strong>' + esc(v.badge + ' · 전체 목차 (' + v.pageCount + '쪽)') + '</strong>' +
+                '<div class="cbk-fs-drawer-acts">' +
+                  '<button type="button" class="cbk-fs-btn' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound" aria-pressed="' + (state.soundOn ? 'true' : 'false') + '">소리 ' + (state.soundOn ? '켬' : '끔') + '</button>' +
+                  '<button type="button" class="cbk-fs-btn" data-fs-act="close-drawer">닫기</button>' +
+                '</div>' +
+              '</div>' +
               '<div class="cbk-fs-drawer-body"><div class="cbk-fs-tocgrid">' + tocBtns + '</div></div>' +
             '</div>' +
           '</div>';
       }
 
       var nextVol = getNextVolume();
+      var nextLabel = state.cursor === 0 ? '1쪽 펼치기 ›' : '다음 ›';
       var nextActionBtn = canNext
-        ? '<button type="button" class="cbk-fs-btn is-on" data-fs-turn="next">다음 ▶</button>'
+        ? '<button type="button" class="cbk-fs-navbtn is-primary" data-fs-turn="next">' + nextLabel + '</button>'
         : (nextVol
-            ? '<button type="button" class="cbk-fs-btn is-on" data-fs-pick-vol="' + esc(nextVol.id) + '">' + esc(nextVol.badge) + ' 보기 ▶</button>'
-            : '<button type="button" class="cbk-fs-btn is-on" data-fs-jump="0">표지로 ↺</button>');
+            ? '<button type="button" class="cbk-fs-navbtn is-primary" data-fs-pick-vol="' + esc(nextVol.id) + '">' + esc(nextVol.badge) + ' ›</button>'
+            : '<button type="button" class="cbk-fs-navbtn is-primary" data-fs-jump="0">표지 ↺</button>');
+
+      var showHintNow = isSingle && !hasSeenFsHint() && !state.fsHudHidden && !state.fsDrawer;
+      var hintHtml = showHintNow
+        ? '<div class="cbk-fs-hint-toast">좌우로 밀어 넘기기 · 가운데 탭 메뉴 숨김</div>'
+        : '';
+
+      var progPct = v.pageCount > 0 ? Math.round((state.cursor / v.pageCount) * 100) : 0;
 
       fsEl.innerHTML =
         '<header class="cbk-fs-top">' +
           '<div class="cbk-fs-top-l">' +
-            '<button type="button" class="cbk-fs-btn" data-fs-act="close" aria-label="전체화면 닫기">← 닫기</button>' +
-            '<button type="button" class="cbk-fs-btn cbk-fs-volbtn" data-fs-act="toggle-vols" aria-expanded="' + (state.fsDrawer === 'vols' ? 'true' : 'false') + '">' +
+            '<button type="button" class="cbk-fs-ibtn" data-fs-act="close" aria-label="전체화면 닫기" title="닫기">' +
+              '<svg class="cbk-ic" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>' +
+              '<span class="cbk-fs-desk-only">닫기</span>' +
+            '</button>' +
+            '<button type="button" class="cbk-fs-ibtn cbk-fs-volbtn" data-fs-act="toggle-vols" aria-expanded="' + (state.fsDrawer === 'vols' ? 'true' : 'false') + '">' +
               '<span class="cbk-fs-dot"></span>' +
-              '<span>' + esc(v.badge + ' · ' + v.title) + ' ▾</span>' +
+              '<span class="cbk-fs-voltxt">' + esc(v.badge + ' · ' + v.title) + '</span>' +
+              '<svg class="cbk-fs-chev" viewBox="0 0 20 20"><path d="M5.5 7.5L10 12l4.5-4.5"/></svg>' +
             '</button>' +
           '</div>' +
           '<div class="cbk-fs-top-r">' +
-            '<button type="button" class="cbk-fs-btn' + (state.fsDrawer === 'toc' ? ' is-on' : '') + '" data-fs-act="toggle-toc">목차</button>' +
-            '<button type="button" class="cbk-fs-btn' + (state.fsZoom > 1 ? ' is-on' : '') + '" data-fs-act="toggle-zoom">' + (state.fsZoom > 1 ? '1x' : '2x') + '</button>' +
-            '<button type="button" class="cbk-fs-btn" data-fs-act="toggle-mode">' + (isSingle ? '양면' : '한쪽') + '</button>' +
-            '<button type="button" class="cbk-fs-btn' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound" aria-label="책장 소리 ' + (state.soundOn ? '켬' : '끔') + '" aria-pressed="' + (state.soundOn ? 'true' : 'false') + '">' +
+            '<button type="button" class="cbk-fs-ibtn' + (state.fsDrawer === 'toc' ? ' is-on' : '') + '" data-fs-act="toggle-toc">목차</button>' +
+            '<button type="button" class="cbk-fs-ibtn' + (state.fsZoom > 1 ? ' is-on' : '') + '" data-fs-act="toggle-zoom" aria-label="확대 전환">' + (state.fsZoom > 1 ? '1x' : '2x') + '</button>' +
+            '<button type="button" class="cbk-fs-ibtn cbk-fs-desk-only" data-fs-act="toggle-mode">' + (isSingle ? '양면' : '한쪽') + '</button>' +
+            '<button type="button" class="cbk-fs-ibtn cbk-fs-desk-only' + (state.soundOn ? ' is-on' : '') + '" data-fs-act="toggle-sound" aria-label="책장 소리 ' + (state.soundOn ? '켬' : '끔') + '" aria-pressed="' + (state.soundOn ? 'true' : 'false') + '">' +
               '<svg class="cbk-ic" viewBox="0 0 20 20">' +
                 (state.soundOn
                   ? '<path d="M3 8h3l4-3v10l-4-3H3zM13.5 7.5a4 4 0 0 1 0 5M15.8 5.2a7 7 0 0 1 0 9.6"/>'
                   : '<path d="M3 8h3l4-3v10l-4-3H3zM13 8l4 4M17 8l-4 4"/>') +
               '</svg>' +
-              '<span class="cbk-fs-snd-txt">소리 ' + (state.soundOn ? '켬' : '끔') + '</span>' +
+              '<span>소리 ' + (state.soundOn ? '켬' : '끔') + '</span>' +
             '</button>' +
           '</div>' +
         '</header>' +
-        '<button type="button" class="cbk-fs-hud-pill" data-fs-act="show-hud">메뉴 보기</button>' +
         '<div class="cbk-fs-stage">' +
           (canPrev ? '<button type="button" class="cbk-fs-sidehint cbk-fs-sidehint--l" data-fs-turn="prev" aria-label="이전 페이지">‹</button>' : '') +
           '<div class="cbk-fs-viewport">' + bookHtml + '</div>' +
           (canNext ? '<button type="button" class="cbk-fs-sidehint cbk-fs-sidehint--r" data-fs-turn="next" aria-label="다음 페이지">›</button>' : '') +
+          hintHtml +
+          '<button type="button" class="cbk-fs-hud-pill" data-fs-act="show-hud">' + esc(epStatus.shortRangeTxt) + ' · 메뉴</button>' +
         '</div>' +
         '<footer class="cbk-fs-bot">' +
-          '<div class="cbk-fs-meta">' +
-            '<span class="cbk-fs-meta-ttl">' + esc(epStatus.titleText) + '</span>' +
-            (epStatus.linksHtml ? '<span class="cbk-post-links">' + epStatus.linksHtml + '</span>' : '') +
+          '<div class="cbk-fs-scrub-wrap">' +
+            '<input type="range" class="cbk-fs-range" style="--cbk-prog:' + progPct + '%" min="0" max="' + v.pageCount + '" value="' + state.cursor + '" aria-label="페이지 이동 슬라이더"/>' +
           '</div>' +
-          '<div class="cbk-fs-scrubber">' +
-            '<input type="range" class="cbk-fs-range" min="0" max="' + v.pageCount + '" value="' + state.cursor + '" aria-label="페이지 이동 슬라이더"/>' +
-          '</div>' +
-          '<div class="cbk-fs-nav">' +
-            '<button type="button" class="cbk-fs-btn" data-fs-turn="prev"' + (canPrev ? '' : ' disabled') + '>◀ 이전</button>' +
-            '<button type="button" class="cbk-fs-pgbtn" data-fs-act="toggle-toc" title="눌러서 목차 열기">' + esc(epStatus.rangeTxt) + '</button>' +
+          '<div class="cbk-fs-bot-row">' +
+            '<button type="button" class="cbk-fs-navbtn" data-fs-turn="prev"' + (canPrev ? '' : ' disabled') + '>‹ 이전</button>' +
+            '<div class="cbk-fs-bot-mid">' +
+              '<button type="button" class="cbk-fs-pgbtn" data-fs-act="toggle-toc" title="눌러서 목차 열기">' + esc(epStatus.shortRangeTxt) + '</button>' +
+              '<span class="cbk-fs-meta-ttl">' + esc(epStatus.titleText) + '</span>' +
+              (epStatus.compactLinksHtml ? '<span class="cbk-post-links">' + epStatus.compactLinksHtml + '</span>' : '') +
+            '</div>' +
             nextActionBtn +
           '</div>' +
         '</footer>' +
         drawerHtml;
+
+      if (showHintNow) {
+        markFsHintSeen();
+        var toastEl = fsEl.querySelector('.cbk-fs-hint-toast');
+        if (toastEl) {
+          setTimeout(function () { toastEl.classList.add('is-gone'); }, 2200);
+        }
+      }
+      if (state.fsDrawer === 'toc') {
+        var curToc = fsEl.querySelector('.cbk-fs-tocitem.is-here');
+        if (curToc && curToc.scrollIntoView) {
+          try { curToc.scrollIntoView({ block: 'center' }); } catch (e) {}
+        }
+      }
 
       applyFsZoomTransform(false);
     }
@@ -900,11 +995,29 @@
     function bindFullscreenEvents(root) {
       var dragStartX = 0;
       var dragStartY = 0;
+      var dragStartTime = 0;
       var basePanX = 0;
       var basePanY = 0;
-      var isTouching = false;
-      var moved = false;
+      var gestureMode = 'none';
+      var pinchStartDist = 0;
+      var pinchStartZoom = 1;
       var lastTapTime = 0;
+      var centerTapTimer = null;
+      var suppressClickUntil = 0;
+
+      function touchDist(t1, t2) {
+        var dx = t1.clientX - t2.clientX;
+        var dy = t1.clientY - t2.clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      function syncZoomBtnLabel() {
+        var zb = root.querySelector('[data-fs-act="toggle-zoom"]');
+        if (zb) {
+          zb.textContent = state.fsZoom > 1.05 ? '1x' : '2x';
+          zb.classList.toggle('is-on', state.fsZoom > 1.05);
+        }
+      }
 
       root.addEventListener('click', function (e) {
         // Links inside fullscreen (e.g. 본문 이동) navigate normally
@@ -961,7 +1074,7 @@
           if (act === 'toggle-vols') { state.fsDrawer = state.fsDrawer === 'vols' ? null : 'vols'; renderFullscreen(); return; }
           if (act === 'toggle-toc') { state.fsDrawer = state.fsDrawer === 'toc' ? null : 'toc'; renderFullscreen(); return; }
           if (act === 'toggle-zoom') {
-            state.fsZoom = state.fsZoom > 1 ? 1 : 2.1;
+            state.fsZoom = state.fsZoom > 1.05 ? 1 : 2.1;
             state.fsPanX = 0;
             state.fsPanY = 0;
             renderFullscreen();
@@ -992,28 +1105,34 @@
           return;
         }
 
-        // Stage tap zones: Left 25% = Prev, Right 25% = Next, Center 50% = Toggle Immersive HUD (double-tap = 2x zoom)
+        // Stage tap zones: Left 22% = Prev, Right 22% = Next, Center 56% = Pure-Paper Immersive Mode (double-tap = 2x zoom)
         var stage = e.target.closest('.cbk-fs-stage');
         if (stage && !e.target.closest('button') && !e.target.closest('.cbk-ep-toc')) {
-          if (moved) { moved = false; return; }
+          if (Date.now() < suppressClickUntil) return;
           var rect = stage.getBoundingClientRect();
           var relX = rect.width ? (e.clientX - rect.left) / rect.width : 0.5;
           var now = Date.now();
-          if (relX < 0.25 && state.fsZoom <= 1) {
+          if (relX < 0.22 && state.fsZoom <= 1.05) {
+            if (centerTapTimer) { clearTimeout(centerTapTimer); centerTapTimer = null; }
             turnPrev();
-          } else if (relX > 0.75 && state.fsZoom <= 1) {
+          } else if (relX > 0.78 && state.fsZoom <= 1.05) {
+            if (centerTapTimer) { clearTimeout(centerTapTimer); centerTapTimer = null; }
             turnNext();
           } else {
-            if (now - lastTapTime < 280) {
+            if (now - lastTapTime < 260) {
               lastTapTime = 0;
-              state.fsZoom = state.fsZoom > 1 ? 1 : 2.1;
+              if (centerTapTimer) { clearTimeout(centerTapTimer); centerTapTimer = null; }
+              state.fsZoom = state.fsZoom > 1.05 ? 1 : 2.1;
               state.fsPanX = 0;
               state.fsPanY = 0;
               renderFullscreen();
             } else {
               lastTapTime = now;
-              state.fsHudHidden = !state.fsHudHidden;
-              fsEl.classList.toggle('is-hud-hidden', state.fsHudHidden);
+              centerTapTimer = setTimeout(function () {
+                centerTapTimer = null;
+                state.fsHudHidden = !state.fsHudHidden;
+                if (fsEl) fsEl.classList.toggle('is-hud-hidden', state.fsHudHidden);
+              }, 220);
             }
           }
         }
@@ -1022,9 +1141,11 @@
       root.addEventListener('input', function (e) {
         if (!e.target.classList.contains('cbk-fs-range')) return;
         var val = parseInt(e.target.value || '0', 10);
+        var pct = state.vol.pageCount > 0 ? Math.round((val / state.vol.pageCount) * 100) : 0;
+        e.target.style.setProperty('--cbk-prog', pct + '%');
         var pgBtn = root.querySelector('.cbk-fs-pgbtn');
         if (pgBtn) {
-          pgBtn.textContent = val === 0 ? ('표지 / 전 ' + state.vol.pageCount + '쪽') : ('P.' + pad2(val) + ' / 전 ' + state.vol.pageCount + '쪽');
+          pgBtn.textContent = val === 0 ? ('표지 / ' + state.vol.pageCount + '쪽') : ('P.' + pad2(val) + ' / ' + state.vol.pageCount);
         }
       });
 
@@ -1043,50 +1164,107 @@
 
       root.addEventListener('touchstart', function (e) {
         if (!e.target.closest('.cbk-fs-stage') || e.target.closest('button') || e.target.closest('.cbk-ep-toc')) return;
+        if (e.touches && e.touches.length === 2) {
+          gestureMode = 'pinch';
+          pinchStartDist = Math.max(10, touchDist(e.touches[0], e.touches[1]));
+          pinchStartZoom = state.fsZoom;
+          suppressClickUntil = Date.now() + 450;
+          return;
+        }
         if (e.touches && e.touches.length === 1) {
-          isTouching = true;
-          moved = false;
           dragStartX = e.touches[0].clientX;
           dragStartY = e.touches[0].clientY;
+          dragStartTime = Date.now();
           basePanX = state.fsPanX;
           basePanY = state.fsPanY;
+          gestureMode = state.fsZoom > 1.05 ? 'pan' : 'tap';
         }
       }, { passive: true });
 
       root.addEventListener('touchmove', function (e) {
-        if (!isTouching || !e.touches || e.touches.length !== 1) return;
+        if (gestureMode === 'pinch' && e.touches && e.touches.length === 2) {
+          var dist = touchDist(e.touches[0], e.touches[1]);
+          state.fsZoom = Math.max(1, Math.min(3, pinchStartZoom * (dist / pinchStartDist)));
+          applyFsZoomTransform(true);
+          syncZoomBtnLabel();
+          return;
+        }
+        if (!e.touches || e.touches.length !== 1) return;
         var dx = e.touches[0].clientX - dragStartX;
         var dy = e.touches[0].clientY - dragStartY;
-        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) moved = true;
-        if (state.fsZoom > 1) {
+        if (gestureMode === 'pan') {
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) suppressClickUntil = Date.now() + 360;
           state.fsPanX = basePanX + dx;
           state.fsPanY = basePanY + dy;
           applyFsZoomTransform(true);
+          return;
+        }
+        if (gestureMode === 'tap' && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          gestureMode = 'swipe';
+          suppressClickUntil = Date.now() + 380;
+        }
+        if (gestureMode === 'swipe') {
+          var bookEl = root.querySelector('.cbk-fs-book');
+          if (bookEl) {
+            var fsMode = effectiveMode(true);
+            var atStart = state.cursor <= 0 && dx > 0;
+            var atEnd = state.cursor >= maxStepCursor(fsMode) && dx < 0;
+            var visualDx = (atStart || atEnd) ? (dx * 0.24) : dx;
+            bookEl.classList.add('is-swiping');
+            bookEl.style.transform = 'translate3d(' + Math.round(visualDx) + 'px,0,0)';
+          }
         }
       }, { passive: true });
 
       root.addEventListener('touchend', function (e) {
-        if (!isTouching) return;
-        isTouching = false;
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        var dx = e.changedTouches[0].clientX - dragStartX;
-        var dy = e.changedTouches[0].clientY - dragStartY;
-        if (state.fsZoom > 1) {
+        if (gestureMode === 'pinch') {
+          if (!e.touches || e.touches.length === 0) {
+            gestureMode = 'none';
+            if (state.fsZoom < 1.12) {
+              state.fsZoom = 1;
+              state.fsPanX = 0;
+              state.fsPanY = 0;
+            }
+            applyFsZoomTransform(false);
+            syncZoomBtnLabel();
+          }
+          return;
+        }
+        if (gestureMode === 'pan') {
+          gestureMode = 'none';
           applyFsZoomTransform(false);
           return;
         }
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          if (dx < 0) turnNext();
-          else turnPrev();
+        if (gestureMode === 'swipe') {
+          gestureMode = 'none';
+          suppressClickUntil = Date.now() + 360;
+          var dx = (e.changedTouches && e.changedTouches.length) ? (e.changedTouches[0].clientX - dragStartX) : 0;
+          var dt = Math.max(1, Date.now() - dragStartTime);
+          var vel = Math.abs(dx) / dt;
+          var bookEl = root.querySelector('.cbk-fs-book');
+          var fsMode = effectiveMode(true);
+          var maxC = maxStepCursor(fsMode);
+          if ((dx < -52 || (dx < -24 && vel > 0.35)) && state.cursor < maxC) {
+            if (bookEl) { bookEl.classList.remove('is-swiping'); bookEl.style.transform = ''; }
+            turnNext();
+          } else if ((dx > 52 || (dx > 24 && vel > 0.35)) && state.cursor > 0) {
+            if (bookEl) { bookEl.classList.remove('is-swiping'); bookEl.style.transform = ''; }
+            turnPrev();
+          } else if (bookEl) {
+            bookEl.classList.remove('is-swiping');
+            bookEl.style.transform = 'translate3d(0,0,0)';
+            setTimeout(function () { if (bookEl) bookEl.style.transform = ''; }, 230);
+          }
+          return;
         }
+        gestureMode = 'none';
       }, { passive: true });
 
-      // Desktop mouse drag panning when 2x zoomed in
+      // Desktop mouse drag panning when zoomed in
       var mouseDragging = false;
       root.addEventListener('mousedown', function (e) {
-        if (state.fsZoom <= 1 || e.button !== 0 || !e.target.closest('.cbk-fs-stage') || e.target.closest('button')) return;
+        if (state.fsZoom <= 1.05 || e.button !== 0 || !e.target.closest('.cbk-fs-stage') || e.target.closest('button')) return;
         mouseDragging = true;
-        moved = false;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         basePanX = state.fsPanX;
@@ -1096,7 +1274,7 @@
         if (!mouseDragging) return;
         var dx = e.clientX - dragStartX;
         var dy = e.clientY - dragStartY;
-        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) suppressClickUntil = Date.now() + 300;
         state.fsPanX = basePanX + dx;
         state.fsPanY = basePanY + dy;
         applyFsZoomTransform(true);
@@ -1110,6 +1288,7 @@
 
     function openFullscreen(tryNativeApi) {
       cancelAllTimers();
+      syncViewportHeight();
       if (activeFullscreenApi && activeFullscreenApi !== api) {
         activeFullscreenApi.closeFullscreen(true);
       }
@@ -1486,7 +1665,9 @@
         global.__tavOpenComicVolume(vid);
         if (isMobileViewport()) {
           setTimeout(function () {
-            if (global.TAV_MAIN_BOOK_READER) global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0, true);
+            if (global.TAV_MAIN_BOOK_READER && !global.TAV_MAIN_BOOK_READER.isFullscreen()) {
+              global.TAV_MAIN_BOOK_READER.selectVolume(vid, 0, true);
+            }
           }, 50);
         }
       } else if (global.TAV_MAIN_BOOK_READER) {
@@ -1540,7 +1721,7 @@
       fsBtn.type = 'button';
       fsBtn.id = 'comicsOpenFsBtn';
       fsBtn.className = 'btn btn--brass btn--sm';
-      fsBtn.textContent = '전체화면으로 읽기';
+      fsBtn.textContent = '전체화면';
       fsBtn.addEventListener('click', function () {
         if (global.TAV_MAIN_BOOK_READER && global.TAV_MAIN_BOOK_READER.openFullscreen) {
           global.TAV_MAIN_BOOK_READER.openFullscreen(true);
